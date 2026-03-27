@@ -13,7 +13,5 @@ class EventApproved
     /**
      * Create a new event instance.
      */
-    public function __construct(public Event $event)
-    {
-    }
+    public function __construct(public Event $event) {}
 }

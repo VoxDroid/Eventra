@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class RolesAndPermissionsSeeder extends Seeder
 {
@@ -16,8 +16,8 @@ class RolesAndPermissionsSeeder extends Seeder
     {
         // Create basic roles
         $superAdmin = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
-        $organizer  = Role::firstOrCreate(['name' => 'organizer', 'guard_name' => 'web']);
-        $attendee   = Role::firstOrCreate(['name' => 'attendee', 'guard_name' => 'web']);
+        $organizer = Role::firstOrCreate(['name' => 'organizer', 'guard_name' => 'web']);
+        $attendee = Role::firstOrCreate(['name' => 'attendee', 'guard_name' => 'web']);
 
         // Create Super Admin User
         $adminUser = User::firstOrCreate(
@@ -26,7 +26,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name' => 'Super Admin',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
-            ]
+            ],
         );
 
         $adminUser->assignRole($superAdmin);
@@ -38,7 +38,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name' => 'Test Organizer',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
-            ]
+            ],
         );
 
         $organizerUser->assignRole($organizer);
@@ -50,7 +50,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name' => 'Test Attendee',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
-            ]
+            ],
         );
 
         $attendeeUser->assignRole($attendee);

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,8 +30,8 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 ])]
 class Event extends Model implements HasMedia
 {
-    /** @use HasFactory<\Database\Factories\EventFactory> */
-    use HasFactory, SoftDeletes, InteractsWithMedia, LogsActivity;
+    /** @use HasFactory<EventFactory> */
+    use HasFactory, InteractsWithMedia, LogsActivity, SoftDeletes;
 
     protected $casts = [
         'start_date' => 'datetime',

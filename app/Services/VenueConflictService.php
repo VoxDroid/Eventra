@@ -19,16 +19,16 @@ class VenueConflictService
             ->where(function ($query) use ($start, $end) {
                 $query->where(function ($q) use ($start, $end) {
                     $q->where('start_date', '>=', $start)
-                      ->where('start_date', '<', $end);
+                        ->where('start_date', '<', $end);
                 })
-                ->orWhere(function ($q) use ($start, $end) {
-                    $q->where('end_date', '>', $start)
-                      ->where('end_date', '<=', $end);
-                })
-                ->orWhere(function ($q) use ($start, $end) {
-                    $q->where('start_date', '<=', $start)
-                      ->where('end_date', '>=', $end);
-                });
+                    ->orWhere(function ($q) use ($start, $end) {
+                        $q->where('end_date', '>', $start)
+                            ->where('end_date', '<=', $end);
+                    })
+                    ->orWhere(function ($q) use ($start, $end) {
+                        $q->where('start_date', '<=', $start)
+                            ->where('end_date', '>=', $end);
+                    });
             })
             ->whereIn('status', ['approved', 'pending']); // Only check against non-rejected events
 

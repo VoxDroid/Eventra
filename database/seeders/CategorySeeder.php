@@ -24,7 +24,7 @@ class CategorySeeder extends Seeder
         foreach ($categories as $category) {
             Category::updateOrCreate(
                 ['slug' => Str::slug($category['name'])],
-                ['name' => $category['name'], 'icon' => $category['icon']]
+                ['name' => $category['name'], 'icon' => $category['icon']],
             );
         }
     }

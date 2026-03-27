@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\CommentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,8 +13,8 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 class Comment extends Model
 {
-    /** @use HasFactory<\Database\Factories\CommentFactory> */
-    use HasFactory, SoftDeletes, LogsActivity;
+    /** @use HasFactory<CommentFactory> */
+    use HasFactory, LogsActivity, SoftDeletes;
 
     protected $fillable = [
         'event_id',

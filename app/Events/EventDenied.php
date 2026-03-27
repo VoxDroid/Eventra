@@ -13,7 +13,5 @@ class EventDenied
     /**
      * Create a new event instance.
      */
-    public function __construct(public Event $event, public string $reason)
-    {
-    }
+    public function __construct(public Event $event, public string $reason) {}
 }

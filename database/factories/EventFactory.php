@@ -3,13 +3,14 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+use App\Models\Event;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Event>
+ * @extends Factory<Event>
  */
 class EventFactory extends Factory
 {
@@ -22,15 +23,15 @@ class EventFactory extends Factory
     {
         $title = $this->faker->sentence(4);
         $startDate = $this->faker->dateTimeBetween('now', '+3 months');
-        
+
         return [
             'title' => $title,
-            'slug' => Str::slug($title) . '-' . Str::random(5),
+            'slug' => Str::slug($title).'-'.Str::random(5),
             'content' => $this->faker->paragraphs(3, true),
             'category_id' => Category::factory(),
             'venue_id' => Venue::factory(),
             'start_date' => $startDate,
-            'end_date' => (clone $startDate)->modify('+' . $this->faker->numberBetween(1, 8) . ' hours'),
+            'end_date' => (clone $startDate)->modify('+'.$this->faker->numberBetween(1, 8).' hours'),
             'capacity' => $this->faker->numberBetween(20, 500),
             'status' => $this->faker->randomElement(['pending', 'approved', 'denied', 'cancelled']),
             'reason' => null,

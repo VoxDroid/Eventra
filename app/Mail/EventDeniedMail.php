@@ -16,9 +16,7 @@ class EventDeniedMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(public Event $event, public string $reason)
-    {
-    }
+    public function __construct(public Event $event, public string $reason) {}
 
     /**
      * Get the message envelope.
@@ -40,7 +38,7 @@ class EventDeniedMail extends Mailable
             with: [
                 'eventTitle' => $this->event->title,
                 'reason' => $this->reason,
-                'eventUrl' => url('/admin/events/' . $this->event->id),
+                'eventUrl' => url('/admin/events/'.$this->event->id),
             ],
         );
     }

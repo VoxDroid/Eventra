@@ -16,9 +16,7 @@ class EventApprovedMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(public Event $event)
-    {
-    }
+    public function __construct(public Event $event) {}
 
     /**
      * Get the message envelope.
@@ -39,7 +37,7 @@ class EventApprovedMail extends Mailable
             markdown: 'emails.events.approved',
             with: [
                 'eventTitle' => $this->event->title,
-                'eventUrl' => url('/admin/events/' . $this->event->id),
+                'eventUrl' => url('/admin/events/'.$this->event->id),
             ],
         );
     }

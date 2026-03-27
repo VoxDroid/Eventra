@@ -7,9 +7,7 @@ use App\Services\CommentService;
 
 class CommentObserver
 {
-    public function __construct(protected CommentService $commentService)
-    {
-    }
+    public function __construct(protected CommentService $commentService) {}
 
     /**
      * Handle the Comment "creating" event.

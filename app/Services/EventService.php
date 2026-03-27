@@ -15,14 +15,14 @@ class EventService
     {
         return DB::transaction(function () use ($data, $organizer) {
             $data['user_id'] = $organizer->id;
-            
+
             // Default status to pending, admin can approve later
             $data['status'] = 'pending';
-            
+
             $event = Event::create($data);
-            
+
             // Activity log will automatically log this via the model trait
-            
+
             return $event;
         });
     }
@@ -48,7 +48,7 @@ class EventService
             'status' => $status,
             'reason' => $reason,
         ]);
-        
+
         // Trigger notification later via listeners
     }
 }

@@ -37,7 +37,7 @@ class VenueSeeder extends Seeder
         foreach ($venues as $venue) {
             Venue::updateOrCreate(
                 ['slug' => Str::slug($venue['name'])],
-                $venue
+                $venue,
             );
         }
     }

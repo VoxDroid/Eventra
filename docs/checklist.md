@@ -55,8 +55,8 @@
 - [ ] Set `DB_HOST=127.0.0.1`
 - [ ] Set `DB_PORT=3306`
 - [ ] Set `DB_DATABASE=eventra`
-- [ ] Set `DB_USERNAME=root` (or your local MySQL user)
-- [ ] Set `DB_PASSWORD=` (your local MySQL password)
+- [ ] Set `DB_USERNAME=root`
+- [ ] Set `DB_PASSWORD=root`
 - [ ] Set `CACHE_STORE=redis`
 - [ ] Set `SESSION_DRIVER=redis`
 - [ ] Set `SESSION_LIFETIME=120`

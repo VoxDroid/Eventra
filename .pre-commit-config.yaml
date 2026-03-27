@@ -1,0 +1,18 @@
+repos:
+- repo: local
+  hooks:
+    - id: pint
+      name: Pint
+      entry: ./vendor/bin/pint
+      language: system
+      files: \.php$
+    - id: phpstan
+      name: PHPStan
+      entry: ./vendor/bin/phpstan analyze
+      language: system
+      files: \.php$
+    - id: rector
+      name: Rector
+      entry: ./vendor/bin/rector process --dry-run
+      language: system
+      files: \.php$

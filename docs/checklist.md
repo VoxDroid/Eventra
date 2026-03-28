@@ -879,43 +879,43 @@
 
 ### 5.2 Admin Dashboard — Filament v4 Page
 
-- [ ] >> `app/Filament/Pages/Dashboard.php`
-  - [ ] Extend Filament's Dashboard page
-  - [ ] Register widgets in correct order with column widths
+- [x] >> `app/Filament/Pages/Dashboard.php`
+  - [x] Extend Filament's Dashboard page
+  - [x] Register widgets in correct order with column widths
 
-- [ ] >> `app/Filament/Widgets/StatsOverviewWidget.php`
-  - [ ] Stats: Total Users (trend ↑/↓ vs last month), Total Events, Pending Events (action-required), Approved Events, Total Comments, Active Venues
-  - [ ] Use Filament's `StatsOverviewWidget` with colored icons (Heroicons)
-  - [ ] Color: pending events stat colored warning; approved stat colored success
+- [x] >> `app/Filament/Widgets/StatsOverviewWidget.php`
+  - [x] Stats: Total Users (trend ↑/↓ vs last month), Total Events, Pending Events (action-required), Approved Events, Total Comments, Active Venues
+  - [x] Use Filament's `StatsOverviewWidget` with colored icons (Heroicons)
+  - [x] Color: pending events stat colored warning; approved stat colored success
 
-- [ ] >> `app/Filament/Widgets/LatestPendingEventsWidget.php`
-  - [ ] Table of the 10 most recent pending events
-  - [ ] Columns: title, organizer, venue, start_datetime, submitted
-  - [ ] Row actions: quick Approve, quick Deny (inline on table)
-  - [ ] Link: "View All Pending" → EventResource filtered by pending
+- [x] >> `app/Filament/Widgets/LatestPendingEventsWidget.php`
+  - [x] Table of the 10 most recent pending events
+  - [x] Columns: title, organizer, venue, start_datetime, submitted
+  - [x] Row actions: quick Approve, quick Deny (inline on table)
+  - [x] Link: "View All Pending" → EventResource filtered by pending
 
-- [ ] >> `app/Filament/Widgets/UserRegistrationsWidget.php`
-  - [ ] Table of the 10 most recently registered users
-  - [ ] Columns: avatar, name, email, role, registered at
-  - [ ] Link: "View All Users" → UserResource
+- [x] >> `app/Filament/Widgets/UserRegistrationsWidget.php`
+  - [x] Table of the 10 most recently registered users
+  - [x] Columns: avatar, name, email, role, registered at
+  - [x] Link: "View All Users" → UserResource
 
-- [ ] >> `app/Filament/Widgets/EventTrendChartWidget.php`
-  - [ ] Line chart (Filament v4 chart widget): events submitted per month for the past 6 months
-  - [ ] Three datasets: total submissions, approvals, denials
-  - [ ] Colors: primary (submissions), success (approvals), danger (denials)
-  - [ ] `->deferLoading()` — loads asynchronously
+- [x] >> `app/Filament/Widgets/EventTrendChartWidget.php`
+  - [x] Line chart (Filament v4 chart widget): events submitted per month for the past 6 months
+  - [x] Three datasets: total submissions, approvals, denials
+  - [x] Colors: primary (submissions), success (approvals), danger (denials)
+  - [x] `->deferLoading()` — loads asynchronously
 
 ### 5.3 Admin — Activity Log Resource (Filament)
 
-- [ ] `php artisan make:filament-resource ActivityLog --generate`
-- [ ] >> `app/Filament/Resources/ActivityLogResource.php`
-  - [ ] Read-only resource (no create, edit, delete)
-  - [ ] Table columns: log_name badge, description, causer (avatar+name link), subject type+id, created_at (human diff + full on hover)
-  - [ ] Table filters: log_name, causer (user search), subject_type, date range
-  - [ ] Table search: description
-  - [ ] View action: slide-over showing full `properties` JSON formatted
-  - [ ] Sort by: newest first (default)
-  - [ ] Protected by admin/super_admin role
+- [x] `php artisan make:filament-resource ActivityLog --generate`
+- [x] >> `app/Filament/Resources/ActivityLogResource.php`
+  - [x] Read-only resource (no create, edit, delete)
+  - [x] Table columns: log_name badge, description, causer (avatar+name link), subject type+id, created_at (human diff + full on hover)
+  - [x] Table filters: log_name, causer (user search), subject_type, date range
+  - [x] Table search: description
+  - [x] View action: slide-over showing full `properties` JSON formatted
+  - [x] Sort by: newest first (default)
+  - [x] Protected by admin/super_admin role
 
 ---
 

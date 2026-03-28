@@ -51,6 +51,8 @@ class Event extends Model implements HasMedia
         'is_featured',
         'reason',
         'user_id',
+        'approved_by',
+        'approved_at',
     ];
 
     protected $casts = [

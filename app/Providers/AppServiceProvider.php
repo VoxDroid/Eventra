@@ -6,7 +6,9 @@ use App\Models\Comment;
 use App\Models\Event;
 use App\Observers\CommentObserver;
 use App\Observers\EventObserver;
+use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Foundation\AliasLoader;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
@@ -18,10 +20,13 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
-    #[\Override]
     public function register(): void
     {
-        //
+        // Add SEOTools Alias for global usage in Blade
+        $this->app->booting(function () {
+            $loader = AliasLoader::getInstance();
+            $loader->alias('SEOTools', SEOTools::class);
+        });
     }
 
     /**

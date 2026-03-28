@@ -135,34 +135,34 @@
 
 **File:** `tests/Unit/Services/EventServiceTest.php`
 
-- [ ] `UNIT` `submit()` creates an event with `status = pending`
-- [ ] `UNIT` `submit()` assigns the correct `user_id`
-- [ ] `UNIT` `submit()` auto-generates a slug from the title
-- [ ] `UNIT` `submit()` queues an `EventSubmittedNotification` to the user
-- [ ] `UNIT` `approve()` sets `status = approved`
-- [ ] `UNIT` `approve()` sets `approved_by` to the admin user's ID
-- [ ] `UNIT` `approve()` sets `approved_at` to the current timestamp
-- [ ] `UNIT` `approve()` dispatches the `EventApproved` Laravel event
-- [ ] `UNIT` `approve()` queues `EventApprovedNotification` to the event organizer
-- [ ] `UNIT` `deny()` sets `status = denied`
-- [ ] `UNIT` `deny()` sets `denial_reason` to the provided string
-- [ ] `UNIT` `deny()` dispatches the `EventDenied` Laravel event
-- [ ] `UNIT` `deny()` queues `EventDeniedNotification` to the event organizer
-- [ ] `UNIT` `cancel()` sets `status = cancelled`
-- [ ] `UNIT` `generateSlug()` returns a URL-safe slug from a given title
-- [ ] `UNIT` `generateSlug()` appends a number when the generated slug already exists
+- [x] `UNIT` `submit()` creates an event with `status = pending`
+- [x] `UNIT` `submit()` assigns the correct `user_id`
+- [x] `UNIT` `submit()` auto-generates a slug from the title
+- [x] `UNIT` `submit()` queues an `EventSubmittedNotification` to the user
+- [x] `UNIT` `approve()` sets `status = approved`
+- [x] `UNIT` `approve()` sets `approved_by` to the admin user's ID
+- [x] `UNIT` `approve()` sets `approved_at` to the current timestamp
+- [x] `UNIT` `approve()` dispatches the `EventApproved` Laravel event
+- [x] `UNIT` `approve()` queues `EventApprovedNotification` to the event organizer
+- [x] `UNIT` `deny()` sets `status = denied`
+- [x] `UNIT` `deny()` sets `denial_reason` to the provided string
+- [x] `UNIT` `deny()` dispatches the `EventDenied` Laravel event
+- [x] `UNIT` `deny()` queues `EventDeniedNotification` to the event organizer
+- [x] `UNIT` `cancel()` sets `status = cancelled`
+- [x] `UNIT` `generateSlug()` returns a URL-safe slug from a given title
+- [x] `UNIT` `generateSlug()` appends a number when the generated slug already exists
 
 **File:** `tests/Unit/Services/CommentServiceTest.php`
 
-- [ ] `UNIT` `post()` creates a comment linked to the correct event and user
-- [ ] `UNIT` `post()` sets `parent_id = null` for top-level comments
-- [ ] `UNIT` `post()` queues `NewCommentNotification` to the event owner (unless they are the commenter)
-- [ ] `UNIT` `post()` does NOT send notification if the event owner is the commenter
-- [ ] `UNIT` `reply()` creates a comment with the correct `parent_id`
-- [ ] `UNIT` `reply()` queues `CommentReplyNotification` to the parent comment's author
-- [ ] `UNIT` `reply()` does NOT send notification if the replier is the parent commenter
-- [ ] `UNIT` `hide()` sets `is_hidden = true` and records `hidden_by` and `hidden_at`
-- [ ] `UNIT` `delete()` soft-deletes the comment (does not hard-delete)
+- [x] `UNIT` `post()` creates a comment linked to the correct event and user
+- [x] `UNIT` `post()` sets `parent_id = null` for top-level comments
+- [x] `UNIT` `post()` queues `NewCommentNotification` to the event owner (unless they are the commenter)
+- [x] `UNIT` `post()` does NOT send notification if the event owner is the commenter
+- [x] `UNIT` `reply()` creates a comment with the correct `parent_id`
+- [x] `UNIT` `reply()` queues `CommentReplyNotification` to the parent comment's author
+- [x] `UNIT` `reply()` does NOT send notification if the replier is the parent commenter
+- [x] `UNIT` `hide()` sets `is_hidden = true` and records `hidden_by` and `hidden_at`
+- [x] `UNIT` `delete()` soft-deletes the comment (does not hard-delete)
 
 ---
 
@@ -170,11 +170,11 @@
 
 **File:** `tests/Unit/Helpers/SlugGeneratorTest.php`
 
-- [ ] `UNIT` generates slug: `"Hello World"` → `"hello-world"`
-- [ ] `UNIT` strips special characters: `"Event! @ #2025"` → `"event-2025"` (or similar safe slug)
-- [ ] `UNIT` handles Unicode: `"Fiësta Événement"` → ASCII-safe slug
-- [ ] `UNIT` truncates very long titles to a maximum of 255 characters in slug form
-- [ ] `UNIT` handles empty string input gracefully (returns a fallback slug or throws)
+- [x] `UNIT` generates slug: `"Hello World"` → `"hello-world"`
+- [x] `UNIT` strips special characters: `"Event! @ #2025"` → `"event-2025"` (or similar safe slug)
+- [x] `UNIT` handles Unicode: `"Fiësta Événement"` → ASCII-safe slug
+- [x] `UNIT` truncates very long titles to a maximum of 255 characters in slug form
+- [x] `UNIT` handles empty string input gracefully (returns a fallback slug or throws)
 
 ---
 

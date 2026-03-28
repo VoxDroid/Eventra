@@ -1,13 +1,16 @@
 <?php
 
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReactionController;
 use App\Http\Controllers\VenueController;
 use App\Livewire\EventSubmissionWizard;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
@@ -24,7 +27,10 @@ Route::get('/organizations/{organization:slug}', [OrganizationController::class,
 Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
 Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
 
-Route::middleware('auth')->group(function () {
+// Public Events
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+
+Route::middleware(['auth', 'verified'])->group(function () {
     // Profile
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
@@ -33,16 +39,29 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Events
-    Route::get('/events', [EventController::class, 'index'])->name('events.index');
+    // Private Events
     Route::get('/events/create', EventSubmissionWizard::class)
         ->middleware('throttle:submissions')
         ->name('events.create');
     Route::get('/events/success', fn () => view('events.success'))->name('events.success');
 
-    Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');
-    Route::get('/events/{slug}/manage', [EventController::class, 'manage'])->name('events.manage');
+    Route::get('/events/{event:slug}/manage', [EventController::class, 'manage'])->name('events.manage');
+    Route::patch('/events/{event:slug}', [EventController::class, 'update'])->name('events.update');
+    Route::delete('/events/{event:slug}', [EventController::class, 'destroy'])->name('events.destroy');
+
+    // Comments
+    Route::post('/events/{event:slug}/comments', [CommentController::class, 'store'])
+        ->middleware('throttle:comments')
+        ->name('events.comments.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+    Route::patch('/comments/{comment}/hide', [CommentController::class, 'hide'])->name('comments.hide');
+
+    // Reactions
+    Route::post('/events/{event:slug}/reactions', [ReactionController::class, 'toggle'])->name('events.reactions.toggle');
 });
+
+// Public Show (moved here to avoid shadowing /events/create)
+Route::get('/events/{event:slug}', [EventController::class, 'show'])->name('events.show');
 
 Route::impersonate();
 

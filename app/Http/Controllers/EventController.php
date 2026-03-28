@@ -3,11 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Services\EventService;
 use Artesaos\SEOTools\Facades\SEOTools;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class EventController extends Controller
 {
+    public function __construct() {}
+
     /**
      * Display a listing of the approved events.
      */
@@ -24,6 +30,11 @@ class EventController extends Controller
         $event = Event::where('slug', $slug)
             ->with(['category', 'venue', 'organizer', 'comments.user', 'comments.replies.user'])
             ->firstOrFail();
+
+        // Check if event is approved, or if the user is the owner/admin
+        if ($event->status !== 'approved' && (!auth()->check() || (auth()->id() !== $event->user_id && !auth()->user()->hasRole('admin')))) {
+            abort(404);
+        }
 
         // SEO Optimization
         SEOTools::setTitle($event->title.' | Eventra');
@@ -61,5 +72,43 @@ class EventController extends Controller
             ->firstOrFail();
 
         return view('events.manage', ['event' => $event]);
+    }
+
+    /**
+     * Update the specified event.
+     */
+    public function update(Request $request, Event $event, EventService $eventService): RedirectResponse
+    {
+        if (Auth::id() !== $event->user_id && !Auth::user()->hasRole('admin')) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'venue_id' => ['required', 'exists:venues,id'],
+            'content' => ['required', 'string'],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after:start_date'],
+            'capacity' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $event->update($validated);
+
+        return redirect()->route('events.manage', $event->slug)->with('status', 'event-updated');
+    }
+
+    /**
+     * Cancel the specified event.
+     */
+    public function destroy(Event $event, EventService $eventService): RedirectResponse
+    {
+        if (Auth::id() !== $event->user_id && !Auth::user()->hasRole('admin')) {
+            abort(403);
+        }
+
+        $eventService->cancel($event);
+
+        return redirect()->route('events.index')->with('status', 'event-cancelled');
     }
 }

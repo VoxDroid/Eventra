@@ -5,16 +5,19 @@ namespace App\Livewire;
 use App\Models\Category;
 use App\Models\Event;
 use App\Models\Venue;
+use App\Services\EventService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
 #[Title('Create Event - Eventra')]
+#[Layout('layouts.app')]
 class EventSubmissionWizard extends Component
 {
     use WithFileUploads;
@@ -113,7 +116,7 @@ class EventSubmissionWizard extends Component
         $this->currentStep--;
     }
 
-    public function submit()
+    public function submit(EventService $eventService)
     {
         if (RateLimiter::tooManyAttempts('submissions:'.Auth::id(), 3)) {
             $this->addError('title', 'Too many event submissions. Please try again in an hour.');
@@ -123,8 +126,7 @@ class EventSubmissionWizard extends Component
 
         $this->validate();
 
-        $event = Event::create([
-            'user_id' => Auth::id(),
+        $eventData = [
             'category_id' => $this->category_id,
             'venue_id' => $this->venue_id,
             'title' => $this->title,
@@ -133,8 +135,9 @@ class EventSubmissionWizard extends Component
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'capacity' => $this->max_attendees,
-            'status' => 'pending',
-        ]);
+        ];
+
+        $event = $eventService->submit($eventData, Auth::user());
 
         RateLimiter::hit('submissions:'.Auth::id(), 3600);
 

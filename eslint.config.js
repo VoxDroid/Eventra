@@ -5,7 +5,7 @@ import globals from 'globals';
 
 export default [
     {
-        ignores: ['vendor/**', 'node_modules/**', 'public/**', 'storage/**', 'bootstrap/cache/**', 'resources/js/calendar.js', 'resources/js/splash.js'],
+        ignores: ['vendor/**', 'node_modules/**', 'public/**', 'storage/**', 'bootstrap/cache/**', 'resources/js/calendar.js', 'resources/js/splash.js', 'coverage-report/**'],
     },
     js.configs.recommended,
     ...pluginVue.configs['flat/essential'],

@@ -2,27 +2,83 @@
 
 namespace App\Services;
 
+use App\Helpers\SlugGenerator;
 use App\Models\Event;
 use App\Models\User;
+use App\Notifications\EventApprovedNotification;
+use App\Notifications\EventDeniedNotification;
+use App\Notifications\EventSubmittedNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 
 class EventService
 {
+    public function __construct(protected SlugGenerator $slugGenerator) {}
+
     /**
-     * Handle event creation with optional automatic approval.
+     * Submit a new event for review.
      */
-    public function createEvent(array $data, User $organizer): Event
+    public function submit(array $data, User $organizer): Event
     {
         return DB::transaction(function () use ($data, $organizer) {
             $data['user_id'] = $organizer->id;
-
-            // Default status to pending, admin can approve later
             $data['status'] = 'pending';
+            $data['slug'] = $this->generateSlug($data['title']);
 
-            // Activity log will automatically log this via the model trait
+            $event = Event::create($data);
 
-            return Event::create($data);
+            // Notify organizer
+            $organizer->notify(new EventSubmittedNotification($event));
+
+            // Notify Admins
+            $admins = User::role('admin')->get();
+            Notification::send($admins, new EventSubmittedNotification($event));
+
+            return $event;
         });
+    }
+
+    /**
+     * Approve a pending event.
+     */
+    public function approve(Event $event, User $admin): void
+    {
+        $event->update([
+            'status' => 'approved',
+            'approved_by' => $admin->id,
+            'approved_at' => now(),
+        ]);
+
+        $event->organizer->notify(new EventApprovedNotification($event));
+    }
+
+    /**
+     * Deny a pending event.
+     */
+    public function deny(Event $event, string $reason): void
+    {
+        $event->update([
+            'status' => 'denied',
+            'reason' => $reason,
+        ]);
+
+        $event->organizer->notify(new EventDeniedNotification($event, $reason));
+    }
+
+    /**
+     * Cancel an event.
+     */
+    public function cancel(Event $event): void
+    {
+        $event->update(['status' => 'cancelled']);
+    }
+
+    /**
+     * Generate a unique slug for an event.
+     */
+    public function generateSlug(string $title): string
+    {
+        return $this->slugGenerator->generate($title, Event::class);
     }
 
     /**
@@ -35,18 +91,5 @@ class EventService
         }
 
         return $event->attendees()->count() >= $event->capacity;
-    }
-
-    /**
-     * Update the status of an event.
-     */
-    public function updateStatus(Event $event, string $status, ?string $reason = null): void
-    {
-        $event->update([
-            'status' => $status,
-            'reason' => $reason,
-        ]);
-
-        // Trigger notification later via listeners
     }
 }

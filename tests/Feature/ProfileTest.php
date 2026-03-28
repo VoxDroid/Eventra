@@ -2,6 +2,8 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -49,4 +51,20 @@ test('profile page is not accessible for guests', function () {
     $response = get('/profile/edit');
 
     $response->assertRedirect('/login');
+});
+
+test('avatar can be updated', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+
+    $file = UploadedFile::fake()->image('avatar.jpg');
+
+    $response = actingAs($user)->post('/profile/avatar', [
+        'avatar' => $file,
+    ]);
+
+    $response->assertRedirect('/profile/edit');
+    $response->assertSessionHas('status', 'avatar-updated');
+
+    expect($user->fresh()->getMedia('avatars'))->not->toBeEmpty();
 });

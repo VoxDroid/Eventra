@@ -26,7 +26,7 @@ repos:
 
       - id: phpunit
         name: Unit & Feature Tests
-        entry: php artisan test
+        entry: php -d memory_limit=-1 vendor/bin/pest
         language: system
         types: [php]
         pass_filenames: false

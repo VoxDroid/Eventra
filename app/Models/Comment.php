@@ -33,6 +33,13 @@ class Comment extends Model
         'parent_id',
         'content',
         'is_hidden',
+        'hidden_by',
+        'hidden_at',
+    ];
+
+    protected $casts = [
+        'is_hidden' => 'boolean',
+        'hidden_at' => 'datetime',
     ];
 
     /** @return BelongsTo<Event, $this> */

@@ -1,0 +1,71 @@
+<?php
+
+use App\Livewire\EventSubmissionWizard;
+use App\Models\Category;
+use App\Models\User;
+use App\Models\Venue;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
+
+uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    Role::firstOrCreate(['name' => 'admin']);
+    $this->user = User::factory()->create();
+    $this->category = Category::factory()->create();
+    $this->venue = Venue::factory()->create();
+});
+
+test('it can navigate through the wizard', function () {
+    Livewire::actingAs($this->user)
+        ->test(EventSubmissionWizard::class)
+        ->assertSet('currentStep', 1)
+        ->set('title', 'Test Event')
+        ->set('category_id', $this->category->id)
+        ->set('description', 'This is a long enough description for the event creation wizard.')
+        ->call('nextStep')
+        ->assertSet('currentStep', 2)
+        ->set('venue_id', $this->venue->id)
+        ->set('start_date', now()->addDays(1)->format('Y-m-d H:i:s'))
+        ->set('end_date', now()->addDays(1)->addHours(2)->format('Y-m-d H:i:s'))
+        ->call('nextStep')
+        ->assertSet('currentStep', 3);
+});
+
+test('it validates step 1', function () {
+    Livewire::actingAs($this->user)
+        ->test(EventSubmissionWizard::class)
+        ->set('title', '')
+        ->call('nextStep')
+        ->assertHasErrors(['title' => 'required'])
+        ->assertSet('currentStep', 1);
+});
+
+test('it can submit the event', function () {
+    Storage::fake('public');
+    $file = UploadedFile::fake()->image('banner.jpg');
+
+    Livewire::actingAs($this->user)
+        ->test(EventSubmissionWizard::class)
+        ->set('title', 'Final Event')
+        ->set('category_id', $this->category->id)
+        ->set('description', 'This is a long enough description for the event creation wizard.')
+        ->call('nextStep')
+        ->set('venue_id', $this->venue->id)
+        ->set('start_date', now()->addDays(1)->format('Y-m-d H:i:s'))
+        ->set('end_date', now()->addDays(1)->addHours(2)->format('Y-m-d H:i:s'))
+        ->call('nextStep')
+        ->set('max_attendees', 100)
+        ->set('banner', $file)
+        ->call('submit')
+        ->assertRedirect(route('events.success'));
+
+    $this->assertDatabaseHas('events', [
+        'title' => 'Final Event',
+        'user_id' => $this->user->id,
+        'status' => 'pending',
+    ]);
+});

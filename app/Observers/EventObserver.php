@@ -42,7 +42,7 @@ class EventObserver
      */
     protected function checkVenueConflict(Event $event): void
     {
-        if ($this->conflictService->isVenueBooked(
+        if ($this->conflictService->hasConflict(
             $event->venue_id,
             $event->start_date,
             $event->end_date ?? $event->start_date->addHours(2),

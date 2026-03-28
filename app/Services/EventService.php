@@ -19,11 +19,9 @@ class EventService
             // Default status to pending, admin can approve later
             $data['status'] = 'pending';
 
-            $event = Event::create($data);
-
             // Activity log will automatically log this via the model trait
 
-            return $event;
+            return Event::create($data);
         });
     }
 

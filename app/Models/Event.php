@@ -3,35 +3,52 @@
 namespace App\Models;
 
 use Database\Factories\EventFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-#[Fillable([
-    'title',
-    'slug',
-    'content',
-    'category_id',
-    'venue_id',
-    'start_date',
-    'end_date',
-    'capacity',
-    'status',
-    'reason',
-    'user_id',
-])]
+/**
+ * @property int $id
+ * @property string $title
+ * @property string $slug
+ * @property string $content
+ * @property int $category_id
+ * @property int $venue_id
+ * @property Carbon $start_date
+ * @property Carbon $end_date
+ * @property int|null $capacity
+ * @property string $status
+ * @property string|null $reason
+ * @property int $user_id
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 class Event extends Model implements HasMedia
 {
     /** @use HasFactory<EventFactory> */
     use HasFactory, InteractsWithMedia, LogsActivity, SoftDeletes;
+
+    protected $fillable = [
+        'title',
+        'slug',
+        'content',
+        'category_id',
+        'venue_id',
+        'start_date',
+        'end_date',
+        'capacity',
+        'status',
+        'reason',
+        'user_id',
+    ];
 
     protected $casts = [
         'start_date' => 'datetime',
@@ -39,34 +56,60 @@ class Event extends Model implements HasMedia
         'capacity' => 'integer',
     ];
 
+    /** @return BelongsTo<Category, $this> */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    /** @return BelongsTo<Venue, $this> */
     public function venue(): BelongsTo
     {
         return $this->belongsTo(Venue::class);
     }
 
+    /** @return BelongsTo<User, $this> */
     public function organizer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /** @return HasMany<Comment, $this> */
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
     }
 
+    /** @return MorphMany<Reaction, $this> */
     public function reactions(): MorphMany
     {
         return $this->morphMany(Reaction::class, 'target');
     }
 
+    /** @return HasMany<Attendee, $this> */
     public function attendees(): HasMany
     {
         return $this->hasMany(Attendee::class);
+    }
+
+    public function scopeApproved($query)
+    {
+        return $query->where('status', 'approved');
+    }
+
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
+    public function scopeDenied($query)
+    {
+        return $query->where('status', 'denied');
+    }
+
+    public function scopeCancelled($query)
+    {
+        return $query->where('status', 'cancelled');
     }
 
     public function getActivitylogOptions(): LogOptions

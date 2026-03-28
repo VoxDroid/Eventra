@@ -40,7 +40,7 @@ return new class extends Migration
 
         $schema->create('telescope_entries_tags', function (Blueprint $table) {
             $table->uuid('entry_uuid');
-            $table->string('tag');
+            $table->string('tag', 100);
 
             $table->primary(['entry_uuid', 'tag']);
             $table->index('tag');
@@ -52,7 +52,7 @@ return new class extends Migration
         });
 
         $schema->create('telescope_monitoring', function (Blueprint $table) {
-            $table->string('tag')->primary();
+            $table->string('tag', 100)->primary();
         });
     }
 

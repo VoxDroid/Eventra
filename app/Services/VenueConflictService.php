@@ -10,7 +10,7 @@ class VenueConflictService
     /**
      * Check if a venue is already booked for a specific time range.
      */
-    public function isVenueBooked(int $venueId, string|Carbon $startDate, string|Carbon $endDate, ?int $excludeEventId = null): bool
+    public function hasConflict(int $venueId, string|Carbon $startDate, string|Carbon $endDate, ?int $excludeEventId = null): bool
     {
         $start = Carbon::parse($startDate);
         $end = Carbon::parse($endDate);

@@ -15,6 +15,7 @@ return new class extends Migration
             $blueprint->id();
             $blueprint->foreignId('event_id')->constrained()->cascadeOnDelete();
             $blueprint->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $blueprint->foreignId('parent_id')->nullable()->constrained('comments')->cascadeOnDelete();
             $blueprint->text('content');
             $blueprint->timestamps();
             $blueprint->softDeletes();

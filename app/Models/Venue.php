@@ -29,6 +29,11 @@ class Venue extends Model
         'capacity' => 'integer',
     ];
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'active');
+    }
+
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);

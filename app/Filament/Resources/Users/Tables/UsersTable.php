@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Filament\Resources\Users\Tables;
+
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
+
+class UsersTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                ImageColumn::make('avatar')
+                    ->circular()
+                    ->disk('public'),
+                TextColumn::make('name')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('username')
+                    ->searchable()
+                    ->sortable()
+                    ->copyable()
+                    ->fontFamily('mono'),
+                TextColumn::make('email')
+                    ->label('Email address')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('roles.name')
+                    ->badge()
+                    ->color('indigo')
+                    ->searchable(),
+                TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'active' => 'success',
+                        'restricted' => 'warning',
+                        'banned' => 'danger',
+                        default => 'gray',
+                    })
+                    ->sortable(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                SelectFilter::make('status')
+                    ->options([
+                        'active' => 'Active',
+                        'restricted' => 'Restricted',
+                        'banned' => 'Banned',
+                    ]),
+                SelectFilter::make('roles')
+                    ->relationship('roles', 'name')
+                    ->multiple()
+                    ->preload(),
+            ])
+            ->recordActions([
+                ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make(),
+                    Action::make('ban')
+                        ->icon('heroicon-o-no-symbol')
+                        ->color('danger')
+                        ->requiresConfirmation()
+                        ->action(fn ($record) => $record->update(['status' => 'banned']))
+                        ->visible(fn ($record) => $record->status !== 'banned' && Auth::id() !== $record->id),
+                    Action::make('unban')
+                        ->icon('heroicon-o-check-circle')
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->action(fn ($record) => $record->update(['status' => 'active']))
+                        ->visible(fn ($record) => $record->status === 'banned'),
+                    Action::make('impersonate')
+                        ->icon('heroicon-o-user-plus')
+                        ->color('warning')
+                        ->action(function ($record) {
+                            Auth::user()->impersonate($record);
+
+                            return redirect('/');
+                        })
+                        ->visible(fn ($record) => Auth::user()->hasRole('super_admin') && Auth::id() !== $record->id),
+                ]),
+            ])
+            ->bulkActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}

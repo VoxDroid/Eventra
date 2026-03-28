@@ -12,8 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $blueprint) {
+            $blueprint->string('username', 100)->unique()->after('name');
+            $blueprint->string('avatar', 500)->nullable()->after('password');
             $blueprint->longText('bio')->nullable();
-            $blueprint->enum('status', ['active', 'banned'])->default('active');
+            $blueprint->enum('status', ['active', 'restricted', 'banned'])->default('active');
             $blueprint->string('phone_number')->nullable();
         });
     }
@@ -24,7 +26,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $blueprint) {
-            $blueprint->dropColumn(['bio', 'status', 'phone_number']);
+            $blueprint->dropColumn(['username', 'avatar', 'bio', 'status', 'phone_number']);
         });
     }
 };

@@ -2,7 +2,7 @@
     {{-- Controls --}}
     <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl">
         <div class="relative w-full md:w-96 group">
-            <input type="text" wire:model.live="search" placeholder="Search by name or email..." 
+            <input type="text" wire:model.live="search" placeholder="Search by name or email..."
                 class="w-full bg-slate-800 border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
             <svg class="absolute left-3 top-3 h-4 w-4 text-slate-500 group-focus-within:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -71,7 +71,7 @@
                                         <span class="absolute bottom-full right-0 mb-2 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-[9px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap uppercase font-bold">Mark Attended</span>
                                     </button>
                                 @endif
-                                
+
                                 @if($attendee->status !== 'cancelled')
                                     <button wire:click="markAsCancelled({{ $attendee->id }})" class="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg transition-all active:scale-95 group relative">
                                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -99,7 +99,7 @@
                 </tbody>
             </table>
         </div>
-        
+
         @if($attendees->hasPages())
            <div class="px-6 py-4 bg-slate-950/30 border-t border-white/5">
                 {{ $attendees->links() }}

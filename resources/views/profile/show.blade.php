@@ -10,7 +10,7 @@
             <div>
                 <h2 class="text-base font-semibold leading-7 text-white font-display">Detailed Profile</h2>
                 <p class="mt-1 text-sm leading-6 text-slate-400">Basic information about the member.</p>
-                
+
                 <div class="mt-6 flex items-center gap-x-4">
                     <img src="{{ $user->getAvatarUrl() }}" alt="" class="h-24 w-24 rounded-full bg-slate-800 object-cover ring-2 ring-indigo-500/50 p-0.5">
                     <div>

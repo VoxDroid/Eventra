@@ -30,7 +30,7 @@
                     </span>
                 </h1>
             </div>
-            
+
             <div class="flex items-center gap-3">
                  <a href="{{ route('events.show', $event->slug) }}" class="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white transition-all text-xs font-bold uppercase tracking-widest active:scale-95">
                     Public View

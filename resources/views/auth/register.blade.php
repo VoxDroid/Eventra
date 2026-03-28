@@ -10,7 +10,7 @@
             <div>
                 <label for="name" class="block text-sm font-medium leading-6 text-slate-300">Full Name</label>
                 <div class="mt-2">
-                    <input id="name" name="name" type="text" autocomplete="name" required 
+                    <input id="name" name="name" type="text" autocomplete="name" required
                         class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="John Doe" value="{{ old('name') }}">
                     @error('name')
@@ -22,7 +22,7 @@
             <div>
                 <label for="username" class="block text-sm font-medium leading-6 text-slate-300">Username</label>
                 <div class="mt-2">
-                    <input id="username" name="username" type="text" autocomplete="username" required 
+                    <input id="username" name="username" type="text" autocomplete="username" required
                         class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="johndoe" value="{{ old('username') }}">
                     @error('username')
@@ -34,7 +34,7 @@
             <div>
                 <label for="email" class="block text-sm font-medium leading-6 text-slate-300">Email Address</label>
                 <div class="mt-2">
-                    <input id="email" name="email" type="email" autocomplete="email" required 
+                    <input id="email" name="email" type="email" autocomplete="email" required
                         class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="john@example.com" value="{{ old('email') }}">
                     @error('email')
@@ -47,7 +47,7 @@
                 <div>
                     <label for="password" class="block text-sm font-medium leading-6 text-slate-300">Password</label>
                     <div class="mt-2">
-                        <input id="password" name="password" type="password" autocomplete="new-password" required 
+                        <input id="password" name="password" type="password" autocomplete="new-password" required
                             class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                             placeholder="••••••••">
                     </div>
@@ -55,7 +55,7 @@
                 <div>
                     <label for="password_confirmation" class="block text-sm font-medium leading-6 text-slate-300">Confirm</label>
                     <div class="mt-2">
-                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required 
+                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required
                             class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                             placeholder="••••••••">
                     </div>
@@ -68,7 +68,7 @@
             </div>
 
             <div>
-                <button type="submit" 
+                <button type="submit"
                     class="flex w-full justify-center rounded-lg bg-indigo-600 px-3 py-3 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all duration-300 transform active:scale-95 hover:shadow-indigo-500/25 hover:shadow-lg">
                     Create Account
                 </button>

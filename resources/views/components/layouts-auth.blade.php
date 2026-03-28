@@ -30,7 +30,7 @@
                     <img class="h-16 w-auto transition-transform group-hover:scale-105 duration-500" src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}">
                 </a>
             </div>
-            
+
             <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-8 shadow-2xl rounded-2xl ring-1 ring-white/10 sm:p-10">
                 {{ $slot }}
             </div>

@@ -4,34 +4,38 @@
             'like' => [
                 'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 10h4.708c.954 0 1.815.422 2.396 1.1a3 3 0 01.3 3.654l-2.004 3.016A3 3 0 0116.904 19H8V10l3.172-3.172A4 4 0 0114 5.658V10zM8 10H4v9h4"></path></svg>',
                 'label' => 'Like',
-                'color' => 'indigo'
+                'color' => 'indigo',
+                'shadow' => 'shadow-[0_0_20px_rgba(var(--indigo-500-rgb),0.1)]'
             ],
             'love' => [
                 'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>',
                 'label' => 'Love',
-                'color' => 'rose'
+                'color' => 'rose',
+                'shadow' => 'shadow-[0_0_20px_rgba(var(--rose-500-rgb),0.1)]'
             ],
             'fire' => [
                 'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.99 7.99 0 0120 13a7.99 7.99 0 01-2.343 5.657z"></path></svg>',
                 'label' => 'Fire',
-                'color' => 'amber'
+                'color' => 'amber',
+                'shadow' => 'shadow-[0_0_20px_rgba(var(--amber-500-rgb),0.1)]'
             ],
             'clap' => [
                 'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
                 'label' => 'Wow',
-                'color' => 'emerald'
+                'color' => 'emerald',
+                'shadow' => 'shadow-[0_0_20px_rgba(var(--emerald-500-rgb),0.1)]'
             ],
         ];
     @endphp
 
     @foreach($types as $type => $data)
-        <button wire:click="toggleReaction('{{ $type }}')" 
+        <button wire:click="toggleReaction('{{ $type }}')"
             @click="animating = '{{ $type }}'; setTimeout(() => animating = null, 500)"
             class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 transition-all duration-300
-                {{ in_array($type, $userReactions) 
-                    ? 'bg-'.$data['color'].'-500/20 border-'.$data['color'].'-500/50 text-'.$data['color'].'-400 shadow-[0_0_20px_rgba(var(--'.$data['color'].'-500-rgb),0.1)]' 
+                {{ in_array($type, $userReactions)
+                    ? 'bg-'.$data['color'].'-500/20 border-'.$data['color'].'-500/50 text-'.$data['color'].'-400 ' . $data['shadow']
                     : 'bg-slate-950/40 border-white/5 text-slate-500 hover:border-white/20 hover:text-slate-200 hover:bg-slate-900' }}">
-            
+
             <div :class="animating === '{{ $type }}' ? 'animate-bounce' : ''" class="transition-transform group-hover:scale-110">
                 {!! $data['icon'] !!}
             </div>

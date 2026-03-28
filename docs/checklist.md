@@ -924,64 +924,64 @@
 
 ### 6.1 Database Management Page (Filament)
 
-- [ ] `php artisan make:filament-page DatabaseManager`
-- [ ] >> `app/Filament/Pages/DatabaseManager.php`
-  - [ ] Protected by `AccessDatabaseManager` permission
-  - [ ] Section 1: Connection status card (green/red indicator, database name, host, version)
-  - [ ] Section 2: Table list table — table name, row count, size on disk, index count. Refreshes via Livewire action
-  - [ ] Section 3: Migration status table — migration filename, status (run/pending), ran_at
-  - [ ] Section 4: Artisan Commands panel — buttons for: `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart`, `migrate` (with strong confirmation modal for migrate). Each button shows a loading spinner. Output shown in a log panel after running.
-  - [ ] Section 5: Backup panel — "Run Backup Now" button (dispatches Spatie backup job), "View Backups" list showing backup files with download links
-  - [ ] Section 6: Read-only SQL query panel — textarea for SELECT queries only. Submit button runs query (validates first word is SELECT, else rejects). Results shown in a table. Limited to 100 rows.
-  - [ ] !! Hard-block any non-SELECT queries at the controller/page level
+- [x] `php artisan make:filament-page DatabaseManager`
+- [x] >> `app/Filament/Pages/DatabaseManager.php`
+  - [x] Protected by `AccessDatabaseManager` permission
+  - [x] Section 1: Connection status card (green/red indicator, database name, host, version)
+  - [x] Section 2: Table list table — table name, row count, size on disk, index count. Refreshes via Livewire action
+  - [x] Section 3: Migration status table — migration filename, status (run/pending), ran_at
+  - [x] Section 4: Artisan Commands panel — buttons for: `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart`, `migrate` (with strong confirmation modal for migrate). Each button shows a loading spinner. Output shown in a log panel after running.
+  - [x] Section 5: Backup panel — "Run Backup Now" button (dispatches Spatie backup job), "View Backups" list showing backup files with download links
+  - [x] Section 6: Read-only SQL query panel — textarea for SELECT queries only. Submit button runs query (validates first word is SELECT, else rejects). Results shown in a table. Limited to 100 rows.
+  - [x] !! Hard-block any non-SELECT queries at the controller/page level
 
 ### 6.2 Reports Page (Filament)
 
-- [ ] `php artisan make:filament-page Reports`
-- [ ] >> `app/Filament/Pages/Reports.php`
-  - [ ] Protected by `ExportReports` permission
-  - [ ] Filter panel: date range, category, status
-  - [ ] Report 1: Events Summary — events per category, per status, per venue (pie/bar charts)
-  - [ ] Report 2: User Activity — new registrations per month, most active organizers, top commenters
-  - [ ] Report 3: Venue Usage — events per venue, conflict rate
-  - [ ] Export buttons: CSV export for each report section (queued job, file emailed or downloadable link)
-  - [ ] Use Filament v4's built-in chart widgets for visual reports
+- [x] `php artisan make:filament-page Reports`
+- [x] >> `app/Filament/Pages/Reports.php`
+  - [x] Protected by `ExportReports` permission
+  - [x] Filter panel: date range, category, status
+  - [x] Report 1: Events Summary — events per category, per status, per venue (pie/bar charts)
+  - [x] Report 2: User Activity — new registrations per month, most active organizers, top commenters
+  - [x] Report 3: Venue Usage — events per venue, conflict rate
+  - [x] Export buttons: CSV export for each report section (queued job, file emailed or downloadable link)
+  - [x] Use Filament v4's built-in chart widgets for visual reports
 
 ### 6.3 Settings Page (Filament)
 
-- [ ] `php artisan make:filament-page Settings`
-- [ ] >> `app/Filament/Pages/Settings.php`
-  - [ ] Protected by `ManageSettings` permission
-  - [ ] Uses a settings storage approach: store settings in `config` table or JSON file (use `spatie/laravel-settings` or a simple `settings` DB table)
-  - [ ] Fields:
-    - [ ] System Name (text)
-    - [ ] Contact Email (email)
-    - [ ] Allow Event Submissions (toggle) — if off, submission form shows "Submissions are currently closed"
-    - [ ] Require Email Verification (toggle)
-    - [ ] Max Event Duration in Hours (number)
-    - [ ] Maintenance Mode (toggle) — calls `php artisan down`/`up` via Artisan facade
-    - [ ] Mail Driver Display (read-only — shows current `MAIL_MAILER` from env)
-  - [ ] Save action with success notification
+- [x] `php artisan make:filament-page Settings`
+- [x] >> `app/Filament/Pages/Settings.php`
+  - [x] Protected by `ManageSettings` permission
+  - [x] Uses a settings storage approach: store settings in `config` table or JSON file (use `spatie/laravel-settings` or a simple `settings` DB table)
+  - [x] Fields:
+    - [x] System Name (text)
+    - [x] Contact Email (email)
+    - [x] Allow Event Submissions (toggle) — if off, submission form shows "Submissions are currently closed"
+    - [x] Require Email Verification (toggle)
+    - [x] Max Event Duration in Hours (number)
+    - [x] Maintenance Mode (toggle) — calls `php artisan down`/`up` via Artisan facade
+    - [x] Mail Driver Display (read-only — shows current `MAIL_MAILER` from env)
+  - [x] Save action with success notification
 
 ### 6.4 Telescope Integration (Dev Only)
 
-- [ ] >> `app/Providers/TelescopeServiceProvider.php` — confirm Telescope is only enabled when `TELESCOPE_ENABLED=true`
-- [ ] Add Telescope to `app.php` providers conditionally
-- [ ] Restrict Telescope dashboard to `super_admin` users via `TelescopeServiceProvider::gate()`
-- [ ] Verify Telescope dashboard loads at `/telescope`
-- [ ] Telescope should track: requests, exceptions, queries (with slow query highlighting), jobs, mail, notifications, cache hits/misses
+- [x] >> `app/Providers/TelescopeServiceProvider.php` — confirm Telescope is only enabled when `TELESCOPE_ENABLED=true`
+- [x] Add Telescope to `app.php` providers conditionally
+- [x] Restrict Telescope dashboard to `super_admin` users via `TelescopeServiceProvider::gate()`
+- [x] Verify Telescope dashboard loads at `/telescope`
+- [x] Telescope should track: requests, exceptions, queries (with slow query highlighting), jobs, mail, notifications, cache hits/misses
 
 ### 6.5 Spatie Backup Configuration
 
-- [ ] >> `config/backup.php` — configure:
-  - [ ] Backup name: `Eventra`
-  - [ ] Include MySQL database
-  - [ ] Include `storage/app` directory
-  - [ ] Destination: local disk (`storage/app/backups/`)
-  - [ ] Cleanup strategy: keep last 7 daily backups, last 4 weekly, last 3 monthly
-  - [ ] Notifications: email notification to admin on backup failure
-- [ ] Schedule backup in `routes/console.php`: `->dailyAt('02:00')`
-- [ ] Test backup: `php artisan backup:run`
+- [x] >> `config/backup.php` — configure:
+  - [x] Backup name: `Eventra`
+  - [x] Include MySQL database
+  - [x] Include `storage/app` directory
+  - [x] Destination: local disk (`storage/app/backups/`)
+  - [x] Cleanup strategy: keep last 7 daily backups, last 4 weekly, last 3 monthly
+  - [x] Notifications: email notification to admin on backup failure
+- [x] Schedule backup in `routes/console.php`: `->dailyAt('02:00')`
+- [x] Test backup: `php artisan backup:run`
 
 ---
 

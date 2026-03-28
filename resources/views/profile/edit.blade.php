@@ -38,7 +38,7 @@
                     <div class="col-span-full">
                         <label for="bio" class="block text-sm font-medium leading-6 text-slate-300">Bio</label>
                         <div class="mt-2">
-                            <textarea id="bio" name="bio" rows="3" 
+                            <textarea id="bio" name="bio" rows="3"
                                 class="block w-full rounded-lg border-0 bg-white/5 py-2.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all">{{ old('bio', $user->bio) }}</textarea>
                         </div>
                         <p class="mt-3 text-sm leading-6 text-slate-500">Write a few sentences about yourself.</p>
@@ -70,7 +70,7 @@
                         <img src="{{ $user->getAvatarUrl() }}" id="avatar-preview" alt="" class="h-24 w-24 flex-none rounded-full bg-slate-800 object-cover ring-2 ring-white/10">
                         <div>
                             <input type="file" name="avatar" id="avatar-input" class="hidden" accept="image/*">
-                            <button type="button" onclick="document.getElementById('avatar-input').click()" 
+                            <button type="button" onclick="document.getElementById('avatar-input').click()"
                                 class="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-white/20 transition-all">Change Avatar</button>
                             <p class="mt-2 text-xs leading-5 text-slate-400">JPG, GIF or PNG. Max size of 2MB.</p>
                             @error('avatar') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror

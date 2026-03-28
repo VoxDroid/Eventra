@@ -888,7 +888,7 @@ function actingAsMember(): User {
 abstract class TestCase extends BaseTestCase {
     use RefreshDatabase;  // Resets DB between each test (in-memory SQLite)
     use WithFaker;
-    
+
     protected function setUp(): void {
         parent::setUp();
         $this->seed(RolesAndPermissionsSeeder::class); // Roles available in every test

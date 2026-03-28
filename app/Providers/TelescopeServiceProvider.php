@@ -53,11 +53,8 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      *
      * This gate determines who can access Telescope in non-local environments.
      */
-    #[\Override]
     protected function gate(): void
     {
-        Gate::define('viewTelescope', fn (User $user) => in_array($user->email, [
-            //
-        ]));
+        Gate::define('viewTelescope', fn (User $user) => $user->hasRole('super_admin'));
     }
 }

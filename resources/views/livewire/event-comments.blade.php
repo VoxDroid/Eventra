@@ -4,15 +4,15 @@
         <div class="relative group">
             <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl blur opacity-25 group-focus-within:opacity-50 transition duration-1000"></div>
             <div class="relative bg-slate-900 rounded-2xl border border-white/5 p-1 shadow-2xl">
-                <textarea wire:model="content" placeholder="Leave a thoughtful comment..." 
+                <textarea wire:model="content" placeholder="Leave a thoughtful comment..."
                     class="w-full bg-transparent border-none rounded-2xl px-6 py-5 text-white focus:ring-0 transition-all placeholder-slate-600 resize-none min-h-[140px] text-sm leading-relaxed"></textarea>
-                
+
                 <div class="flex items-center justify-between px-4 py-3 border-t border-white/5 bg-white/2 rounded-b-2xl">
                     <div class="flex items-center gap-3 ml-2">
                         <img src="{{ auth()->user()->getAvatarUrl() }}" class="w-6 h-6 rounded-full border border-white/10" alt="">
                         <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">{{ auth()->user()->username }}</span>
                     </div>
-                    <button wire:click="postComment" 
+                    <button wire:click="postComment"
                         class="px-8 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-xl shadow-xl shadow-indigo-500/20 transition-all active:scale-95 text-[10px] uppercase tracking-[0.2em] transform">
                         Post Discussion
                     </button>
@@ -58,9 +58,9 @@
                                 @endif
                                 <span class="text-[10px] uppercase font-black text-slate-600 tracking-tighter">{{ $comment->created_at->diffForHumans() }}</span>
                             </div>
-                            
+
                             @if ($comment->user_id === auth()->id() || auth()->user()?->hasRole('super_admin'))
-                                <button wire:click="deleteComment({{ $comment->id }})" wire:confirm="Remove this comment?" 
+                                <button wire:click="deleteComment({{ $comment->id }})" wire:confirm="Remove this comment?"
                                     class="opacity-0 group-hover/comment:opacity-100 p-2 text-slate-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-xl transition-all">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                                 </button>
@@ -73,7 +73,7 @@
 
                     <div class="flex items-center gap-6 ml-2">
                         @auth
-                            <button @click="replyingTo = replyingTo === {{ $comment->id }} ? null : {{ $comment->id }}" 
+                            <button @click="replyingTo = replyingTo === {{ $comment->id }} ? null : {{ $comment->id }}"
                                 class="text-[10px] font-black text-indigo-400 hover:text-white transition-all uppercase tracking-[0.2em] flex items-center gap-2">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" /></svg>
                                 Reply

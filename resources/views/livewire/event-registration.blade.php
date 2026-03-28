@@ -1,6 +1,6 @@
 <div class="space-y-6">
     @if(session()->has('registration-status'))
-        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)" 
+        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)"
              x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
              x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
              class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold text-center shadow-lg shadow-indigo-500/5">
@@ -21,8 +21,8 @@
                 </div>
                 <p class="text-[10px] text-center text-emerald-500/60 uppercase font-bold tracking-widest mt-4">See you at the event!</p>
             </div>
-            
-            <button wire:click="cancel" wire:confirm="Are you sure you want to cancel your registration? This action cannot be undone." 
+
+            <button wire:click="cancel" wire:confirm="Are you sure you want to cancel your registration? This action cannot be undone."
                 class="w-full group flex items-center justify-center gap-2 py-3 text-[10px] font-black text-slate-500 hover:text-rose-500 transition-all uppercase tracking-[0.3em]">
                 <svg class="w-4 h-4 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -38,7 +38,7 @@
                     <p class="text-xs text-rose-400/60 italic font-medium tracking-tight">Join the waitlist or check back later for cancellations.</p>
                 </div>
             @else
-                <button wire:click="register" 
+                <button wire:click="register"
                     class="relative w-full group overflow-hidden bg-indigo-600 hover:bg-indigo-500 text-white font-black py-5 px-8 rounded-3xl shadow-[0_20px_40px_rgba(79,70,229,0.3)] hover:shadow-[0_25px_50px_rgba(79,70,229,0.5)] transition-all hover:-translate-y-1 active:scale-[0.98] uppercase tracking-[0.3em] text-sm">
                     <div class="relative z-10 flex items-center justify-center gap-3">
                         Claim My Spot
@@ -47,7 +47,7 @@
                         </svg>
                     </div>
                 </button>
-                
+
                 <div class="flex items-center justify-between px-4 py-2 bg-white/3 rounded-2xl border border-white/5">
                     <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Available Spots</span>
                     <span class="text-xs font-black {{ $event->capacity > 0 ? 'text-indigo-400' : 'text-emerald-400' }} tracking-tighter">

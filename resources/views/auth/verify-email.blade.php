@@ -14,7 +14,7 @@
         <div class="mt-4 flex items-center justify-between gap-4">
             <form method="POST" action="{{ route('verification.send') }}" class="flex-1">
                 @csrf
-                <button type="submit" 
+                <button type="submit"
                     class="flex w-full justify-center rounded-lg bg-indigo-600 px-3 py-3 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all duration-300 transform active:scale-95 hover:shadow-indigo-500/25 hover:shadow-lg">
                     Resend Email
                 </button>

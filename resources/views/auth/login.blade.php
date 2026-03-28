@@ -10,7 +10,7 @@
             <div>
                 <label for="email" class="block text-sm font-medium leading-6 text-slate-300">Email Address</label>
                 <div class="mt-2 relative">
-                    <input id="email" name="email" type="email" autocomplete="email" required 
+                    <input id="email" name="email" type="email" autocomplete="email" required
                         class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="john@example.com">
                     @error('email')
@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 <div class="mt-2">
-                    <input id="password" name="password" type="password" autocomplete="current-password" required 
+                    <input id="password" name="password" type="password" autocomplete="current-password" required
                         class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="••••••••">
                     @error('password')
@@ -37,13 +37,13 @@
             </div>
 
             <div class="flex items-center">
-                <input id="remember" name="remember" type="checkbox" 
+                <input id="remember" name="remember" type="checkbox"
                     class="h-4 w-4 rounded border-white/10 bg-white/5 text-indigo-600 focus:ring-indigo-600 focus:ring-offset-slate-900">
                 <label for="remember" class="ml-3 block text-sm leading-6 text-slate-400">Remember me</label>
             </div>
 
             <div>
-                <button type="submit" 
+                <button type="submit"
                     class="flex w-full justify-center rounded-lg bg-indigo-600 px-3 py-3 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all duration-300 transform active:scale-95 hover:shadow-indigo-500/25 hover:shadow-lg">
                     Sign In
                 </button>

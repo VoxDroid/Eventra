@@ -4,7 +4,7 @@
         <div class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80" aria-hidden="true">
             <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
         </div>
-        
+
         <div class="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-32 lg:flex lg:px-8 lg:py-40">
             <div class="mx-auto max-w-2xl flex-shrink-0 lg:mx-0 lg:max-w-xl lg:pt-8">
                 <div class="mt-24 sm:mt-32 lg:mt-16">
@@ -33,7 +33,7 @@
                     </a>
                 </div>
             </div>
-            
+
             <div class="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-32">
                 <div class="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
                     <div class="-m-2 rounded-xl bg-slate-900/50 p-2 ring-1 ring-inset ring-white/10 lg:-m-4 lg:rounded-2xl lg:p-4 backdrop-blur-sm">
@@ -72,21 +72,21 @@
                 <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl font-display">Editor's Picks</h2>
                 <p class="mt-2 text-lg leading-8 text-slate-400">Hand-picked experiences you shouldn't miss.</p>
             </div>
-            
+
             <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
                 @foreach($featuredEvents as $event)
                 <article class="flex flex-col items-start group relative">
                     <div class="relative w-full aspect-[16/9] overflow-hidden rounded-2xl bg-slate-800">
                         <img src="{{ $event->getBannerUrl() }}" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent"></div>
-                        
+
                         <div class="absolute top-4 left-4">
                             <span class="inline-flex items-center rounded-md bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 ring-1 ring-inset ring-indigo-500/30 backdrop-blur-md">
                                 {{ $event->category->name }}
                             </span>
                         </div>
                     </div>
-                    
+
                     <div class="max-w-xl mt-6">
                         <div class="flex items-center gap-x-4 text-xs">
                             <time datetime="{{ $event->start_date }}" class="text-slate-500 font-semibold">{{ $event->start_date->format('M d, Y') }}</time>
@@ -118,7 +118,7 @@
             <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl font-display mb-12">Search by Category</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 @foreach($categories as $category)
-                <a href="{{ route('events.index', ['category' => $category->id]) }}" 
+                <a href="{{ route('events.index', ['category' => $category->id]) }}"
                    class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 border border-white/5 hover:border-indigo-500/50 hover:bg-slate-800/50 transition-all group">
                     <div class="p-3 rounded-xl bg-slate-800 mb-4 group-hover:bg-indigo-500/20 transition-colors">
                         <svg class="h-6 w-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -161,7 +161,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="px-2">
                         <div class="flex items-center gap-2 mb-3">
                             <svg class="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -191,7 +191,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- CTA Section -->
     <div class="relative isolate mt-32 px-6 py-32 sm:mt-56 sm:py-40 lg:px-8 mb-24">
         <div class="mx-auto max-w-2xl text-center">

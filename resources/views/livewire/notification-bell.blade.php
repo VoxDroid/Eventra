@@ -1,5 +1,5 @@
 <div class="relative" x-data="{ open: false }" wire:poll.30s="refreshNotifications">
-    <button @click="open = !open; if(open) $wire.refreshNotifications()" 
+    <button @click="open = !open; if(open) $wire.refreshNotifications()"
         class="relative p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500">
         <span class="sr-only">View notifications</span>
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -15,17 +15,17 @@
         @endif
     </button>
 
-    <div x-show="open" 
-        @click.away="open = false" 
-        x-transition:enter="transition ease-out duration-200" 
-        x-transition:enter-start="opacity-0 scale-95" 
-        x-transition:enter-end="opacity-100 scale-100" 
-        x-transition:leave="transition ease-in duration-75" 
-        x-transition:leave-start="opacity-100 scale-100" 
-        x-transition:leave-end="opacity-0 scale-95" 
-        class="absolute right-0 z-50 mt-2 w-80 origin-top-right rounded-xl bg-slate-900 border border-white/10 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden" 
+    <div x-show="open"
+        @click.away="open = false"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="absolute right-0 z-50 mt-2 w-80 origin-top-right rounded-xl bg-slate-900 border border-white/10 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden"
         style="display: none;">
-        
+
         <div class="px-4 py-3 border-b border-white/5 bg-slate-800/50 flex items-center justify-between">
             <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Notifications</h3>
             @if ($unreadCount > 0)

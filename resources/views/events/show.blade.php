@@ -10,7 +10,7 @@
                 </div>
             @endif
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            
+
             <div class="absolute bottom-8 left-8 right-8">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="px-4 py-1.5 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg">
@@ -40,7 +40,7 @@
                         </svg>
                         Discussion
                     </h2>
-                    
+
                     {{-- Reaction Component --}}
                     <livewire:event-reactions :event="$event" />
 
@@ -106,7 +106,7 @@
                                 <p class="text-white font-bold">{{ $event->organizer->name }}</p>
                             </div>
                         </div>
-                        
+
                         @auth
                             <livewire:event-registration :event="$event" />
                         @else

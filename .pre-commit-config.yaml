@@ -1,18 +1,45 @@
 repos:
-- repo: local
-  hooks:
-    - id: pint
-      name: Pint
-      entry: ./vendor/bin/pint
-      language: system
-      files: \.php$
-    - id: phpstan
-      name: PHPStan
-      entry: ./vendor/bin/phpstan analyze --memory-limit=1G
-      language: system
-      files: \.php$
-    - id: rector
-      name: Rector
-      entry: ./vendor/bin/rector process --dry-run --memory-limit=1G
-      language: system
-      files: \.php$
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: pint
+        name: Laravel Pint (Code Style Fixer)
+        entry: php vendor/bin/pint
+        language: system
+        types: [php]
+        pass_filenames: true
+
+      - id: phpstan
+        name: PHPStan (Static Analysis)
+        entry: php vendor/bin/phpstan analyse --memory-limit=2G
+        language: system
+        types: [php]
+        pass_filenames: false
+
+      - id: phpunit
+        name: Unit & Feature Tests
+        entry: php artisan test
+        language: system
+        types: [php]
+        pass_filenames: false
+
+      - id: vite-lint
+        name: Vite Frontend Lint
+        entry: npm run lint
+        language: system
+        files: \.(js|css|blade\.php|json)$
+        pass_filenames: false
+
+      - id: vite-build
+        name: Vite Frontend Build
+        entry: npm run build
+        language: system
+        pass_filenames: false

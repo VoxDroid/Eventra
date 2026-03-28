@@ -6,6 +6,8 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Hash;
 
@@ -15,46 +17,70 @@ class UserForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('username')
-                    ->required()
-                    ->unique(ignoreRecord: true)
-                    ->maxLength(100),
-                TextInput::make('email')
-                    ->email()
-                    ->required()
-                    ->unique(ignoreRecord: true)
-                    ->maxLength(255),
-                TextInput::make('password')
-                    ->password()
-                    ->dehydrated(fn ($state) => filled($state))
-                    ->dehydrateStateUsing(fn ($state) => Hash::make($state))
-                    ->required(fn (string $operation): bool => $operation === 'create'),
-                Select::make('status')
-                    ->options([
-                        'active' => 'Active',
-                        'restricted' => 'Restricted',
-                        'banned' => 'Banned',
+                Section::make('General Information')
+                    ->schema([
+                        Grid::make(2)
+                            ->schema([
+                                TextInput::make('name')
+                                    ->required()
+                                    ->maxLength(255),
+                                TextInput::make('username')
+                                    ->required()
+                                    ->unique(ignoreRecord: true)
+                                    ->maxLength(100)
+                                    ->prefix('@'),
+                                TextInput::make('email')
+                                    ->email()
+                                    ->required()
+                                    ->unique(ignoreRecord: true)
+                                    ->maxLength(255),
+                                TextInput::make('phone_number')
+                                    ->tel()
+                                    ->placeholder('+63 9xx xxx xxxx'),
+                            ]),
+
+                        Select::make('status')
+                            ->options([
+                                'active' => 'Active',
+                                'restricted' => 'Restricted',
+                                'banned' => 'Banned',
+                            ])
+                            ->required()
+                            ->default('active')
+                            ->native(false),
+                    ]),
+
+                Section::make('Auth & Roles')
+                    ->schema([
+                        Grid::make(2)
+                            ->schema([
+                                TextInput::make('password')
+                                    ->password()
+                                    ->dehydrated(fn ($state) => filled($state))
+                                    ->dehydrateStateUsing(fn ($state) => Hash::make($state))
+                                    ->required(fn (string $operation): bool => $operation === 'create')
+                                    ->maxLength(255),
+                                Select::make('roles')
+                                    ->multiple()
+                                    ->relationship('roles', 'name')
+                                    ->preload()
+                                    ->searchable(),
+                            ]),
                     ])
-                    ->required()
-                    ->default('active'),
-                TextInput::make('phone_number')
-                    ->tel()
-                    ->placeholder('+63 9xx xxx xxxx'),
-                Select::make('roles')
-                    ->multiple()
-                    ->relationship('roles', 'name')
-                    ->preload(),
-                FileUpload::make('avatar')
-                    ->image()
-                    ->avatar()
-                    ->directory('avatars')
-                    ->columnSpanFull(),
-                Textarea::make('bio')
-                    ->rows(3)
-                    ->columnSpanFull(),
+                    ->collapsible(),
+
+                Section::make('Profile Details')
+                    ->schema([
+                        FileUpload::make('avatar')
+                            ->image()
+                            ->avatar()
+                            ->directory('avatars')
+                            ->columnSpanFull(),
+                        Textarea::make('bio')
+                            ->rows(3)
+                            ->columnSpanFull(),
+                    ])
+                    ->collapsible(),
             ]);
     }
 }

@@ -7,37 +7,41 @@ use Livewire\Component;
 
 class NotificationBell extends Component
 {
-    public $unreadCount = 0;
+    public $notifications;
+
+    public $unreadCount;
+
+    public function refreshNotifications(): void
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return;
+        }
+
+        $this->notifications = $user->unreadNotifications()->latest()->take(5)->get();
+        $this->unreadCount = $user->unreadNotifications()->count();
+    }
 
     public function mount(): void
     {
-        $this->updateUnreadCount();
+        $this->refreshNotifications();
     }
 
-    public function updateUnreadCount(): void
-    {
-        $this->unreadCount = Auth::user()->unreadNotifications()->count();
-    }
-
-    public function markAsRead($id)
+    public function markAsRead($id): void
     {
         $notification = Auth::user()->notifications()->findOrFail($id);
         $notification->markAsRead();
-        $this->updateUnreadCount();
-
-        return redirect($notification->data['url'] ?? '/');
+        $this->refreshNotifications();
     }
 
     public function markAllAsRead(): void
     {
         Auth::user()->unreadNotifications->markAsRead();
-        $this->updateUnreadCount();
+        $this->refreshNotifications();
     }
 
     public function render()
     {
-        return view('livewire.notification-bell', [
-            'notifications' => Auth::user()->notifications()->take(5)->get(),
-        ]);
+        return view('livewire.notification-bell');
     }
 }

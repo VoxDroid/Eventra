@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use App\Events\UserBanned;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -73,7 +74,10 @@ class UsersTable
                         ->icon('heroicon-o-no-symbol')
                         ->color('danger')
                         ->requiresConfirmation()
-                        ->action(fn ($record) => $record->update(['status' => 'banned']))
+                        ->action(function ($record) {
+                            $record->update(['status' => 'banned']);
+                            event(new UserBanned($record, 'Violation of platform policies.'));
+                        })
                         ->visible(fn ($record) => $record->status !== 'banned' && Auth::id() !== $record->id),
                     Action::make('unban')
                         ->icon('heroicon-o-check-circle')
@@ -81,6 +85,19 @@ class UsersTable
                         ->requiresConfirmation()
                         ->action(fn ($record) => $record->update(['status' => 'active']))
                         ->visible(fn ($record) => $record->status === 'banned'),
+                    Action::make('restrict')
+                        ->icon('heroicon-o-exclamation-triangle')
+                        ->color('warning')
+                        ->requiresConfirmation()
+                        ->tooltip('Restricted users cannot post events or comments.')
+                        ->action(fn ($record) => $record->update(['status' => 'restricted']))
+                        ->visible(fn ($record) => $record->status === 'active' && Auth::id() !== $record->id),
+                    Action::make('unrestrict')
+                        ->icon('heroicon-o-check-circle')
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->action(fn ($record) => $record->update(['status' => 'active']))
+                        ->visible(fn ($record) => $record->status === 'restricted'),
                     Action::make('impersonate')
                         ->icon('heroicon-o-user-plus')
                         ->color('warning')

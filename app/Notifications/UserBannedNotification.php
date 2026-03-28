@@ -2,9 +2,9 @@
 
 namespace App\Notifications;
 
+use App\Mail\UserBannedMail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class UserBannedNotification extends Notification implements ShouldQueue
@@ -29,20 +29,9 @@ class UserBannedNotification extends Notification implements ShouldQueue
     /**
      * Get the mail representation of the notification.
      */
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(object $notifiable): UserBannedMail
     {
-        $message = (new MailMessage)
-            ->subject('Account Banned')
-            ->error()
-            ->greeting('Hello!')
-            ->line('We regret to inform you that your account has been banned from our platform.');
-
-        if ($this->reason) {
-            $message->line('Reason for ban: '.$this->reason);
-        }
-
-        $message->line('If you believe this is an error, please contact our support team.');
-
-        return $message;
+        return (new UserBannedMail($notifiable, $this->reason ?? 'Violation of platform policies.'))
+            ->to($notifiable->email);
     }
 }

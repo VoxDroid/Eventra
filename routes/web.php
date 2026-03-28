@@ -24,4 +24,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/{slug}/manage', [EventController::class, 'manage'])->name('events.manage');
 });
 
+Route::impersonate();
+
 require __DIR__.'/auth.php';

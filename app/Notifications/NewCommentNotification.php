@@ -2,10 +2,10 @@
 
 namespace App\Notifications;
 
+use App\Mail\CommentPostedMail;
 use App\Models\Comment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class NewCommentNotification extends Notification implements ShouldQueue
@@ -19,14 +19,10 @@ class NewCommentNotification extends Notification implements ShouldQueue
         return ['mail', 'database'];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(object $notifiable): CommentPostedMail
     {
-        return (new MailMessage)
-            ->subject('New Comment on your event: '.$this->comment->event->title)
-            ->line($this->comment->user->name.' commented on your event.')
-            ->line('"'.$this->comment->content.'"')
-            ->action('View Comment', url('/events/'.$this->comment->event->slug.'#comment-'.$this->comment->id))
-            ->line('Thank you for using Eventra!');
+        return (new CommentPostedMail($this->comment))
+            ->to($notifiable->email);
     }
 
     public function toArray(object $notifiable): array

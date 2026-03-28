@@ -2,10 +2,10 @@
 
 namespace App\Notifications;
 
+use App\Mail\EventReminderMail;
 use App\Models\Event;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class EventReminderNotification extends Notification implements ShouldQueue
@@ -19,15 +19,10 @@ class EventReminderNotification extends Notification implements ShouldQueue
         return ['mail', 'database'];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(object $notifiable): EventReminderMail
     {
-        return (new MailMessage)
-            ->subject('Reminder: '.$this->event->title.' is coming up!')
-            ->line('Your event "'.$this->event->title.'" is starting in 24 hours.')
-            ->line('Date: '.$this->event->start_date->format('M d, Y h:ia'))
-            ->line('Venue: '.$this->event->venue->name)
-            ->action('View Event Details', url('/events/'.$this->event->slug))
-            ->line('We hope to see you there!');
+        return (new EventReminderMail($this->event))
+            ->to($notifiable->email);
     }
 
     public function toArray(object $notifiable): array

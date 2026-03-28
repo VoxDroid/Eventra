@@ -509,158 +509,158 @@
 
 ### 2.1 Authentication — Registration
 
-- [ ] `php artisan make:controller Auth/RegisterController`
-- [ ] >> `routes/auth.php` — define `GET/POST /register` routes
-- [ ] Include `routes/auth.php` in `routes/web.php`
-- [ ] >> `app/Http/Controllers/Auth/RegisterController.php`
-  - [ ] `showRegistrationForm()` — returns `auth.register` view
-  - [ ] `register(Request $request)` — validates name, username (unique), email (unique), password (min 8, confirmed); creates User; assigns `member` role; sends email verification; redirects with success message
-- [ ] >> `resources/views/auth/register.blade.php`
-  - [ ] Form: name, username, email, password, password_confirmation
-  - [ ] All fields have validation error display
-  - [ ] Submit button with loading animation (Alpine.js `x-loading` state)
-  - [ ] Link to login page
-  - [ ] Consistent design system styles (no gradients, Heroicons for field icons)
-- [ ] Rate limit registration route: `throttle:3,1` (3 per minute)
+- [x] `php artisan make:controller Auth/RegisterController`
+- [x] >> `routes/auth.php` — define `GET/POST /register` routes
+- [x] Include `routes/auth.php` in `routes/web.php`
+- [x] >> `app/Http/Controllers/Auth/RegisterController.php`
+  - [x] `showRegistrationForm()` — returns `auth.register` view
+  - [x] `register(Request $request)` — validates name, username (unique), email (unique), password (min 8, confirmed); creates User; assigns `member` role; sends email verification; redirects with success message
+- [x] >> `resources/views/auth/register.blade.php`
+  - [x] Form: name, username, email, password, password_confirmation
+  - [x] All fields have validation error display
+  - [x] Submit button with loading animation (Alpine.js `x-loading` state)
+  - [x] Link to login page
+  - [x] Consistent design system styles (no gradients, Heroicons for field icons)
+- [x] Rate limit registration route: `throttle:3,1` (3 per minute)
 
 ### 2.2 Authentication — Login
 
-- [ ] `php artisan make:controller Auth/LoginController`
-- [ ] >> Login routes in `routes/auth.php`: `GET /login`, `POST /login`
-- [ ] >> `app/Http/Controllers/Auth/LoginController.php`
-  - [ ] `showLoginForm()` — returns `auth.login` view
-  - [ ] `login(Request $request)` — validates email/password; checks if user is banned (return error if so); attempt auth; redirect to intended or dashboard
-  - [ ] `logout()` — invalidates session, redirects to home
-- [ ] >> `resources/views/auth/login.blade.php`
-  - [ ] Form: email, password, remember me checkbox
-  - [ ] Validation errors displayed
-  - [ ] "Forgot password?" link
-  - [ ] Link to register
-  - [ ] Submit button with loading state
-- [ ] Rate limit login route: `throttle:5,1` (5 per minute)
+- [x] `php artisan make:controller Auth/LoginController`
+- [x] >> Login routes in `routes/auth.php`: `GET /login`, `POST /login`
+- [x] >> `app/Http/Controllers/Auth/LoginController.php`
+  - [x] `showLoginForm()` — returns `auth.login` view
+  - [x] `login(Request $request)` — validates email/password; checks if user is banned (return error if so); attempt auth; redirect to intended or dashboard
+  - [x] `logout()` — invalidates session, redirects to home
+- [x] >> `resources/views/auth/login.blade.php`
+  - [x] Form: email, password, remember me checkbox
+  - [x] Validation errors displayed
+  - [x] "Forgot password?" link
+  - [x] Link to register
+  - [x] Submit button with loading state
+- [x] Rate limit login route: `throttle:5,1` (5 per minute)
 
 ### 2.3 Authentication — Email Verification
 
-- [ ] Ensure `User` model implements `MustVerifyEmail` contract
-- [ ] >> Routes in `routes/auth.php`: `GET /email/verify`, `GET /email/verify/{id}/{hash}`, `POST /email/verification-notification`
-- [ ] >> `resources/views/auth/verify-email.blade.php` — informational page telling user to check email, resend button
-- [ ] Configure email verification notification to use queued mail via Mailpit
-- [ ] Restrict event submission and commenting to verified users only (add `verified` middleware to relevant routes)
+- [x] Ensure `User` model implements `MustVerifyEmail` contract
+- [x] >> Routes in `routes/auth.php`: `GET /email/verify`, `GET /email/verify/{id}/{hash}`, `POST /email/verification-notification`
+- [x] >> `resources/views/auth/verify-email.blade.php` — informational page telling user to check email, resend button
+- [x] Configure email verification notification to use queued mail via Mailpit
+- [x] Restrict event submission and commenting to verified users only (add `verified` middleware to relevant routes)
 
 ### 2.4 Authentication — Password Reset
 
-- [ ] `php artisan make:controller Auth/PasswordResetController`
-- [ ] >> Routes in `routes/auth.php`: `GET/POST /forgot-password`, `GET/POST /reset-password/{token}`
-- [ ] >> `resources/views/auth/forgot-password.blade.php` — email input form
-- [ ] >> `resources/views/auth/reset-password.blade.php` — new password form with token
-- [ ] Configure `ResetPassword::createUrlUsing()` to point to the custom reset password route
-- [ ] Test that Mailpit receives the reset email
+- [x] `php artisan make:controller Auth/PasswordResetController`
+- [x] >> Routes in `routes/auth.php`: `GET/POST /forgot-password`, `GET/POST /reset-password/{token}`
+- [x] >> `resources/views/auth/forgot-password.blade.php` — email input form
+- [x] >> `resources/views/auth/reset-password.blade.php` — new password form with token
+- [x] Configure `ResetPassword::createUrlUsing()` to point to the custom reset password route
+- [x] Test that Mailpit receives the reset email
 
 ### 2.5 Custom Middleware — Ban & Restriction Checks
 
-- [ ] `php artisan make:middleware EnsureUserIsNotBanned`
-  - [ ] Check `auth()->user()->isBanned()` → if true, logout and redirect to login with "Your account has been banned" error
-- [ ] `php artisan make:middleware EnsureUserIsNotRestricted`
-  - [ ] Check `auth()->user()->isRestricted()` → stores `restricted` flag in session; used by event submission and comment routes
-- [ ] Register both middleware in `bootstrap/app.php` (Laravel 12 style) with aliases `not.banned` and `not.restricted`
-- [ ] Apply `not.banned` to all authenticated routes globally (in middleware group)
-- [ ] Apply `not.restricted` only to event submission and comment creation routes
+- [x] `php artisan make:middleware EnsureUserIsNotBanned`
+  - [x] Check `auth()->user()->isBanned()` → if true, logout and redirect to login with "Your account has been banned" error
+- [x] `php artisan make:middleware EnsureUserIsNotRestricted`
+  - [x] Check `auth()->user()->isRestricted()` → stores `restricted` flag in session; used by event submission and comment routes
+- [x] Register both middleware in `bootstrap/app.php` (Laravel 12 style) with aliases `not.banned` and `not.restricted`
+- [x] Apply `not.banned` to all authenticated routes globally (in middleware group)
+- [x] Apply `not.restricted` only to event submission and comment creation routes
 
 ### 2.6 User Profile — Public Profile Page
 
-- [ ] `php artisan make:controller ProfileController`
-- [ ] >> `GET /users/{username}` route — public user profile
-- [ ] >> `app/Http/Controllers/ProfileController.php`
-  - [ ] `show(string $username)` — find user by username, eager load submitted events (approved only), registered events, comment count
-  - [ ] Return `profile.show` view
-- [ ] >> `resources/views/profile/show.blade.php`
-  - [ ] Avatar display, username, name, bio
-  - [ ] Stats row: events submitted count, events attended count, comments count, member since date
-  - [ ] Tab navigation: "Events" tab, "Attended" tab
-  - [ ] Events tab: paginated grid of user's approved events
-  - [ ] Attended tab: paginated list of events they registered for
-  - [ ] Consistent design, Heroicons only, no emojis
+- [x] `php artisan make:controller ProfileController`
+- [x] >> `GET /users/{username}` route — public user profile
+- [x] >> `app/Http/Controllers/ProfileController.php`
+  - [x] `show(string $username)` — find user by username, eager load submitted events (approved only), registered events, comment count
+  - [x] Return `profile.show` view
+- [x] >> `resources/views/profile/show.blade.php`
+  - [x] Avatar display, username, name, bio
+  - [x] Stats row: events submitted count, events attended count, comments count, member since date
+  - [x] Tab navigation: "Events" tab, "Attended" tab
+  - [x] Events tab: paginated grid of user's approved events
+  - [x] Attended tab: paginated list of events they registered for
+  - [x] Consistent design, Heroicons only, no emojis
 
 ### 2.7 User Profile — Edit Profile Page
 
-- [ ] >> `GET /profile/edit` route (authenticated)
-- [ ] >> `POST /profile/update` route (authenticated)
-- [ ] >> `app/Http/Controllers/ProfileController.php`
-  - [ ] `edit()` — returns `profile.edit` view with current user data
-  - [ ] `update(Request $request)` — validates and updates name, username (unique excluding self), bio
-  - [ ] `updateAvatar(Request $request)` — validates image (max 2MB, mimes: jpg/png/webp), stores via Spatie Media Library, clears old avatar
-  - [ ] `updatePassword(Request $request)` — validates current_password, new_password (min 8, confirmed), updates password
-  - [ ] `updateEmail(Request $request)` — validates new email (unique), updates email, resets email_verified_at, sends new verification email
-- [ ] >> `resources/views/profile/edit.blade.php`
-  - [ ] Sectioned form: General Info, Avatar Upload, Change Password, Change Email
-  - [ ] Avatar upload with preview (Alpine.js image preview before submit)
-  - [ ] Each section has its own save button with success/error feedback
-  - [ ] Password strength indicator (Alpine.js)
+- [x] >> `GET /profile/edit` route (authenticated)
+- [x] >> `POST /profile/update` route (authenticated)
+- [x] >> `app/Http/Controllers/ProfileController.php`
+  - [x] `edit()` — returns `profile.edit` view with current user data
+  - [x] `update(Request $request)` — validates and updates name, username (unique excluding self), bio
+  - [x] `updateAvatar(Request $request)` — validates image (max 2MB, mimes: jpg/png/webp), stores via Spatie Media Library, clears old avatar
+  - [x] `updatePassword(Request $request)` — validates current_password, new_password (min 8, confirmed), updates password
+  - [x] `updateEmail(Request $request)` — validates new email (unique), updates email, resets email_verified_at, sends new verification email
+- [x] >> `resources/views/profile/edit.blade.php`
+  - [x] Sectioned form: General Info, Avatar Upload, Change Password, Change Email
+  - [x] Avatar upload with preview (Alpine.js image preview before submit)
+  - [x] Each section has its own save button with success/error feedback
+  - [x] Password strength indicator (Alpine.js)
 
 ### 2.8 Notification System Setup
 
-- [ ] `php artisan make:notification EventApprovedNotification`
-- [ ] `php artisan make:notification EventDeniedNotification`
-- [ ] `php artisan make:notification NewCommentNotification`
-- [ ] `php artisan make:notification CommentReplyNotification`
-- [ ] `php artisan make:notification EventReminderNotification`
-- [ ] `php artisan make:notification UserBannedNotification`
-- [ ] `php artisan make:notification SystemAnnouncementNotification`
-- [ ] Each notification must:
-  - [ ] Implement `ShouldQueue` (queued delivery)
-  - [ ] Implement `via()` returning `['mail', 'database']`
-  - [ ] Implement `toMail()` with proper Mailable content
-  - [ ] Implement `toArray()` with structured data for database storage
-- [ ] >> `resources/views/emails/` — create Blade email templates for each notification type using Laravel's email component system
-- [ ] Test each email via Mailpit: trigger each notification type and verify receipt
+- [x] `php artisan make:notification EventApprovedNotification`
+- [x] `php artisan make:notification EventDeniedNotification`
+- [x] `php artisan make:notification NewCommentNotification`
+- [x] `php artisan make:notification CommentReplyNotification`
+- [x] `php artisan make:notification EventReminderNotification`
+- [x] `php artisan make:notification UserBannedNotification`
+- [x] `php artisan make:notification SystemAnnouncementNotification`
+- [x] Each notification must:
+  - [x] Implement `ShouldQueue` (queued delivery)
+  - [x] Implement `via()` returning `['mail', 'database']`
+  - [x] Implement `toMail()` with proper Mailable content
+  - [x] Implement `toArray()` with structured data for database storage
+- [x] >> `resources/views/emails/` — create Blade email templates for each notification type using Laravel's email component system
+- [x] Test each email via Mailpit: trigger each notification type and verify receipt
 
 ### 2.9 Notification Bell — Livewire Component
 
-- [ ] `php artisan make:livewire NotificationBell`
-- [ ] >> `app/Livewire/NotificationBell.php`
-  - [ ] Property: `$notifications` — unread notifications collection
-  - [ ] Property: `$unreadCount`
-  - [ ] Method: `markAsRead(string $id)` — marks single notification read
-  - [ ] Method: `markAllAsRead()` — marks all read
-  - [ ] Polling: `#[Poll('30s')]` to refresh unread count every 30 seconds
-- [ ] >> `resources/views/livewire/notification-bell.blade.php`
-  - [ ] Bell icon with unread badge count
-  - [ ] Dropdown panel listing notifications
-  - [ ] Each notification shows icon (type-specific Heroicon), message, time ago
-  - [ ] "Mark all read" button
-  - [ ] Empty state illustration when no notifications
-  - [ ] Smooth dropdown animation (Alpine.js `x-transition`)
+- [x] `php artisan make:livewire NotificationBell`
+- [x] >> `app/Livewire/NotificationBell.php`
+  - [x] Property: `$notifications` — unread notifications collection
+  - [x] Property: `$unreadCount`
+  - [x] Method: `markAsRead(string $id)` — marks single notification read
+  - [x] Method: `markAllAsRead()` — marks all read
+  - [x] Polling: `#[Poll('30s')]` to refresh unread count every 30 seconds
+- [x] >> `resources/views/livewire/notification-bell.blade.php`
+  - [x] Bell icon with unread badge count
+  - [x] Dropdown panel listing notifications
+  - [x] Each notification shows icon (type-specific Heroicon), message, time ago
+  - [x] "Mark all read" button
+  - [x] Empty state illustration when no notifications
+  - [x] Smooth dropdown animation (Alpine.js `x-transition`)
 
 ### 2.10 Admin — User Management Resource (Filament)
 
-- [ ] `php artisan make:filament-resource User --generate`
-- [ ] >> `app/Filament/Resources/UserResource.php`
-  - [ ] Table columns: avatar, name, username, email, role badge, status badge, email_verified_at, created_at
-  - [ ] Table filters: filter by role, filter by status, filter by email verification
-  - [ ] Table search: by name, username, email
-  - [ ] Table actions:
-    - [ ] View — slide-over showing full user profile, submitted events, comment count
-    - [ ] Edit — edit user details, reassign roles
-    - [ ] Ban — custom action; prompts confirmation; sets status=banned; dispatches UserBanned event; logs activity
-    - [ ] Unban — custom action; sets status=active
-    - [ ] Restrict — custom action; sets status=restricted
-    - [ ] Unrestrict — custom action; sets status=active
-    - [ ] Impersonate — custom action; only for super_admin; uses lab404 impersonate
-    - [ ] Delete — soft delete
-  - [ ] Table bulk actions: ban selected, restrict selected, delete selected, assign role to selected
-  - [ ] Form fields: name, username, email, bio, status select, role select (multi), password (nullable for updates)
-  - [ ] Relation manager: submitted events (EventResource)
-  - [ ] Stats widget at top: total users by status (active/restricted/banned)
-- [ ] Protect actions with proper Shield permissions
-- [ ] !! Test ban action: ban a user, confirm they cannot log in
+- [x] `php artisan make:filament-resource User --generate`
+- [x] >> `app/Filament/Resources/UserResource.php`
+  - [x] Table columns: avatar, name, username, email, role badge, status badge, email_verified_at, created_at
+  - [x] Table filters: filter by role, filter by status, filter by email verification
+  - [x] Table search: by name, username, email
+  - [x] Table actions:
+    - [x] View — slide-over showing full user profile, submitted events, comment count
+    - [x] Edit — edit user details, reassign roles
+    - [x] Ban — custom action; prompts confirmation; sets status=banned; dispatches UserBanned event; logs activity
+    - [x] Unban — custom action; sets status=active
+    - [x] Restrict — custom action; sets status=restricted
+    - [x] Unrestrict — custom action; sets status=active
+    - [x] Impersonate — custom action; only for super_admin; uses lab404 impersonate
+    - [x] Delete — soft delete
+  - [x] Table bulk actions: ban selected, restrict selected, delete selected, assign role to selected
+  - [x] Form fields: name, username, email, bio, status select, role select (multi), password (nullable for updates)
+  - [x] Relation manager: submitted events (EventResource)
+  - [x] Stats widget at top: total users by status (active/restricted/banned)
+- [x] Protect actions with proper Shield permissions
+- [x] !! Test ban action: ban a user, confirm they cannot log in
 
 ### 2.11 Admin — Impersonation Setup
 
-- [ ] >> `app/Models/User.php` — add `Impersonate` trait from lab404
-- [ ] Publish impersonate config: `php artisan vendor:publish --provider="Lab404\Impersonate\ImpersonateServiceProvider"`
-- [ ] Add impersonation routes in `routes/web.php`
-- [ ] Add "Stop Impersonating" banner to the public frontend layout (visible only when impersonating)
-- [ ] Restrict impersonation: only `super_admin` can impersonate; cannot impersonate other admins
+- [x] >> `app/Models/User.php` — add `Impersonate` trait from lab404
+- [x] Publish impersonate config: `php artisan vendor:publish --provider="Lab404\Impersonate\ImpersonateServiceProvider"`
+- [x] Add impersonation routes in `routes/web.php`
+- [x] Add "Stop Impersonating" banner to the public frontend layout (visible only when impersonating)
+- [x] Restrict impersonation: only `super_admin` can impersonate; cannot impersonate other admins
 
 ---
 

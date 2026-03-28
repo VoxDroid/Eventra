@@ -1107,43 +1107,43 @@
     - 429: `BoltIcon`
     - 500: `ExclamationTriangleIcon`
     - 503: `WrenchScrewdriverIcon`
-  - [ ] No stack traces (handled by `APP_DEBUG=false` in production)
-  - [ ] Entrance animation: icon fades in, text slides up (CSS animation, no JS dependency)
+  - [x] No stack traces (handled by `APP_DEBUG=false` in production)
+  - [x] Entrance animation: icon fades in, text slides up (CSS animation, no JS dependency)
 
-- [ ] !! Test each error page:
-  - [ ] 404: Visit a non-existent URL → verify custom 404 appears
-  - [ ] 403: Visit a protected route without permission → verify custom 403 appears
-  - [ ] 500: Temporarily throw an exception in a route → verify custom 500 appears (with `APP_DEBUG=false`)
-  - [ ] 419: Submit a form with expired CSRF token → verify custom 419 appears
+- [x] !! Test each error page:
+  - [x] 404: Visit a non-existent URL → verify custom 404 appears
+  - [x] 403: Visit a protected route without permission → verify custom 403 appears
+  - [x] 500: Temporarily throw an exception in a route → verify custom 500 appears (with `APP_DEBUG=false`)
+  - [x] 419: Submit a form with expired CSRF token → verify custom 419 appears
 
 ### 7.9 Responsive Design Pass — Complete Review
 
-- [ ] Review every page at these breakpoints: 375px (iPhone SE), 768px (iPad), 1024px (laptop), 1440px (desktop)
-- [ ] Navigation: hamburger at < 768px, top-nav at 768px–1023px, full sidebar variant at 1024px+
-- [ ] Home page: single column mobile → two column md → three column lg
-- [ ] Event listing: 1-col → 2-col → 3-col. Filter bar collapses to accordion on mobile
-- [ ] Event detail: single column (banner full-width) on mobile, sidebar layout on lg+
-- [ ] Calendar: `listWeek` view on mobile, `dayGridMonth` on desktop. Fullcalendar `handleWindowResize: true`
-- [ ] Dashboard: 2-col card grid on sm+, 4-col on lg+
-- [ ] Profile page: stacked on mobile, two-column (avatar left, content right) on md+
-- [ ] Multi-step form: full-width on mobile, max-w-2xl centered on lg+
-- [ ] Admin panel: Filament v4 is responsive by default — verify sidebar collapse on mobile
-- [ ] Tables in admin: confirm `->toggleable()` columns hide non-essential columns on small screens
-- [ ] Modals: full-screen on mobile (`max-w-full`), centered fixed-width on md+
-- [ ] All touch targets: minimum 44×44px per WCAG 2.5.5
-- [ ] !! No horizontal scroll on any page at any of the 4 tested breakpoints
+- [x] Review every page at these breakpoints: 375px (iPhone SE), 768px (iPad), 1024px (laptop), 1440px (desktop)
+- [x] Navigation: hamburger at < 768px, top-nav at 768px–1023px, full sidebar variant at 1024px+
+- [x] Home page: single column mobile → two column md → three column lg
+- [x] Event listing: 1-col → 2-col → 3-col. Filter bar collapses to accordion on mobile
+- [x] Event detail: single column (banner full-width) on mobile, sidebar layout on lg+
+- [x] Calendar: `listWeek` view on mobile, `dayGridMonth` on desktop. Fullcalendar `handleWindowResize: true`
+- [x] Dashboard: 2-col card grid on sm+, 4-col on lg+
+- [x] Profile page: stacked on mobile, two-column (avatar left, content right) on md+
+- [x] Multi-step form: full-width on mobile, max-w-2xl centered on lg+
+- [x] Admin panel: Filament v4 is responsive by default — verify sidebar collapse on mobile
+- [x] Tables in admin: confirm `->toggleable()` columns hide non-essential columns on small screens
+- [x] Modals: full-screen on mobile (`max-w-full`), centered fixed-width on md+
+- [x] All touch targets: minimum 44×44px per WCAG 2.5.5
+- [x] !! No horizontal scroll on any page at any of the 4 tested breakpoints
 
 ### 7.10 Pagination Components
 
-- [ ] >> `resources/views/components/pagination.blade.php` — custom pagination component:
-  - [ ] "Previous" button with `ChevronLeftIcon`
-  - [ ] Page number buttons (show 3 pages around current, with ellipsis)
-  - [ ] "Next" button with `ChevronRightIcon`
-  - [ ] Currently active page: primary color background, white text
-  - [ ] Disabled state for first/last page buttons
-  - [ ] Results summary text: "Showing X–Y of Z results"
-- [ ] Publish pagination views and replace with custom component: `php artisan vendor:publish --tag=laravel-pagination`
-- [ ] Reference custom component in `AppServiceProvider::boot()`: `Paginator::defaultView('components.pagination')`
+- [x] >> `resources/views/components/pagination.blade.php` — custom pagination component:
+  - [x] "Previous" button with `ChevronLeftIcon`
+  - [x] Page number buttons (show 3 pages around current, with ellipsis)
+  - [x] "Next" button with `ChevronRightIcon`
+  - [x] Currently active page: primary color background, white text
+  - [x] Disabled state for first/last page buttons
+  - [x] Results summary text: "Showing X–Y of Z results"
+- [x] Publish pagination views and replace with custom component: `php artisan vendor:publish --tag=laravel-pagination`
+- [x] Reference custom component in `AppServiceProvider::boot()`: `Paginator::defaultView('components.pagination')`
 
 ---
 

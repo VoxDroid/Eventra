@@ -50,13 +50,32 @@
 
     .skeleton::after {
         @apply absolute inset-0 content-[''];
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-        animation: shimmer 2s infinite;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        animation: skeleton-shimmer 1.5s infinite;
     }
 
-    @keyframes shimmer {
+    @keyframes skeleton-shimmer {
         0% { transform: translateX(-100%); }
         100% { transform: translateX(100%); }
+    }
+
+    /* Error Page Animations */
+    .animate-error-fade {
+        animation: error-fade-in 0.8s ease-out forwards;
+    }
+
+    .animate-error-slide {
+        animation: error-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes error-fade-in {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes error-slide-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     /* View Transitions */

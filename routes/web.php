@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
@@ -28,6 +29,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');
     Route::get('/events/{slug}/manage', [EventController::class, 'manage'])->name('events.manage');
+
+    // Calendar
+    Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
+    Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
 });
 
 Route::impersonate();

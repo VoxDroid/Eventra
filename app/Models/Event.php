@@ -119,6 +119,14 @@ class Event extends Model implements HasMedia
         return $query->where('status', 'cancelled');
     }
 
+    public function scopeSearch($query, ?string $search)
+    {
+        return $query->when($search, fn ($query, $search) => $query->where(function ($query) use ($search) {
+            $query->where('title', 'like', "%{$search}%")
+                ->orWhere('content', 'like', "%{$search}%");
+        }));
+    }
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

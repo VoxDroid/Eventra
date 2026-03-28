@@ -118,5 +118,23 @@
                 </div>
             </aside>
         </div>
+
+        {{-- Similar Events Section --}}
+        @if($similarEvents->isNotEmpty())
+            <div class="mt-20 py-12 border-t border-slate-800">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-black text-white">More in <span class="text-indigo-500">{{ $event->category->name }}</span></h2>
+                    <a href="{{ route('events.index', ['category' => $event->category_id]) }}" class="text-sm font-bold text-slate-400 hover:text-white transition-colors flex items-center gap-2 group">
+                        View All
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach($similarEvents as $similar)
+                        <x-event-card :event="$similar" />
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 </x-app-layout>

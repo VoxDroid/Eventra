@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- SEO Meta Tags -->
+    {!! SEOTools::generate() !!}
+
     <title>{{ config('app.name', 'Eventra') }}</title>
 
     <!-- Fonts -->

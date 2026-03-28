@@ -2,51 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Models\Event;
-use App\Models\Venue;
-use Illuminate\Http\Request;
+use Artesaos\SEOTools\Facades\SEOTools;
+use Illuminate\Support\Str;
 
 class EventController extends Controller
 {
     /**
      * Display a listing of the approved events.
      */
-    public function index(Request $request)
+    public function index()
     {
-        $query = Event::approved()
-            ->with(['category', 'venue', 'organizer'])
-            ->latest('start_date');
-
-        // Filters
-        if ($request->filled('search')) {
-            $query->where('title', 'like', '%'.$request->search.'%')
-                ->orWhere('content', 'like', '%'.$request->search.'%');
-        }
-
-        if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
-        }
-
-        if ($request->filled('venue')) {
-            $query->where('venue_id', $request->venue);
-        }
-
-        if ($request->filled('start_date')) {
-            $query->whereDate('start_date', '>=', $request->start_date);
-        }
-
-        if ($request->filled('end_date')) {
-            $query->whereDate('end_date', '<=', $request->end_date);
-        }
-
-        $events = $query->paginate(12)->withQueryString();
-
-        return view('events.index', [
-            'events' => $events,
-            'categories' => Category::all(),
-            'venues' => Venue::active()->get(),
-        ]);
+        return view('events.index');
     }
 
     /**
@@ -58,9 +25,29 @@ class EventController extends Controller
             ->with(['category', 'venue', 'organizer', 'comments.user', 'comments.replies.user'])
             ->firstOrFail();
 
+        // SEO Optimization
+        SEOTools::setTitle($event->title.' | Eventra');
+        SEOTools::setDescription(Str::limit(strip_tags((string) $event->content), 160));
+        SEOTools::opengraph()->setUrl(route('events.show', $event->slug));
+        SEOTools::opengraph()->addProperty('type', 'event');
+        SEOTools::twitter()->setSite('@eventra_io');
+
+        if ($event->hasMedia('banner')) {
+            SEOTools::jsonLd()->addImage($event->getFirstMediaUrl('banner'));
+            SEOTools::opengraph()->addImage($event->getFirstMediaUrl('banner'));
+        }
+
+        $similarEvents = Event::approved()
+            ->where('category_id', $event->category_id)
+            ->where('id', '!=', $event->id)
+            ->with(['category', 'venue', 'organizer'])
+            ->limit(3)
+            ->get();
+
         return view('events.show', [
             'event' => $event,
             'reactionCount' => $event->reactions()->count(),
+            'similarEvents' => $similarEvents,
         ]);
     }
 

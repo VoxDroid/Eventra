@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -11,7 +12,8 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        $pendingEvents = $user->events()
+        $pendingEvents = Event::query()
+            ->where('user_id', $user->id)
             ->pending()
             ->with(['category', 'venue'])
             ->latest()
@@ -19,9 +21,7 @@ class DashboardController extends Controller
 
         $upcomingRegistrations = $user->attendance()
             ->with(['event.category', 'event.venue'])
-            ->whereHas('event', function ($query) {
-                $query->where('start_date', '>=', now());
-            })
+            ->whereHas('event', fn ($query) => $query->where('start_date', '>=', now()))
             ->latest()
             ->take(5)
             ->get();
@@ -31,8 +31,8 @@ class DashboardController extends Controller
             ->get();
 
         $stats = [
-            'pending_count' => $user->events()->pending()->count(),
-            'approved_count' => $user->events()->approved()->count(),
+            'pending_count' => Event::query()->where('user_id', $user->id)->pending()->count(),
+            'approved_count' => Event::query()->where('user_id', $user->id)->approved()->count(),
             'attended_count' => $user->attendance()->count(),
             'unread_notifications' => $user->unreadNotifications()->count(),
         ];

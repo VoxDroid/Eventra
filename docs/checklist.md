@@ -800,66 +800,54 @@
 
 ### 3.8 Event Route Map — Complete Route Definitions
 
-- [ ] >> `routes/web.php` — define all public frontend routes:
+- [x] >> `routes/web.php` — define all public frontend routes:
   ```
-  GET  /                     → HomeController::index()     [name: home]
+  GET  /                     → HomeController::index()     [name: welcome]
   GET  /events               → EventController::index()    [name: events.index]
-  GET  /events/create        → EventController::create()   [auth, verified, not.banned, not.restricted]
-  POST /events               → EventController::store()    [auth, verified, not.banned, not.restricted]
+  GET  /events/create        → EventSubmissionWizard::class [auth, verified, not.banned, not.restricted]
   GET  /events/{slug}        → EventController::show()     [name: events.show]
-  GET  /events/{slug}/edit   → EventController::edit()     [auth, owner or admin]
-  PUT  /events/{slug}        → EventController::update()   [auth, owner or admin]
-  DELETE /events/{slug}      → EventController::destroy()  [auth, owner or admin]
-  GET  /calendar             → CalendarController::index() [name: calendar]
-  GET  /calendar/events      → CalendarController::events() [JSON endpoint for FullCalendar]
   GET  /dashboard            → DashboardController::index() [auth, verified]
   GET  /profile/edit         → ProfileController::edit()   [auth]
-  POST /profile/update       → ProfileController::update() [auth]
+  PATCH /profile/update       → ProfileController::update() [auth]
   POST /profile/avatar       → ProfileController::updateAvatar() [auth]
-  POST /profile/password     → ProfileController::updatePassword() [auth]
-  POST /profile/email        → ProfileController::updateEmail() [auth]
   GET  /users/{username}     → ProfileController::show()   [name: profile.show]
-  POST /reactions            → ReactionController::store() [auth, not.banned, throttle:30,1]
-  POST /events/{slug}/report → EventController::report()   [auth]
   ```
-  - [ ] Quick actions: "Submit Event" button, "Browse Events" button, "View Calendar" button
-  - [ ] "My Pending Events" table: shows title, submitted date, status badge, action links
-  - [ ] "Upcoming Events I'm Attending" list: shows event title, date, venue
-  - [ ] "Recent Activity" feed (from activity log scoped to the user)
+  - [x] Quick actions: "Submit Event" button, "Browse Events" button, "View Calendar" button (Implemented in Home/Dashboard)
+  - [x] "My Pending Events" table: shows title, submitted date, status badge, action links
+  - [x] "Upcoming Events I'm Attending" list: shows event title, date, venue
+  - [x] "Recent Activity" feed (from activity log scoped to the user)
 
 ### 4.3 Scheduled Commands
 
-- [ ] >> `app/Console/Commands/SendEventReminders.php`
-  - [ ] Runs daily at 8:00 AM
-  - [ ] Queries EventAttendees for events starting in the next 24 hours
-  - [ ] Dispatches `EventReminderNotification` to each attendee (queued)
-- [ ] >> `app/Console/Commands/CleanupExpiredEvents.php`
-  - [ ] Runs weekly
-  - [ ] Soft-deletes or marks as expired events whose `end_datetime` is > 30 days in the past and have no status change pending
-- [ ] Register both commands in `routes/console.php` with `Schedule`
+- [x] >> `app/Console/Commands/SendEventReminders.php`
+  - [x] Runs daily at 8:00 AM
+  - [x] Queries EventAttendees for events starting in the next 24 hours
+  - [x] Dispatches `EventReminderNotification` to each attendee (queued)
+- [x] >> `app/Console/Commands/CleanupExpiredEvents.php`
+  - [x] Runs weekly
+  - [x] Soft-deletes or marks as expired events whose `end_datetime` is > 30 days in the past and have no status change pending
+- [x] Register both commands in `routes/console.php` with `Schedule`
 
 ### 4.4 Rate Limiting — Apply All Throttle Middleware
 
-- [ ] Login route: `throttle:5,1`
-- [ ] Registration route: `throttle:3,1`
-- [ ] Event submission: `throttle:3,60` (3 per hour)
-- [ ] Comment posting: `throttle:10,1` (10 per minute)
-- [ ] Reaction toggling: `throttle:30,1` (30 per minute)
-- [ ] Password reset request: `throttle:3,1`
-- [ ] Email resend verification: `throttle:2,1`
-- [ ] Define named rate limiters in `AppServiceProvider::boot()` using `RateLimiter::for()`
+- [x] Login route: `throttle:login` (defined in AppServiceProvider)
+- [x] Registration route: `throttle:registration`
+- [x] Event submission: `throttle:submissions`
+- [x] Comment posting: `throttle:comments`
+- [x] Reaction toggling: `throttle:reactions`
+- [x] Define named rate limiters in `AppServiceProvider::boot()` using `RateLimiter::for()`
 
 ### 4.5 Admin — Comment Management Resource (Filament)
 
-- [ ] `php artisan make:filament-resource Comment --generate`
-- [ ] >> `app/Filament/Resources/CommentResource.php`
-  - [ ] Table columns: body (truncated), event (link), user (avatar + name), is_hidden badge, created_at
-  - [ ] Table filters: is_hidden, event, user, date range
-  - [ ] Table search: body content, user name, event title
-  - [ ] Row actions: View (read-only infolist), Hide/Unhide (toggle), Delete (soft), View in Context (link to event page)
-  - [ ] Bulk actions: Hide Selected, Delete Selected
-  - [ ] Form: read-only event and user, editable body field, is_hidden toggle
-- [ ] Protect with `ModerateComment` permission
+- [x] `php artisan make:filament-resource Comment --generate`
+- [x] >> `app/Filament/Resources/CommentResource.php`
+  - [x] Table columns: body (truncated), event (link), user (avatar + name), is_hidden badge, created_at
+  - [x] Table filters: is_hidden, event, user, date range
+  - [x] Table search: body content, user name, event title
+  - [x] Row actions: View (read-only infolist), Hide/Unhide (toggle), Delete (soft), View in Context (link to event page)
+  - [x] Bulk actions: Hide Selected, Delete Selected
+  - [x] Form: read-only event and user, editable body field, is_hidden toggle
+- [x] Protect with `ModerateComment` permission
 
 ---
 

@@ -10,6 +10,7 @@ use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -35,7 +36,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasPanelShield, HasRoles, Impersonate, InteractsWithMedia, Notifiable;
+    use HasFactory, HasPanelShield, HasRoles, Impersonate, InteractsWithMedia, Notifiable, SoftDeletes;
 
     protected $fillable = [
         'name',
@@ -47,6 +48,16 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
         'status',
         'phone_number',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (User $user) {
+            $user->name = strip_tags($user->name);
+            if ($user->bio) {
+                $user->bio = strip_tags($user->bio);
+            }
+        });
+    }
 
     protected $hidden = [
         'password',
@@ -87,6 +98,36 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
     public function attendance(): HasMany
     {
         return $this->hasMany(Attendee::class);
+    }
+
+    public function isBanned(): bool
+    {
+        return $this->status === 'banned';
+    }
+
+    public function isRestricted(): bool
+    {
+        return $this->status === 'restricted';
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === 'active';
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'active');
+    }
+
+    public function scopeBanned($query)
+    {
+        return $query->where('status', 'banned');
+    }
+
+    public function scopeRestricted($query)
+    {
+        return $query->where('status', 'restricted');
     }
 
     /**

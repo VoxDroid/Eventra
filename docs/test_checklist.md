@@ -51,70 +51,70 @@
 
 **File:** `tests/Unit/Models/EventTest.php`
 
-- [ ] `UNIT` it generates a unique slug from the title on creation
-- [ ] `UNIT` it appends `-2`, `-3`, etc. when a slug already exists
-- [ ] `UNIT` `scopeApproved()` returns only events with `status = approved`
-- [ ] `UNIT` `scopePending()` returns only events with `status = pending`
-- [ ] `UNIT` `scopeDenied()` returns only events with `status = denied`
-- [ ] `UNIT` `scopeFeatured()` returns only events with `is_featured = true`
-- [ ] `UNIT` `scopeUpcoming()` returns only events with `start_datetime` in the future
-- [ ] `UNIT` `scopeSearch('keyword')` returns events matching title or description
-- [ ] `UNIT` `isFullyBooked()` returns `true` when attendee count equals `max_attendees`
-- [ ] `UNIT` `isFullyBooked()` returns `false` when `max_attendees` is null (unlimited)
-- [ ] `UNIT` `isFullyBooked()` returns `false` when attendee count is below `max_attendees`
-- [ ] `UNIT` `getStatusColorAttribute()` returns correct color class for each status
-- [ ] `UNIT` `getLikesCountAttribute()` returns correct count of like reactions
-- [ ] `UNIT` `getDislikesCountAttribute()` returns correct count of dislike reactions
-- [ ] `UNIT` soft-deleted event is excluded from default queries
-- [ ] `UNIT` soft-deleted event is included when using `withTrashed()`
-- [ ] `UNIT` `belongsTo` relationship to `User` resolves correctly
-- [ ] `UNIT` `belongsTo` relationship to `Category` resolves correctly
-- [ ] `UNIT` `belongsTo` relationship to `Venue` resolves correctly
-- [ ] `UNIT` `hasMany` relationship to `Comment` resolves correctly
-- [ ] `UNIT` `morphMany` relationship to `Reaction` resolves correctly
+- [x] `UNIT` it generates a unique slug from the title on creation
+- [x] `UNIT` it appends `-2`, `-3`, etc. when a slug already exists
+- [x] `UNIT` `scopeApproved()` returns only events with `status = approved`
+- [x] `UNIT` `scopePending()` returns only events with `status = pending`
+- [x] `UNIT` `scopeDenied()` returns only events with `status = denied`
+- [x] `UNIT` `scopeFeatured()` returns only events with `is_featured = true`
+- [x] `UNIT` `scopeUpcoming()` returns only events with `start_datetime` in the future
+- [x] `UNIT` `scopeSearch('keyword')` returns events matching title or description
+- [x] `UNIT` `isFullyBooked()` returns `true` when attendee count equals `max_attendees`
+- [x] `UNIT` `isFullyBooked()` returns `false` when `max_attendees` is null (unlimited)
+- [x] `UNIT` `isFullyBooked()` returns `false` when attendee count is below `max_attendees`
+- [x] `UNIT` `getStatusColorAttribute()` returns correct color class for each status
+- [x] `UNIT` `getLikesCountAttribute()` returns correct count of like reactions
+- [x] `UNIT` `getDislikesCountAttribute()` returns correct count of dislike reactions
+- [x] `UNIT` soft-deleted event is excluded from default queries
+- [x] `UNIT` soft-deleted event is included when using `withTrashed()`
+- [x] `UNIT` `belongsTo` relationship to `User` resolves correctly
+- [x] `UNIT` `belongsTo` relationship to `Category` resolves correctly
+- [x] `UNIT` `belongsTo` relationship to `Venue` resolves correctly
+- [x] `UNIT` `hasMany` relationship to `Comment` resolves correctly
+- [x] `UNIT` `morphMany` relationship to `Reaction` resolves correctly
 
 **File:** `tests/Unit/Models/UserTest.php`
 
-- [ ] `UNIT` `isBanned()` returns `true` when status is `banned`
-- [ ] `UNIT` `isBanned()` returns `false` when status is `active` or `restricted`
-- [ ] `UNIT` `isRestricted()` returns `true` when status is `restricted`
-- [ ] `UNIT` `isActive()` returns `true` when status is `active`
-- [ ] `UNIT` `scopeActive()` returns only users with `status = active`
-- [ ] `UNIT` `scopeBanned()` returns only users with `status = banned`
-- [ ] `UNIT` `scopeRestricted()` returns only users with `status = restricted`
-- [ ] `UNIT` soft-deleted user is excluded from default queries
-- [ ] `UNIT` `hasMany` relationship to `Event` resolves correctly
-- [ ] `UNIT` `hasMany` relationship to `Comment` resolves correctly
-- [ ] `UNIT` user with `admin` role has the `admin` role (Spatie)
-- [ ] `UNIT` user with `member` role does NOT have the `admin` role
+- [x] `UNIT` `isBanned()` returns `true` when status is `banned`
+- [x] `UNIT` `isBanned()` returns `false` when status is `active` or `restricted`
+- [x] `UNIT` `isRestricted()` returns `true` when status is `restricted`
+- [x] `UNIT` `isActive()` returns `true` when status is `active`
+- [x] `UNIT` `scopeActive()` returns only users with `status = active`
+- [x] `UNIT` `scopeBanned()` returns only users with `status = banned`
+- [x] `UNIT` `scopeRestricted()` returns only users with `status = restricted`
+- [x] `UNIT` soft-deleted user is excluded from default queries
+- [x] `UNIT` `hasMany` relationship to `Event` resolves correctly
+- [x] `UNIT` `hasMany` relationship to `Comment` resolves correctly
+- [x] `UNIT` user with `admin` role has the `admin` role (Spatie)
+- [x] `UNIT` user with `member` role does NOT have the `admin` role
 
 **File:** `tests/Unit/Models/CommentTest.php`
 
-- [ ] `UNIT` `scopeTopLevel()` returns only comments with `parent_id = null`
-- [ ] `UNIT` `scopeVisible()` returns only comments with `is_hidden = false`
-- [ ] `UNIT` `belongsTo` relationship to `Event` resolves correctly
-- [ ] `UNIT` `belongsTo` relationship to `User` resolves correctly
-- [ ] `UNIT` `belongsTo` self-referential parent relationship resolves correctly
-- [ ] `UNIT` `hasMany` replies relationship returns child comments
-- [ ] `UNIT` `morphMany` relationship to `Reaction` resolves correctly
-- [ ] `UNIT` soft-deleted comment is excluded from default queries
+- [x] `UNIT` `scopeTopLevel()` returns only comments with `parent_id = null`
+- [x] `UNIT` `scopeVisible()` returns only comments with `is_hidden = false`
+- [x] `UNIT` `belongsTo` relationship to `Event` resolves correctly
+- [x] `UNIT` `belongsTo` relationship to `User` resolves correctly
+- [x] `UNIT` `belongsTo` self-referential parent relationship resolves correctly
+- [x] `UNIT` `hasMany` replies relationship returns child comments
+- [x] `UNIT` `morphMany` relationship to `Reaction` resolves correctly
+- [x] `UNIT` soft-deleted comment is excluded from default queries
 
 **File:** `tests/Unit/Models/ReactionTest.php`
 
-- [ ] `UNIT` `morphTo` relationship resolves to an `Event` when `reactable_type = Event`
-- [ ] `UNIT` `morphTo` relationship resolves to a `Comment` when `reactable_type = Comment`
-- [ ] `UNIT` `belongsTo` relationship to `User` resolves correctly
-- [ ] `UNIT` reaction type is either `like` or `dislike` (enum validation at model level)
+- [x] `UNIT` `morphTo` relationship resolves to an `Event` when `reactable_type = Event`
+- [x] `UNIT` `morphTo` relationship resolves to a `Comment` when `reactable_type = Comment`
+- [x] `UNIT` `belongsTo` relationship to `User` resolves correctly
+- [x] `UNIT` reaction type is either `like` or `dislike` (enum validation at model level)
 
 **File:** `tests/Unit/Models/VenueTest.php`
 
-- [ ] `UNIT` `hasMany` relationship to `Event` resolves correctly
-- [ ] `UNIT` `is_available` casts to boolean correctly
+- [x] `UNIT` `hasMany` relationship to `Event` resolves correctly
+- [x] `UNIT` `is_available` casts to boolean correctly
 
 **File:** `tests/Unit/Models/CategoryTest.php`
 
-- [ ] `UNIT` `hasMany` relationship to `Event` resolves correctly
-- [ ] `UNIT` slug is unique per category
+- [x] `UNIT` `hasMany` relationship to `Event` resolves correctly
+- [x] `UNIT` slug is unique per category
 
 ---
 

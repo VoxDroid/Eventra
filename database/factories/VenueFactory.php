@@ -18,7 +18,7 @@ class VenueFactory extends Factory
      */
     public function definition(): array
     {
-        $name = $this->faker->company();
+        $name = Str::title($this->faker->words(3, true));
 
         return [
             'name' => $name,
@@ -26,7 +26,7 @@ class VenueFactory extends Factory
             'description' => $this->faker->paragraph(),
             'address' => $this->faker->address(),
             'capacity' => $this->faker->numberBetween(50, 2000),
-            'contact_email' => $this->faker->companyEmail(),
+            'contact_email' => $this->faker->safeEmail(),
             'contact_phone' => $this->faker->phoneNumber(),
             'status' => $this->faker->randomElement(['active', 'inactive', 'maintenance']),
         ];

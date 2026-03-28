@@ -65,6 +65,16 @@ class Comment extends Model
         return $this->morphMany(Reaction::class, 'target');
     }
 
+    public function scopeTopLevel($query)
+    {
+        return $query->whereNull('parent_id');
+    }
+
+    public function scopeVisible($query)
+    {
+        return $query->where('is_hidden', false);
+    }
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

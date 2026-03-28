@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\MediaLibrary\HasMedia;
@@ -57,6 +58,22 @@ class Event extends Model implements HasMedia
         'end_date' => 'datetime',
         'capacity' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Event $event) {
+            if (empty($event->slug)) {
+                $slug = Str::slug($event->title);
+                $originalSlug = $slug;
+                $count = 2;
+                while (static::where('slug', $slug)->exists()) {
+                    $slug = "{$originalSlug}-{$count}";
+                    $count++;
+                }
+                $event->slug = $slug;
+            }
+        });
+    }
 
     /** @return BelongsTo<Category, $this> */
     public function category(): BelongsTo
@@ -125,6 +142,41 @@ class Event extends Model implements HasMedia
             $query->where('title', 'like', "%{$search}%")
                 ->orWhere('content', 'like', "%{$search}%");
         }));
+    }
+
+    public function scopeUpcoming($query)
+    {
+        return $query->where('start_date', '>', now());
+    }
+
+    public function getStatusColorAttribute(): string
+    {
+        return match ($this->status) {
+            'approved' => 'success',
+            'pending' => 'warning',
+            'denied' => 'danger',
+            'cancelled' => 'gray',
+            default => 'primary',
+        };
+    }
+
+    public function getLikesCountAttribute(): int
+    {
+        return $this->reactions()->where('type', 'like')->count();
+    }
+
+    public function getHeartsCountAttribute(): int
+    {
+        return $this->reactions()->where('type', 'heart')->count();
+    }
+
+    public function isFullyBooked(): bool
+    {
+        if ($this->capacity === 0) {
+            return false;
+        }
+
+        return $this->attendees()->count() >= $this->capacity;
     }
 
     public function getActivitylogOptions(): LogOptions

@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use App\Models\Reaction;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +20,10 @@ class ReactionFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'user_id' => User::factory(),
+            'target_id' => Event::factory(),
+            'target_type' => Event::class,
+            'type' => $this->faker->randomElement(['like', 'heart', 'celebrate']),
         ];
     }
 }

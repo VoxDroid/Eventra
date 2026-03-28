@@ -4,12 +4,21 @@ use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VenueController;
 use App\Livewire\EventSubmissionWizard;
 
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
 Route::get('/users/{username}', [ProfileController::class, 'show'])->name('profile.show');
+
+// Venues & Organizations
+Route::get('/venues', [VenueController::class, 'index'])->name('venues.index');
+Route::get('/venues/{venue:slug}', [VenueController::class, 'show'])->name('venues.show');
+
+Route::get('/organizations', [OrganizationController::class, 'index'])->name('organizations.index');
+Route::get('/organizations/{organization:slug}', [OrganizationController::class, 'show'])->name('organizations.show');
 
 // Calendar
 Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');

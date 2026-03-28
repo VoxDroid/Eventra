@@ -7,7 +7,6 @@ use App\Models\Event;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Event>
@@ -26,7 +25,6 @@ class EventFactory extends Factory
 
         return [
             'title' => $title,
-            'slug' => Str::slug($title).'-'.Str::random(5),
             'content' => $this->faker->paragraphs(3, true),
             'category_id' => Category::factory(),
             'venue_id' => Venue::factory(),
@@ -37,5 +35,25 @@ class EventFactory extends Factory
             'reason' => null,
             'user_id' => User::factory(),
         ];
+    }
+
+    public function approved(): self
+    {
+        return $this->state(fn () => ['status' => 'approved']);
+    }
+
+    public function pending(): self
+    {
+        return $this->state(fn () => ['status' => 'pending']);
+    }
+
+    public function denied(): self
+    {
+        return $this->state(fn () => ['status' => 'denied']);
+    }
+
+    public function featured(): self
+    {
+        return $this->state(fn () => ['is_featured' => true]);
     }
 }

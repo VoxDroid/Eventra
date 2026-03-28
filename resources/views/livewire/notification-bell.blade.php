@@ -3,7 +3,7 @@
         class="relative p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500">
         <span class="sr-only">View notifications</span>
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7c0-2.485-2.099-4.5-4.688-4.5-(axllent/mailpit/releases)1.218 0-2.383.479-3.2 1.34s-1.312 1.956-1.312 3.16v.7c0 1.591-.424 3.126-1.233 4.46a23.848 23.848 0 005.454 1.31M8.967 17.082a23.84 23.84 0 006.066 0M8.967 17.082c.053.604.317 1.134.75 1.432M15.033 17.082c-.053.604-.317 1.134-.75 1.432" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7c0-2.485-2.099-4.5-4.688-4.5-2.588 0-4.688 2.015-4.688 4.5v.7c0 1.591-.424 3.126-1.233 4.46a23.848 23.848 0 005.454 1.31M8.967 17.082a23.84 23.84 0 006.066 0M8.967 17.082c.053.604.317 1.134.75 1.432M15.033 17.082c-.053.604-.317 1.134-.75 1.432" />
         </svg>
         @if ($unreadCount > 0)
             <span class="absolute top-1.5 right-1.5 flex h-4 w-4 transform translate-x-1/2 -translate-y-1/2">

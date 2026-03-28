@@ -1,4 +1,13 @@
-<div class="max-w-4xl mx-auto px-4 py-8" x-data="{ currentStep: @entangle('currentStep') }">
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="text-3xl font-black text-white tracking-tight">Submit Your Event</h2>
+    </x-slot>
+
+    <div class="max-w-4xl mx-auto px-4 py-8" x-data="{ currentStep: @entangle('currentStep') }">
+        {{-- Progress Bar --}}
+        ... (existing content) ...
+    </div>
+</x-app-layout>
     {{-- Progress Bar --}}
     <div class="mb-12">
         <div class="flex items-center justify-between relative">
@@ -196,7 +205,7 @@
                                 <div class="w-full h-full flex items-center justify-center bg-slate-800 text-slate-600 uppercase font-black tracking-widest text-xs italic">No Banner Provided</div>
                             @endif
                             <div class="absolute bottom-4 left-4">
-                                <span class="bg-indigo-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-tighter">{{ $categories->find($category_id)?->name ?? 'Category' }}</span>
+                                <span class="bg-indigo-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-tighter">{{ $category_id ? $categories->find($category_id)?->name : 'Category' }}</span>
                             </div>
                         </div>
 
@@ -213,7 +222,7 @@
                                 </div>
                                 <div class="flex items-center gap-3 text-slate-300">
                                     <svg class="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
-                                    <span class="text-sm">{{ $venues->find($venue_id)?->name ?? 'No venue selected' }}</span>
+                                    <span class="text-sm">{{ $venue_id ? $venues->find($venue_id)?->name : 'No venue selected' }}</span>
                                 </div>
                                 @if($max_attendees)
                                     <div class="flex items-center gap-3 text-slate-300">

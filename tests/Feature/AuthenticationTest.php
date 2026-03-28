@@ -4,10 +4,12 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticated;
 use function Pest\Laravel\assertGuest;
 use function Pest\Laravel\get;
 use function Pest\Laravel\post;
+use function Pest\Laravel\seed;
 
 uses(RefreshDatabase::class);
 
@@ -64,7 +66,7 @@ test('registration screen can be rendered', function () {
 });
 
 test('new users can register', function () {
-    $this->seed();
+    seed();
 
     $response = post('/register', [
         'name' => 'Test User',
@@ -81,7 +83,7 @@ test('new users can register', function () {
 test('users can log out', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->post('/logout');
+    $response = actingAs($user)->post('/logout');
 
     assertGuest();
     $response->assertRedirect('/login');

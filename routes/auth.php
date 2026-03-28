@@ -8,16 +8,16 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
     Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-    Route::post('register', [RegisterController::class, 'register']);
+    Route::post('register', [RegisterController::class, 'register'])->middleware('throttle:registration');
 
     Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [LoginController::class, 'login']);
+    Route::post('login', [LoginController::class, 'login'])->middleware('throttle:login');
 
     Route::get('forgot-password', [PasswordResetController::class, 'create'])->name('password.request');
-    Route::post('forgot-password', [PasswordResetController::class, 'store'])->name('password.email');
+    Route::post('forgot-password', [PasswordResetController::class, 'store'])->name('password.email')->middleware('throttle:registration');
 
     Route::get('reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
-    Route::post('reset-password', [PasswordResetController::class, 'update'])->name('password.store');
+    Route::post('reset-password', [PasswordResetController::class, 'update'])->name('password.store')->middleware('throttle:registration');
 });
 
 Route::middleware('auth')->group(function () {

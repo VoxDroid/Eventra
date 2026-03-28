@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Event;
 use App\Models\Reaction;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 class EventReactions extends Component
@@ -27,6 +28,12 @@ class EventReactions extends Component
         if (!Auth::check()) {
             return $this->redirect('/login');
         }
+
+        if (RateLimiter::tooManyAttempts('reactions:'.Auth::id(), 30)) {
+            return; // Silent fail for reactions to avoid UI spam
+        }
+
+        RateLimiter::hit('reactions:'.Auth::id());
 
         $existing = Reaction::where('target_type', Event::class)
             ->where('target_id', $this->event->id)

@@ -6,9 +6,12 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class CommentsTable
 {
@@ -40,8 +43,22 @@ class CommentsTable
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_hidden')
+                    ->boolean()
+                    ->label('Hidden')
+                    ->sortable(),
             ])
             ->filters([
+                TernaryFilter::make('is_hidden')
+                    ->label('Post Visibility')
+                    ->placeholder('All Comments')
+                    ->trueLabel('Only Hidden')
+                    ->falseLabel('Only Visible')
+                    ->queries(
+                        true: fn (Builder $query) => $query->where('is_hidden', true),
+                        false: fn (Builder $query) => $query->where('is_hidden', false),
+                        blank: fn (Builder $query) => $query,
+                    ),
                 SelectFilter::make('user')
                     ->relationship('user', 'name')
                     ->searchable()

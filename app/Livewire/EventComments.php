@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Notifications\CommentReplyNotification;
 use App\Notifications\NewCommentNotification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 class EventComments extends Component
@@ -25,6 +26,12 @@ class EventComments extends Component
 
     public function postComment(): void
     {
+        if (RateLimiter::tooManyAttempts('comments:'.Auth::id(), 10)) {
+            $this->addError('content', 'Too many comments. Please try again in a minute.');
+
+            return;
+        }
+
         $this->validate();
 
         $comment = Comment::create([
@@ -34,6 +41,8 @@ class EventComments extends Component
         ]);
 
         $this->content = '';
+
+        RateLimiter::hit('comments:'.Auth::id());
 
         // Notify Event Organizer
         if ($this->event->user_id !== Auth::id()) {
@@ -45,6 +54,12 @@ class EventComments extends Component
 
     public function postReply($parentId): void
     {
+        if (RateLimiter::tooManyAttempts('comments:'.Auth::id(), 10)) {
+            $this->addError('replyContent', 'Too many replies. Please try again in a minute.');
+
+            return;
+        }
+
         $this->validate([
             'replyContent' => 'required|min:3|max:1000',
         ]);
@@ -60,6 +75,8 @@ class EventComments extends Component
 
         $this->replyContent = '';
         $this->replyingTo = null;
+
+        RateLimiter::hit('comments:'.Auth::id());
 
         // Notify Parent Commenter
         if ($parentComment->user_id !== Auth::id()) {

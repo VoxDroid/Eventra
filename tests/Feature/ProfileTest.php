@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
 uses(RefreshDatabase::class);
@@ -10,7 +11,7 @@ uses(RefreshDatabase::class);
 test('profile page can be rendered', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->get('/profile/edit');
+    $response = actingAs($user)->get('/profile/edit');
 
     $response->assertStatus(200);
 });
@@ -18,7 +19,7 @@ test('profile page can be rendered', function () {
 test('profile information can be updated', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->patch('/profile/update', [
+    $response = actingAs($user)->patch('/profile/update', [
         'name' => 'New Name',
         'email' => 'new@example.com',
         'username' => 'newusername',

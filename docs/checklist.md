@@ -822,35 +822,6 @@
   POST /reactions            → ReactionController::store() [auth, not.banned, throttle:30,1]
   POST /events/{slug}/report → EventController::report()   [auth]
   ```
-- [ ] !! `php artisan route:list` — verify all routes are registered correctly
-
----
-
-## PHASE 4 — Interaction & Forum Features
-> Week 6 · Comments, reactions, notifications, and attendee system fully wired.
-
-### 4.1 Home Page
-
-- [ ] `php artisan make:controller HomeController`
-- [ ] >> `app/Http/Controllers/HomeController.php`
-  - [ ] `index()` — fetches featured events (3), upcoming approved events (6), total stats (events count, users count, categories)
-  - [ ] Returns `home` view
-- [ ] >> `resources/views/home.blade.php`
-  - [ ] Splash/hero section: Eventra logo, tagline, CTA buttons (Browse Events, Submit Event)
-  - [ ] Featured events horizontal scroll section
-  - [ ] Upcoming events grid section
-  - [ ] Stats bar: X Events Hosted, X Users, X Venues
-  - [ ] Categories grid: click to filter events by category
-
-### 4.2 User Dashboard
-
-- [ ] `php artisan make:controller DashboardController`
-- [ ] >> `app/Http/Controllers/DashboardController.php`
-  - [ ] `index()` — fetches: user's pending events, upcoming registered events, recent notifications (5), counts
-  - [ ] Returns `dashboard` view
-- [ ] >> `resources/views/dashboard.blade.php`
-  - [ ] Greeting with user's name and avatar
-  - [ ] Summary cards: pending events (count), approved events, attended events, unread notifications
   - [ ] Quick actions: "Submit Event" button, "Browse Events" button, "View Calendar" button
   - [ ] "My Pending Events" table: shows title, submitted date, status badge, action links
   - [ ] "Upcoming Events I'm Attending" list: shows event title, date, venue

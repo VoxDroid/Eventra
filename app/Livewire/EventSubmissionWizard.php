@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\Venue;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Rule;
 use Livewire\Attributes\Title;
@@ -114,6 +115,12 @@ class EventSubmissionWizard extends Component
 
     public function submit()
     {
+        if (RateLimiter::tooManyAttempts('submissions:'.Auth::id(), 3)) {
+            $this->addError('title', 'Too many event submissions. Please try again in an hour.');
+
+            return;
+        }
+
         $this->validate();
 
         $event = Event::create([
@@ -122,12 +129,14 @@ class EventSubmissionWizard extends Component
             'venue_id' => $this->venue_id,
             'title' => $this->title,
             'slug' => $this->slug,
-            'description' => $this->description,
+            'content' => $this->description,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
-            'max_attendees' => $this->max_attendees,
+            'capacity' => $this->max_attendees,
             'status' => 'pending',
         ]);
+
+        RateLimiter::hit('submissions:'.Auth::id(), 3600);
 
         if ($this->banner) {
             $event->addMedia($this->banner->getRealPath())

@@ -32,6 +32,7 @@ class Comment extends Model
         'user_id',
         'parent_id',
         'content',
+        'is_hidden',
     ];
 
     /** @return BelongsTo<Event, $this> */

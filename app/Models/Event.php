@@ -47,6 +47,7 @@ class Event extends Model implements HasMedia
         'end_date',
         'capacity',
         'status',
+        'is_featured',
         'reason',
         'user_id',
     ];
@@ -98,6 +99,11 @@ class Event extends Model implements HasMedia
         return $query->where('status', 'approved');
     }
 
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
+    }
+
     public function scopePending($query)
     {
         return $query->where('status', 'pending');
@@ -138,5 +144,11 @@ class Event extends Model implements HasMedia
             ->width(1200)
             ->height(630)
             ->sharpen(10);
+    }
+
+    public function getBannerUrl(string $conversion = 'large'): string
+    {
+        return $this->getFirstMediaUrl('banner', $conversion)
+            ?: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
     }
 }

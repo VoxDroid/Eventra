@@ -26,8 +26,7 @@ class CategoriesTable
                     ->color('gray')
                     ->fontFamily('mono'),
                 ColorColumn::make('color_code')
-                    ->label('Theme')
-                    ->circular(),
+                    ->label('Theme'),
                 IconColumn::make('icon')
                     ->icon(fn ($state) => $state ?: 'heroicon-o-tag')
                     ->color('indigo'),

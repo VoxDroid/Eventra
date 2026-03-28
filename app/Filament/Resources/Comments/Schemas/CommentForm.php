@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Comments\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -20,6 +21,9 @@ class CommentForm
                             ->required()
                             ->columnSpanFull()
                             ->rows(5),
+                        Toggle::make('is_hidden')
+                            ->label('Hidden from public')
+                            ->default(false),
                     ]),
 
                 Section::make('Relationships')

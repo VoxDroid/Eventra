@@ -16,120 +16,120 @@
 
 ### 1.1 Prerequisites — Verify Local Environment
 
-- [ ] Confirm PHP version: `php -v` → must show **8.3.x**
-- [ ] Confirm Composer version: `composer -V` → must show **2.x**
-- [ ] Confirm Node.js version: `node -v` → must show **v20.x** or higher
-- [ ] Confirm npm version: `npm -v` → must show **10.x** or higher
-- [ ] Confirm MySQL is running: `mysql -u root -p` → must connect successfully
-- [ ] Create the project database: `CREATE DATABASE eventra CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
-- [ ] Create a separate test database: `CREATE DATABASE eventra_testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
-- [ ] Confirm Redis is running: `redis-cli ping` → must return `PONG`
-- [ ] Install Mailpit: download binary from `https://github.com/axllent/mailpit/releases` or via `brew install mailpit` (macOS) / Docker
-- [ ] Verify Mailpit SMTP available on port `1025` and Web UI on port `8025`
-- [ ] Install Python (for pre-commit): `python --version` → must show **3.8+**
-- [ ] Install the `pre-commit` Python package: `pip install pre-commit`
-- [ ] !! Ensure all above checks pass before proceeding
+- [x] Confirm PHP version: `php -v` → must show **8.3.x**
+- [x] Confirm Composer version: `composer -V` → must show **2.x**
+- [x] Confirm Node.js version: `node -v` → must show **v20.x** or higher
+- [x] Confirm npm version: `npm -v` → must show **10.x** or higher
+- [x] Confirm MySQL is running: `mysql -u root -p` → must connect successfully
+- [x] Create the project database: `CREATE DATABASE eventra CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+- [x] Create a separate test database: `CREATE DATABASE eventra_testing CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+- [x] Confirm Redis is running: `redis-cli ping` → must return `PONG`
+- [x] Install Mailpit: download binary from `https://github.com/axllent/mailpit/releases` or via `brew install mailpit` (macOS) / Docker
+- [x] Verify Mailpit SMTP available on port `1025` and Web UI on port `8025`
+- [x] Install Python (for pre-commit): `python --version` → must show **3.8+**
+- [x] Install the `pre-commit` Python package: `pip install pre-commit`
+- [x] !! Ensure all above checks pass before proceeding
 
 ---
 
 ### 1.2 Laravel 12 Project Initialization
 
-- [ ] Create the Laravel 12 project: `composer create-project laravel/laravel eventra "^12.0"`
-- [ ] Enter project directory: `cd eventra`
-- [ ] Initialize Git repository: `git init`
-- [ ] Create `.gitignore` entry additions: confirm `/vendor`, `/node_modules`, `.env`, `/storage/*.key`, `/public/hot`, `/public/storage` are present
-- [ ] Copy `.env.example` to `.env`: `cp .env.example .env`
-- [ ] Generate application key: `php artisan key:generate`
-- [ ] !! Confirm `APP_KEY` is populated in `.env`
+- [x] Create the Laravel 12 project: `composer create-project laravel/laravel eventra "^12.0"`
+- [x] Enter project directory: `cd eventra`
+- [x] Initialize Git repository: `git init`
+- [x] Create `.gitignore` entry additions: confirm `/vendor`, `/node_modules`, `.env`, `/storage/*.key`, `/public/hot`, `/public/storage` are present
+- [x] Copy `.env.example` to `.env`: `cp .env.example .env`
+- [x] Generate application key: `php artisan key:generate`
+- [x] !! Confirm `APP_KEY` is populated in `.env`
 
 ---
 
 ### 1.3 Configure `.env` for Development
 
-- [ ] Set `APP_NAME=Eventra`
-- [ ] Set `APP_ENV=local`
-- [ ] Set `APP_DEBUG=true`
-- [ ] Set `APP_URL=http://localhost:8000`
-- [ ] Set `APP_TIMEZONE=Asia/Manila`
-- [ ] Set `DB_CONNECTION=mysql`
-- [ ] Set `DB_HOST=127.0.0.1`
-- [ ] Set `DB_PORT=3306`
-- [ ] Set `DB_DATABASE=eventra`
-- [ ] Set `DB_USERNAME=root`
-- [ ] Set `DB_PASSWORD=root`
-- [ ] Set `CACHE_STORE=redis`
-- [ ] Set `SESSION_DRIVER=redis`
-- [ ] Set `SESSION_LIFETIME=120`
-- [ ] Set `SESSION_SECURE_COOKIE=false`
-- [ ] Set `QUEUE_CONNECTION=redis`
-- [ ] Set `REDIS_HOST=127.0.0.1`
-- [ ] Set `REDIS_PASSWORD=null`
-- [ ] Set `REDIS_PORT=6379`
-- [ ] Set `MAIL_MAILER=smtp`
-- [ ] Set `MAIL_HOST=127.0.0.1`
-- [ ] Set `MAIL_PORT=1025`
-- [ ] Set `MAIL_USERNAME=null`
-- [ ] Set `MAIL_PASSWORD=null`
-- [ ] Set `MAIL_ENCRYPTION=null`
-- [ ] Set `MAIL_FROM_ADDRESS="noreply@eventra.local"`
-- [ ] Set `MAIL_FROM_NAME="${APP_NAME}"`
-- [ ] Set `FILESYSTEM_DISK=local`
-- [ ] Set `FILAMENT_FILESYSTEM_DISK=public`
-- [ ] Set `TELESCOPE_ENABLED=true`
-- [ ] !! Run `php artisan config:clear` and verify no config errors
+- [x] Set `APP_NAME=Eventra`
+- [x] Set `APP_ENV=local`
+- [x] Set `APP_DEBUG=true`
+- [x] Set `APP_URL=http://localhost:8000`
+- [x] Set `APP_TIMEZONE=Asia/Manila`
+- [x] Set `DB_CONNECTION=mysql`
+- [x] Set `DB_HOST=127.0.0.1`
+- [x] Set `DB_PORT=3306`
+- [x] Set `DB_DATABASE=eventra`
+- [x] Set `DB_USERNAME=root`
+- [x] Set `DB_PASSWORD=root`
+- [x] Set `CACHE_STORE=redis`
+- [x] Set `SESSION_DRIVER=redis`
+- [x] Set `SESSION_LIFETIME=120`
+- [x] Set `SESSION_SECURE_COOKIE=false`
+- [x] Set `QUEUE_CONNECTION=redis`
+- [x] Set `REDIS_HOST=127.0.0.1`
+- [x] Set `REDIS_PASSWORD=null`
+- [x] Set `REDIS_PORT=6379`
+- [x] Set `MAIL_MAILER=smtp`
+- [x] Set `MAIL_HOST=127.0.0.1`
+- [x] Set `MAIL_PORT=1025`
+- [x] Set `MAIL_USERNAME=null`
+- [x] Set `MAIL_PASSWORD=null`
+- [x] Set `MAIL_ENCRYPTION=null`
+- [x] Set `MAIL_FROM_ADDRESS="noreply@eventra.local"`
+- [x] Set `MAIL_FROM_NAME="${APP_NAME}"`
+- [x] Set `FILESYSTEM_DISK=local`
+- [x] Set `FILAMENT_FILESYSTEM_DISK=public`
+- [x] Set `TELESCOPE_ENABLED=true`
+- [x] !! Run `php artisan config:clear` and verify no config errors
 
 ---
 
 ### 1.4 Install Core PHP Dependencies
 
-- [ ] Install Filament v4: `composer require filament/filament:"^4.0"`
-- [ ] Install Filament Shield v4: `composer require bezhansalleh/filament-shield:"^4.0"`
-- [ ] Install Spatie Laravel Permission v6: `composer require spatie/laravel-permission:"^6.0"`
-- [ ] Install Spatie Laravel Activity Log v4: `composer require spatie/laravel-activitylog:"^4.0"`
-- [ ] Install Spatie Laravel Media Library v11: `composer require spatie/laravel-medialibrary:"^11.0"`
-- [ ] Install Spatie Laravel Backup: `composer require spatie/laravel-backup`
-- [ ] Install Laravel Horizon v5: `composer require laravel/horizon:"^5.0"`
-- [ ] Install Laravel Telescope v5 (dev only): `composer require laravel/telescope:"^5.0" --dev`
-- [ ] Install Laravel Pint (dev): `composer require laravel/pint --dev`
-- [ ] Install Larastan/PHPStan (dev): `composer require larastan/larastan:"^3.0" --dev`
-- [ ] Install Rector (dev): `composer require rector/rector:"^2.0" --dev`
-- [ ] Install Pest v3 (dev): `composer require pestphp/pest:"^3.0" --dev --with-all-dependencies`
-- [ ] Install Pest Laravel Plugin (dev): `composer require pestphp/pest-plugin-laravel:"^3.0" --dev`
-- [ ] Install Laravel Dusk (dev): `composer require laravel/dusk:"^8.0" --dev`
-- [ ] Install lab404/laravel-impersonate: `composer require lab404/laravel-impersonate`
-- [ ] !! Run `composer install` and confirm no dependency conflicts
+- [x] Install Filament v4: `composer require filament/filament:"^4.0"`
+- [x] Install Filament Shield v4: `composer require bezhansalleh/filament-shield:"^4.0"`
+- [x] Install Spatie Laravel Permission v6: `composer require spatie/laravel-permission:"^6.0"`
+- [x] Install Spatie Laravel Activity Log v4: `composer require spatie/laravel-activitylog:"^4.0"`
+- [x] Install Spatie Laravel Media Library v11: `composer require spatie/laravel-medialibrary:"^11.0"`
+- [x] Install Spatie Laravel Backup: `composer require spatie/laravel-backup`
+- [x] Install Laravel Horizon v5: `composer require laravel/horizon:"^5.0"`
+- [x] Install Laravel Telescope v5 (dev only): `composer require laravel/telescope:"^5.0" --dev`
+- [x] Install Laravel Pint (dev): `composer require laravel/pint --dev`
+- [x] Install Larastan/PHPStan (dev): `composer require larastan/larastan:"^3.0" --dev`
+- [x] Install Rector (dev): `composer require rector/rector:"^2.0" --dev`
+- [x] Install Pest v3 (dev): `composer require pestphp/pest:"^3.0" --dev --with-all-dependencies`
+- [x] Install Pest Laravel Plugin (dev): `composer require pestphp/pest-plugin-laravel:"^3.0" --dev`
+- [x] Install Laravel Dusk (dev): `composer require laravel/dusk:"^8.0" --dev`
+- [x] Install lab404/laravel-impersonate: `composer require lab404/laravel-impersonate`
+- [x] !! Run `composer install` and confirm no dependency conflicts
 
 ---
 
 ### 1.5 Publish Package Assets & Run Initial Setup
 
-- [ ] Publish Filament v4 assets: `php artisan filament:install --panels`
-  - [ ] When prompted for panel ID, enter: `admin`
-  - [ ] When prompted for panel path, enter: `admin`
-- [ ] Publish Spatie Permission migrations: `php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"`
-- [ ] Publish Spatie Activity Log migrations: `php artisan vendor:publish --provider="Spatie\Activitylog\ActivitylogServiceProvider" --tag="activitylog-migrations"`
-- [ ] Publish Spatie Activity Log config: `php artisan vendor:publish --provider="Spatie\Activitylog\ActivitylogServiceProvider" --tag="activitylog-config"`
-- [ ] Publish Spatie Media Library migrations: `php artisan vendor:publish --provider="Spatie\MediaLibrary\MediaLibraryServiceProvider" --tag="medialibrary-migrations"`
-- [ ] Publish Spatie Media Library config: `php artisan vendor:publish --provider="Spatie\MediaLibrary\MediaLibraryServiceProvider" --tag="medialibrary-config"`
-- [ ] Install Telescope: `php artisan telescope:install`
-- [ ] Publish Horizon assets: `php artisan horizon:install`
-- [ ] Install Pest: `php artisan pest:install`
-- [ ] Install Dusk: `php artisan dusk:install`
-- [ ] Install Filament Shield: `php artisan shield:install`
-- [ ] Publish Laravel Backup config: `php artisan vendor:publish --provider="Spatie\Backup\BackupServiceProvider"`
-- [ ] Link storage: `php artisan storage:link`
+- [x] Publish Filament v4 assets: `php artisan filament:install --panels`
+  - [x] When prompted for panel ID, enter: `admin`
+  - [x] When prompted for panel path, enter: `admin`
+- [x] Publish Spatie Permission migrations: `php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"`
+- [x] Publish Spatie Activity Log migrations: `php artisan vendor:publish --provider="Spatie\Activitylog\ActivitylogServiceProvider" --tag="activitylog-migrations"`
+- [x] Publish Spatie Activity Log config: `php artisan vendor:publish --provider="Spatie\Activitylog\ActivitylogServiceProvider" --tag="activitylog-config"`
+- [x] Publish Spatie Media Library migrations: `php artisan vendor:publish --provider="Spatie\MediaLibrary\MediaLibraryServiceProvider" --tag="medialibrary-migrations"`
+- [x] Publish Spatie Media Library config: `php artisan vendor:publish --provider="Spatie\MediaLibrary\MediaLibraryServiceProvider" --tag="medialibrary-config"`
+- [x] Install Telescope: `php artisan telescope:install`
+- [x] Publish Horizon assets: `php artisan horizon:install`
+- [x] Install Pest: `php artisan pest:install`
+- [x] Install Dusk: `php artisan dusk:install`
+- [x] Install Filament Shield: `php artisan shield:install`
+- [x] Publish Laravel Backup config: `php artisan vendor:publish --provider="Spatie\Backup\BackupServiceProvider"`
+- [x] Link storage: `php artisan storage:link`
 
 ---
 
 ### 1.6 Configure the Filament Admin Panel
 
-- [ ] >> Open `app/Providers/Filament/AdminPanelProvider.php`
-- [ ] Set the panel path to `admin`
-- [ ] Set the panel login page to use Filament's default auth
-- [ ] Enable dark mode toggle: `->darkMode(true)` (optional, per design)
-- [ ] Set brand name: `->brandName('Eventra')`
-- [ ] Set brand logo: `->brandLogo(asset('images/logo.svg'))`
-- [ ] Configure colors to match the design palette:
+- [x] >> Open `app/Providers/Filament/AdminPanelProvider.php`
+- [x] Set the panel path to `admin`
+- [x] Set the panel login page to use Filament's default auth
+- [x] Enable dark mode toggle: `->darkMode(true)` (optional, per design)
+- [x] Set brand name: `->brandName('Eventra')`
+- [x] Set brand logo: `->brandLogo(asset('images/logo.svg'))`
+- [x] Configure colors to match the design palette:
   ```php
   ->colors([
       'primary' => Color::hex('#4F46E5'),
@@ -139,29 +139,29 @@
       'warning' => Color::hex('#D97706'),
   ])
   ```
-- [ ] Register all Resources: EventResource, UserResource, CommentResource, CategoryResource, VenueResource, ActivityLogResource
-- [ ] Register all Pages: Dashboard, DatabaseManager, Reports, Settings
-- [ ] Register all Widgets: StatsOverviewWidget, LatestPendingEventsWidget, UserRegistrationsWidget, EventTrendChartWidget
-- [ ] Add Shield plugin: `->plugin(FilamentShieldPlugin::make())`
-- [ ] Add impersonate plugin integration
-- [ ] Set navigation groups:
+- [x] Register all Resources: EventResource, UserResource, CommentResource, CategoryResource, VenueResource, ActivityLogResource
+- [x] Register all Pages: Dashboard, DatabaseManager, Reports, Settings
+- [x] Register all Widgets: StatsOverviewWidget, LatestPendingEventsWidget, UserRegistrationsWidget, EventTrendChartWidget
+- [x] Add Shield plugin: `->plugin(FilamentShieldPlugin::make())`
+- [x] Add impersonate plugin integration
+- [x] Set navigation groups:
   - `Content Management` — Events, Comments, Categories, Venues
   - `User Management` — Users, Roles, Permissions
   - `System` — Activity Log, Database Manager, Reports, Settings
-- [ ] !! Test that `/admin/login` loads without errors
+- [x] !! Test that `/admin/login` loads without errors
 
 ---
 
 ### 1.7 Configure Spatie Laravel Permission
 
-- [ ] >> Open `config/permission.php`
-- [ ] Confirm `models.role` and `models.permission` point to correct models
-- [ ] Confirm `table_names` matches migration table names
-- [ ] Set `cache.expiration_time` to `60` (minutes)
-- [ ] Add `HasRoles` trait to `app/Models/User.php`
-- [ ] Add `HasPanelShield` trait to `app/Models/User.php` (Filament Shield requirement)
-- [ ] Add `InteractsWithMedia` trait to `app/Models/User.php` (Spatie Media Library)
-- [ ] Add `HasActivityLog` or `LogsActivity` trait consideration to relevant models
+- [x] >> Open `config/permission.php`
+- [x] Confirm `models.role` and `models.permission` point to correct models
+- [x] Confirm `table_names` matches migration table names
+- [x] Set `cache.expiration_time` to `60` (minutes)
+- [x] Add `HasRoles` trait to `app/Models/User.php`
+- [x] Add `HasPanelShield` trait to `app/Models/User.php` (Filament Shield requirement)
+- [x] Add `InteractsWithMedia` trait to `app/Models/User.php` (Spatie Media Library)
+- [x] Add `HasActivityLog` or `LogsActivity` trait consideration to relevant models
 
 ---
 
@@ -171,245 +171,245 @@
 
 **Create migrations in this exact order:**
 
-- [ ] `php artisan make:migration create_categories_table`
-- [ ] `php artisan make:migration create_venues_table`
-- [ ] `php artisan make:migration modify_users_table_add_eventra_fields` (add username, bio, avatar, status, deleted_at to existing users table)
-- [ ] `php artisan make:migration create_events_table`
-- [ ] `php artisan make:migration create_comments_table`
-- [ ] `php artisan make:migration create_reactions_table`
-- [ ] `php artisan make:migration create_event_attendees_table`
+- [x] `php artisan make:migration create_categories_table`
+- [x] `php artisan make:migration create_venues_table`
+- [x] `php artisan make:migration modify_users_table_add_eventra_fields` (add username, bio, avatar, status, deleted_at to existing users table)
+- [x] `php artisan make:migration create_events_table`
+- [x] `php artisan make:migration create_comments_table`
+- [x] `php artisan make:migration create_reactions_table`
+- [x] `php artisan make:migration create_event_attendees_table`
 
 **Define each migration schema:**
 
-- [ ] `categories`: id, name, slug (unique), description (nullable), color (nullable, varchar 7), icon (nullable, varchar 50), timestamps
-- [ ] `venues`: id, name, location, capacity (int), description (nullable text), is_available (boolean, default true), timestamps
-- [ ] `users` modify: add `username` (varchar 100, unique, after name), `bio` (text, nullable), `status` (enum: active/restricted/banned, default active), `deleted_at` (timestamp, nullable)
-- [ ] `events`: id, user_id (FK→users), category_id (FK→categories), venue_id (FK→venues), title, slug (unique), description (longtext), banner (nullable), start_datetime, end_datetime, status (enum: pending/approved/denied/cancelled, default pending), is_featured (boolean, default false), max_attendees (nullable int), denial_reason (nullable text), approved_by (nullable FK→users), approved_at (nullable timestamp), timestamps, deleted_at
-- [ ] `comments`: id, event_id (FK→events), user_id (FK→users), parent_id (nullable FK→comments, self-referential), body (text), is_hidden (boolean, default false), hidden_by (nullable FK→users), hidden_at (nullable timestamp), timestamps, deleted_at
-- [ ] `reactions`: id, reactable_type (varchar 255), reactable_id (bigint), user_id (FK→users), type (enum: like/dislike), timestamps. Add unique index on (reactable_type, reactable_id, user_id)
-- [ ] `event_attendees`: id, event_id (FK→events), user_id (FK→users), status (enum: registered/attended/cancelled, default registered), registered_at (timestamp), timestamps. Add unique index on (event_id, user_id)
+- [x] `categories`: id, name, slug (unique), description (nullable), color (nullable, varchar 7), icon (nullable, varchar 50), timestamps
+- [x] `venues`: id, name, location, capacity (int), description (nullable text), is_available (boolean, default true), timestamps
+- [x] `users` modify: add `username` (varchar 100, unique, after name), `bio` (text, nullable), `status` (enum: active/restricted/banned, default active), `deleted_at` (timestamp, nullable)
+- [x] `events`: id, user_id (FK→users), category_id (FK→categories), venue_id (FK→venues), title, slug (unique), description (longtext), banner (nullable), start_datetime, end_datetime, status (enum: pending/approved/denied/cancelled, default pending), is_featured (boolean, default false), max_attendees (nullable int), denial_reason (nullable text), approved_by (nullable FK→users), approved_at (nullable timestamp), timestamps, deleted_at
+- [x] `comments`: id, event_id (FK→events), user_id (FK→users), parent_id (nullable FK→comments, self-referential), body (text), is_hidden (boolean, default false), hidden_by (nullable FK→users), hidden_at (nullable timestamp), timestamps, deleted_at
+- [x] `reactions`: id, reactable_type (varchar 255), reactable_id (bigint), user_id (FK→users), type (enum: like/dislike), timestamps. Add unique index on (reactable_type, reactable_id, user_id)
+- [x] `event_attendees`: id, event_id (FK→events), user_id (FK→users), status (enum: registered/attended/cancelled, default registered), registered_at (timestamp), timestamps. Add unique index on (event_id, user_id)
 
 **Add database indexes:**
 
-- [ ] Add index on `events.status`
-- [ ] Add index on `events.start_datetime`
-- [ ] Add index on `events.user_id`
-- [ ] Add index on `events.venue_id`
-- [ ] Add index on `events.category_id`
-- [ ] Add index on `events.slug`
-- [ ] Add index on `comments.event_id`
-- [ ] Add index on `comments.user_id`
-- [ ] Add index on `reactions.reactable_type, reactions.reactable_id` (composite)
-- [ ] Add index on `users.username`
-- [ ] Add index on `users.status`
+- [x] Add index on `events.status`
+- [x] Add index on `events.start_datetime`
+- [x] Add index on `events.user_id`
+- [x] Add index on `events.venue_id`
+- [x] Add index on `events.category_id`
+- [x] Add index on `events.slug`
+- [x] Add index on `comments.event_id`
+- [x] Add index on `comments.user_id`
+- [x] Add index on `reactions.reactable_type, reactions.reactable_id` (composite)
+- [x] Add index on `users.username`
+- [x] Add index on `users.status`
 
-- [ ] !! `php artisan migrate` — confirm all migrations run without errors
-- [ ] Verify all tables exist in MySQL: `SHOW TABLES;`
+- [x] !! `php artisan migrate` — confirm all migrations run without errors
+- [x] Verify all tables exist in MySQL: `SHOW TABLES;`
 
 ---
 
 ### 1.9 Eloquent Models — Define All Models
 
-- [ ] >> `app/Models/Category.php`
-  - [ ] `$fillable`: name, slug, description, color, icon
-  - [ ] `$casts`: none special
-  - [ ] Relationship: `hasMany(Event::class)`
-  - [ ] Scope: `scopeOrdered()` for display ordering
+- [x] >> `app/Models/Category.php`
+  - [x] `$fillable`: name, slug, description, color, icon
+  - [x] `$casts`: none special
+  - [x] Relationship: `hasMany(Event::class)`
+  - [x] Scope: `scopeOrdered()` for display ordering
 
-- [ ] >> `app/Models/Venue.php`
-  - [ ] `$fillable`: name, location, capacity, description, is_available
-  - [ ] `$casts`: is_available → boolean
-  - [ ] Relationship: `hasMany(Event::class)`
+- [x] >> `app/Models/Venue.php`
+  - [x] `$fillable`: name, location, capacity, description, is_available
+  - [x] `$casts`: is_available → boolean
+  - [x] Relationship: `hasMany(Event::class)`
 
-- [ ] >> `app/Models/User.php`
-  - [ ] Add `SoftDeletes` trait
-  - [ ] Add `HasRoles` trait (Spatie)
-  - [ ] Add `HasPanelShield` trait (Filament Shield)
-  - [ ] Add `InteractsWithMedia` trait (Spatie Media Library)
-  - [ ] Add `LogsActivity` trait (Spatie Activity Log)
-  - [ ] `$fillable`: name, username, email, password, bio, status
-  - [ ] `$hidden`: password, remember_token
-  - [ ] `$casts`: email_verified_at → datetime, password → hashed, status → string
-  - [ ] Relationships: `hasMany(Event::class)`, `hasMany(Comment::class)`, `hasMany(Reaction::class)`, `hasMany(EventAttendee::class)`
-  - [ ] Scopes: `scopeActive()`, `scopeBanned()`, `scopeRestricted()`
-  - [ ] Helper methods: `isBanned()`, `isRestricted()`, `isActive()`
+- [x] >> `app/Models/User.php`
+  - [x] Add `SoftDeletes` trait
+  - [x] Add `HasRoles` trait (Spatie)
+  - [x] Add `HasPanelShield` trait (Filament Shield)
+  - [x] Add `InteractsWithMedia` trait (Spatie Media Library)
+  - [x] Add `LogsActivity` trait (Spatie Activity Log)
+  - [x] `$fillable`: name, username, email, password, bio, status
+  - [x] `$hidden`: password, remember_token
+  - [x] `$casts`: email_verified_at → datetime, password → hashed, status → string
+  - [x] Relationships: `hasMany(Event::class)`, `hasMany(Comment::class)`, `hasMany(Reaction::class)`, `hasMany(EventAttendee::class)`
+  - [x] Scopes: `scopeActive()`, `scopeBanned()`, `scopeRestricted()`
+  - [x] Helper methods: `isBanned()`, `isRestricted()`, `isActive()`
 
-- [ ] >> `app/Models/Event.php`
-  - [ ] Add `SoftDeletes` trait
-  - [ ] Add `LogsActivity` trait
-  - [ ] Add `InteractsWithMedia` trait
-  - [ ] `$fillable`: user_id, category_id, venue_id, title, slug, description, banner, start_datetime, end_datetime, status, is_featured, max_attendees, denial_reason, approved_by, approved_at
-  - [ ] `$casts`: start_datetime → datetime, end_datetime → datetime, approved_at → datetime, is_featured → boolean
-  - [ ] Relationships: `belongsTo(User::class)`, `belongsTo(Category::class)`, `belongsTo(Venue::class)`, `hasMany(Comment::class)`, `morphMany(Reaction::class)`, `hasMany(EventAttendee::class)`, `belongsTo(User::class, 'approved_by')`
-  - [ ] Scopes: `scopeApproved()`, `scopePending()`, `scopeDenied()`, `scopeFeatured()`, `scopeUpcoming()`, `scopeSearch(string $query)`
-  - [ ] Auto-generate slug from title using model observer or boot method
-  - [ ] Accessor: `getStatusColorAttribute()` — returns Tailwind color class per status
-  - [ ] Accessor: `getLikesCountAttribute()` — count likes
-  - [ ] Accessor: `getDislikesCountAttribute()` — count dislikes
-  - [ ] Method: `isFullyBooked()` — checks max_attendees vs registered count
-  - [ ] Register media collections: `addMediaCollection('banner')->singleFile()`
+- [x] >> `app/Models/Event.php`
+  - [x] Add `SoftDeletes` trait
+  - [x] Add `LogsActivity` trait
+  - [x] Add `InteractsWithMedia` trait
+  - [x] `$fillable`: user_id, category_id, venue_id, title, slug, description, banner, start_datetime, end_datetime, status, is_featured, max_attendees, denial_reason, approved_by, approved_at
+  - [x] `$casts`: start_datetime → datetime, end_datetime → datetime, approved_at → datetime, is_featured → boolean
+  - [x] Relationships: `belongsTo(User::class)`, `belongsTo(Category::class)`, `belongsTo(Venue::class)`, `hasMany(Comment::class)`, `morphMany(Reaction::class)`, `hasMany(EventAttendee::class)`, `belongsTo(User::class, 'approved_by')`
+  - [x] Scopes: `scopeApproved()`, `scopePending()`, `scopeDenied()`, `scopeFeatured()`, `scopeUpcoming()`, `scopeSearch(string $query)`
+  - [x] Auto-generate slug from title using model observer or boot method
+  - [x] Accessor: `getStatusColorAttribute()` — returns Tailwind color class per status
+  - [x] Accessor: `getLikesCountAttribute()` — count likes
+  - [x] Accessor: `getDislikesCountAttribute()` — count dislikes
+  - [x] Method: `isFullyBooked()` — checks max_attendees vs registered count
+  - [x] Register media collections: `addMediaCollection('banner')->singleFile()`
 
-- [ ] >> `app/Models/Comment.php`
-  - [ ] Add `SoftDeletes` trait
-  - [ ] `$fillable`: event_id, user_id, parent_id, body, is_hidden, hidden_by, hidden_at
-  - [ ] `$casts`: is_hidden → boolean, hidden_at → datetime
-  - [ ] Relationships: `belongsTo(Event::class)`, `belongsTo(User::class)`, `belongsTo(Comment::class, 'parent_id')` (parent), `hasMany(Comment::class, 'parent_id')` (replies), `morphMany(Reaction::class)`
-  - [ ] Scope: `scopeTopLevel()` — where parent_id is null, `scopeVisible()` — where is_hidden is false
+- [x] >> `app/Models/Comment.php`
+  - [x] Add `SoftDeletes` trait
+  - [x] `$fillable`: event_id, user_id, parent_id, body, is_hidden, hidden_by, hidden_at
+  - [x] `$casts`: is_hidden → boolean, hidden_at → datetime
+  - [x] Relationships: `belongsTo(Event::class)`, `belongsTo(User::class)`, `belongsTo(Comment::class, 'parent_id')` (parent), `hasMany(Comment::class, 'parent_id')` (replies), `morphMany(Reaction::class)`
+  - [x] Scope: `scopeTopLevel()` — where parent_id is null, `scopeVisible()` — where is_hidden is false
 
-- [ ] >> `app/Models/Reaction.php`
-  - [ ] `$fillable`: reactable_type, reactable_id, user_id, type
-  - [ ] `$casts`: type → string
-  - [ ] Relationships: `morphTo()` (reactable), `belongsTo(User::class)`
+- [x] >> `app/Models/Reaction.php`
+  - [x] `$fillable`: reactable_type, reactable_id, user_id, type
+  - [x] `$casts`: type → string
+  - [x] Relationships: `morphTo()` (reactable), `belongsTo(User::class)`
 
-- [ ] >> `app/Models/EventAttendee.php`
-  - [ ] `$fillable`: event_id, user_id, status, registered_at
-  - [ ] `$casts`: registered_at → datetime, status → string
-  - [ ] Relationships: `belongsTo(Event::class)`, `belongsTo(User::class)`
+- [x] >> `app/Models/EventAttendee.php`
+  - [x] `$fillable`: event_id, user_id, status, registered_at
+  - [x] `$casts`: registered_at → datetime, status → string
+  - [x] Relationships: `belongsTo(Event::class)`, `belongsTo(User::class)`
 
 ---
 
 ### 1.10 Service Layer — Create Core Services
 
-- [ ] >> `app/Services/VenueConflictService.php`
-  - [ ] Method: `hasConflict(int $venueId, Carbon $start, Carbon $end, ?int $excludeEventId = null): bool`
-  - [ ] Queries events table for approved/pending events at the venue that overlap the given time window
-  - [ ] Uses proper time overlap logic: `(start < requested_end) AND (end > requested_start)`
-  - [ ] Excludes the event being edited (by `$excludeEventId`) to allow updating without false conflicts
+- [x] >> `app/Services/VenueConflictService.php`
+  - [x] Method: `hasConflict(int $venueId, Carbon $start, Carbon $end, ?int $excludeEventId = null): bool`
+  - [x] Queries events table for approved/pending events at the venue that overlap the given time window
+  - [x] Uses proper time overlap logic: `(start < requested_end) AND (end > requested_start)`
+  - [x] Excludes the event being edited (by `$excludeEventId`) to allow updating without false conflicts
 
-- [ ] >> `app/Services/EventService.php`
-  - [ ] Method: `submit(array $data, User $user): Event` — creates event with pending status, queues submission notification
-  - [ ] Method: `approve(Event $event, User $admin): void` — sets status=approved, approved_by, approved_at, dispatches EventApproved event, queues email
-  - [ ] Method: `deny(Event $event, User $admin, string $reason): void` — sets status=denied, denial_reason, dispatches EventDenied event, queues email
-  - [ ] Method: `cancel(Event $event): void` — sets status=cancelled
-  - [ ] Method: `generateSlug(string $title): string` — ensures unique slug
+- [x] >> `app/Services/EventService.php`
+  - [x] Method: `submit(array $data, User $user): Event` — creates event with pending status, queues submission notification
+  - [x] Method: `approve(Event $event, User $admin): void` — sets status=approved, approved_by, approved_at, dispatches EventApproved event, queues email
+  - [x] Method: `deny(Event $event, User $admin, string $reason): void` — sets status=denied, denial_reason, dispatches EventDenied event, queues email
+  - [x] Method: `cancel(Event $event): void` — sets status=cancelled
+  - [x] Method: `generateSlug(string $title): string` — ensures unique slug
 
-- [ ] >> `app/Services/CommentService.php`
-  - [ ] Method: `post(array $data, User $user, Event $event): Comment` — creates comment, triggers notification to event owner
-  - [ ] Method: `reply(array $data, User $user, Comment $parent): Comment` — creates reply, triggers notification to parent commenter
-  - [ ] Method: `hide(Comment $comment, User $moderator): void` — sets is_hidden=true
-  - [ ] Method: `delete(Comment $comment): void` — soft deletes
+- [x] >> `app/Services/CommentService.php`
+  - [x] Method: `post(array $data, User $user, Event $event): Comment` — creates comment, triggers notification to event owner
+  - [x] Method: `reply(array $data, User $user, Comment $parent): Comment` — creates reply, triggers notification to parent commenter
+  - [x] Method: `hide(Comment $comment, User $moderator): void` — sets is_hidden=true
+  - [x] Method: `delete(Comment $comment): void` — soft deletes
 
 ---
 
 ### 1.11 Model Observers
 
-- [ ] `php artisan make:observer EventObserver --model=Event`
-- [ ] >> `app/Observers/EventObserver.php`
-  - [ ] `creating()` — auto-generate slug from title if not provided
-  - [ ] `created()` — log activity "event submitted"
-  - [ ] `updated()` — log activity "event updated / status changed"
-  - [ ] `deleted()` — log activity "event deleted"
-- [ ] Register EventObserver in `AppServiceProvider::boot()`
+- [x] `php artisan make:observer EventObserver --model=Event`
+- [x] >> `app/Observers/EventObserver.php`
+  - [x] `creating()` — auto-generate slug from title if not provided
+  - [x] `created()` — log activity "event submitted"
+  - [x] `updated()` — log activity "event updated / status changed"
+  - [x] `deleted()` — log activity "event deleted"
+- [x] Register EventObserver in `AppServiceProvider::boot()`
 
 ---
 
 ### 1.12 Policies — Create Authorization Policies
 
-- [ ] `php artisan make:policy EventPolicy --model=Event`
-- [ ] `php artisan make:policy CommentPolicy --model=Comment`
-- [ ] `php artisan make:policy UserPolicy --model=User`
+- [x] `php artisan make:policy EventPolicy --model=Event`
+- [x] `php artisan make:policy CommentPolicy --model=Comment`
+- [x] `php artisan make:policy UserPolicy --model=User`
 
-- [ ] >> `app/Policies/EventPolicy.php`
-  - [ ] `viewAny()` — public (everyone can browse)
-  - [ ] `view()` — public (except denied events are only visible to owner or admin)
-  - [ ] `create()` — authenticated, not banned, not restricted
-  - [ ] `update()` — owner (if pending) or admin/moderator
-  - [ ] `delete()` — owner (if pending) or admin
-  - [ ] `approve()` — admin/moderator with `ApproveEvent` permission
-  - [ ] `deny()` — admin/moderator with `DenyEvent` permission
+- [x] >> `app/Policies/EventPolicy.php`
+  - [x] `viewAny()` — public (everyone can browse)
+  - [x] `view()` — public (except denied events are only visible to owner or admin)
+  - [x] `create()` — authenticated, not banned, not restricted
+  - [x] `update()` — owner (if pending) or admin/moderator
+  - [x] `delete()` — owner (if pending) or admin
+  - [x] `approve()` — admin/moderator with `ApproveEvent` permission
+  - [x] `deny()` — admin/moderator with `DenyEvent` permission
 
-- [ ] >> `app/Policies/CommentPolicy.php`
-  - [ ] `create()` — authenticated, not banned
-  - [ ] `update()` — own comment only, within edit window (e.g., 15 minutes)
-  - [ ] `delete()` — own comment, or admin/moderator
-  - [ ] `hide()` — admin/moderator with `ModerateComment` permission
+- [x] >> `app/Policies/CommentPolicy.php`
+  - [x] `create()` — authenticated, not banned
+  - [x] `update()` — own comment only, within edit window (e.g., 15 minutes)
+  - [x] `delete()` — own comment, or admin/moderator
+  - [x] `hide()` — admin/moderator with `ModerateComment` permission
 
-- [ ] >> `app/Policies/UserPolicy.php`
-  - [ ] `ban()` — admin with `BanUser` permission, cannot ban another admin
-  - [ ] `restrict()` — admin with `RestrictUser` permission
-  - [ ] `impersonate()` — super_admin only
+- [x] >> `app/Policies/UserPolicy.php`
+  - [x] `ban()` — admin with `BanUser` permission, cannot ban another admin
+  - [x] `restrict()` — admin with `RestrictUser` permission
+  - [x] `impersonate()` — super_admin only
 
-- [ ] Register all policies in `AuthServiceProvider`
+- [x] Register all policies in `AuthServiceProvider`
 
 ---
 
 ### 1.13 Roles, Permissions & Seeders
 
-- [ ] >> `database/seeders/RolesAndPermissionsSeeder.php`
-  - [ ] Reset cached roles and permissions at top of seeder
-  - [ ] Create custom permissions: `ApproveEvent`, `DenyEvent`, `BanUser`, `RestrictUser`, `ModerateComment`, `AccessDatabaseManager`, `ExportReports`, `ManageSettings`
-  - [ ] Create roles: `super_admin`, `admin`, `moderator`, `event_organizer`, `member`, `restricted`, `banned`
-  - [ ] Assign permissions to `admin` role: all event permissions + custom admin permissions
-  - [ ] Assign permissions to `moderator` role: `ModerateComment`, `ViewAny:EventResource`, `View:EventResource`, `Update:EventResource`
-  - [ ] `event_organizer` role: inherits member permissions + can create events
-  - [ ] `member` role: can view events, post comments, react
-  - [ ] `restricted` role: can view events and comments but cannot create events or comments
-  - [ ] `banned` role: no frontend access
+- [x] >> `database/seeders/RolesAndPermissionsSeeder.php`
+  - [x] Reset cached roles and permissions at top of seeder
+  - [x] Create custom permissions: `ApproveEvent`, `DenyEvent`, `BanUser`, `RestrictUser`, `ModerateComment`, `AccessDatabaseManager`, `ExportReports`, `ManageSettings`
+  - [x] Create roles: `super_admin`, `admin`, `moderator`, `event_organizer`, `member`, `restricted`, `banned`
+  - [x] Assign permissions to `admin` role: all event permissions + custom admin permissions
+  - [x] Assign permissions to `moderator` role: `ModerateComment`, `ViewAny:EventResource`, `View:EventResource`, `Update:EventResource`
+  - [x] `event_organizer` role: inherits member permissions + can create events
+  - [x] `member` role: can view events, post comments, react
+  - [x] `restricted` role: can view events and comments but cannot create events or comments
+  - [x] `banned` role: no frontend access
 
-- [ ] >> `database/seeders/CategorySeeder.php`
-  - [ ] Seed default categories: Academic, Cultural, Sports, Workshop, Seminar, Social, University-wide, Department-specific
-  - [ ] Each with appropriate Heroicon name and hex color
+- [x] >> `database/seeders/CategorySeeder.php`
+  - [x] Seed default categories: Academic, Cultural, Sports, Workshop, Seminar, Social, University-wide, Department-specific
+  - [x] Each with appropriate Heroicon name and hex color
 
-- [ ] >> `database/seeders/VenueSeeder.php`
-  - [ ] Seed example venues: Main Auditorium, Gymnasium, Conference Room A/B/C, Outdoor Amphitheater, Library Hall
-  - [ ] Each with realistic capacity values
+- [x] >> `database/seeders/VenueSeeder.php`
+  - [x] Seed example venues: Main Auditorium, Gymnasium, Conference Room A/B/C, Outdoor Amphitheater, Library Hall
+  - [x] Each with realistic capacity values
 
-- [ ] >> `database/seeders/DatabaseSeeder.php`
-  - [ ] Call `RolesAndPermissionsSeeder`
-  - [ ] Call `CategorySeeder`
-  - [ ] Call `VenueSeeder`
-  - [ ] In dev only: call `DemoEventSeeder`
+- [x] >> `database/seeders/DatabaseSeeder.php`
+  - [x] Call `RolesAndPermissionsSeeder`
+  - [x] Call `CategorySeeder`
+  - [x] Call `VenueSeeder`
+  - [x] In dev only: call `DemoEventSeeder`
 
-- [ ] `php artisan db:seed` — confirm seeders run without errors
+- [x] `php artisan db:seed` — confirm seeders run without errors
 
 ---
 
 ### 1.14 Laravel Events & Listeners
 
-- [ ] `php artisan make:event EventApproved`
-- [ ] `php artisan make:event EventDenied`
-- [ ] `php artisan make:event UserBanned`
-- [ ] >> Each event class should accept the relevant model(s) in constructor
-- [ ] `php artisan make:listener SendEventApprovedNotification --event=EventApproved`
-- [ ] `php artisan make:listener SendEventDeniedNotification --event=EventDenied`
-- [ ] `php artisan make:listener SendUserBannedNotification --event=UserBanned`
-- [ ] Register all event-listener mappings in `EventServiceProvider` (or via `#[AsEventListener]` attribute in Laravel 12)
+- [x] `php artisan make:event EventApproved`
+- [x] `php artisan make:event EventDenied`
+- [x] `php artisan make:event UserBanned`
+- [x] >> Each event class should accept the relevant model(s) in constructor
+- [x] `php artisan make:listener SendEventApprovedNotification --event=EventApproved`
+- [x] `php artisan make:listener SendEventDeniedNotification --event=EventDenied`
+- [x] `php artisan make:listener SendUserBannedNotification --event=UserBanned`
+- [x] Register all event-listener mappings in `EventServiceProvider` (or via `#[AsEventListener]` attribute in Laravel 12)
 
 ---
 
 ### 1.15 Frontend Build Pipeline (Vite + Tailwind CSS v4)
 
-- [ ] Install Node dependencies: `npm install`
-- [ ] Install Tailwind CSS v4: `npm install -D tailwindcss@^4.0 @tailwindcss/vite`
-- [ ] Install Heroicons: `npm install @heroicons/vue` (or use Blade Icons for server-rendered)
-- [ ] Install Animate.css: `npm install animate.css`
-- [ ] Install GSAP: `npm install gsap`
-- [ ] Install FullCalendar v6 and plugins:
-  - [ ] `npm install @fullcalendar/core @fullcalendar/daygrid @fullcalendar/timegrid @fullcalendar/list @fullcalendar/interaction`
-- [ ] Install ESLint: `npm install -D eslint @eslint/js`
-- [ ] Install Prettier: `npm install -D prettier`
-- [ ] Install Commitlint: `npm install -D @commitlint/cli @commitlint/config-conventional`
+- [x] Install Node dependencies: `npm install`
+- [x] Install Tailwind CSS v4: `npm install -D tailwindcss@^4.0 @tailwindcss/vite`
+- [x] Install Heroicons: `npm install @heroicons/vue` (or use Blade Icons for server-rendered)
+- [x] Install Animate.css: `npm install animate.css`
+- [x] Install GSAP: `npm install gsap`
+- [x] Install FullCalendar v6 and plugins:
+  - [x] `npm install @fullcalendar/core @fullcalendar/daygrid @fullcalendar/timegrid @fullcalendar/list @fullcalendar/interaction`
+- [x] Install ESLint: `npm install -D eslint @eslint/js`
+- [x] Install Prettier: `npm install -D prettier`
+- [x] Install Commitlint: `npm install -D @commitlint/cli @commitlint/config-conventional`
 
-- [ ] >> `vite.config.js` — configure:
-  - [ ] Input: `resources/css/app.css`, `resources/js/app.js`
-  - [ ] Input: `resources/js/calendar.js`, `resources/js/splash.js` (additional entry points, loaded on specific pages only)
-  - [ ] Tailwind CSS v4 Vite plugin: `import tailwindcss from '@tailwindcss/vite'`
-  - [ ] Laravel Vite plugin with refresh on blade changes
-  - [ ] Code splitting enabled
-  - [ ] Manual chunks: separate `fullcalendar` and `gsap` into their own chunk
+- [x] >> `vite.config.js` — configure:
+  - [x] Input: `resources/css/app.css`, `resources/js/app.js`
+  - [x] Input: `resources/js/calendar.js`, `resources/js/splash.js` (additional entry points, loaded on specific pages only)
+  - [x] Tailwind CSS v4 Vite plugin: `import tailwindcss from '@tailwindcss/vite'`
+  - [x] Laravel Vite plugin with refresh on blade changes
+  - [x] Code splitting enabled
+  - [x] Manual chunks: separate `fullcalendar` and `gsap` into their own chunk
 
-- [ ] >> `resources/css/app.css` — import Tailwind CSS v4: `@import "tailwindcss";`
-- [ ] >> `resources/js/app.js` — import Alpine.js, import Animate.css, set up Alpine.js global `$animate` magic property
-- [ ] >> `.eslintrc.js` — configure ESLint for vanilla JS
-- [ ] >> `.prettierrc` — configure Prettier: single quotes, 4-space indent, trailing commas
-- [ ] >> `commitlint.config.js` — extend `@commitlint/config-conventional`
-- [ ] !! `npm run build` — confirm build succeeds without errors
+- [x] >> `resources/css/app.css` — import Tailwind CSS v4: `@import "tailwindcss";`
+- [x] >> `resources/js/app.js` — import Alpine.js, import Animate.css, set up Alpine.js global `$animate` magic property
+- [x] >> `.eslintrc.js` — configure ESLint for vanilla JS
+- [x] >> `.prettierrc` — configure Prettier: single quotes, 4-space indent, trailing commas
+- [x] >> `commitlint.config.js` — extend `@commitlint/config-conventional`
+- [x] !! `npm run build` — confirm build succeeds without errors
 
 ---
 
 ### 1.16 PHPStan / Larastan Configuration
 
-- [ ] >> `phpstan.neon` at project root:
+- [x] >> `phpstan.neon` at project root:
   ```neon
   includes:
       - vendor/larastan/larastan/extension.neon
@@ -419,13 +419,13 @@
       level: 6
       checkMissingIterableValueType: false
   ```
-- [ ] Run: `./vendor/bin/phpstan analyse` — fix all reported errors before proceeding
+- [x] Run: `./vendor/bin/phpstan analyse` — fix all reported errors before proceeding
 
 ---
 
 ### 1.17 Laravel Pint Configuration
 
-- [ ] >> `pint.json` at project root:
+- [x] >> `pint.json` at project root:
   ```json
   {
       "preset": "laravel",
@@ -437,13 +437,13 @@
       }
   }
   ```
-- [ ] Run: `./vendor/bin/pint --test` — confirm no violations (or fix them)
+- [x] Run: `./vendor/bin/pint --test` — confirm no violations (or fix them)
 
 ---
 
 ### 1.18 Rector Configuration
 
-- [ ] >> `rector.php` at project root:
+- [x] >> `rector.php` at project root:
   ```php
   use Rector\Config\RectorConfig;
   use Rector\Set\ValueObject\LevelSetList;
@@ -451,56 +451,56 @@
       ->withPaths([__DIR__ . '/app', __DIR__ . '/tests'])
       ->withSets([LevelSetList::UP_TO_PHP_83]);
   ```
-- [ ] Run: `./vendor/bin/rector process --dry-run` — review suggestions
+- [x] Run: `./vendor/bin/rector process --dry-run` — review suggestions
 
 ---
 
 ### 1.19 Pre-commit Hooks Setup
 
-- [ ] >> `.pre-commit-config.yaml` — full configuration as specified in `project_overview.md` section 11
-- [ ] `pre-commit install` — install git hooks
-- [ ] `pre-commit install --hook-type commit-msg` — install commit message linter
-- [ ] Test the hooks: `pre-commit run --all-files` — fix any reported issues
+- [x] >> `.pre-commit-config.yaml` — full configuration as specified in `project_overview.md` section 11
+- [x] `pre-commit install` — install git hooks
+- [x] `pre-commit install --hook-type commit-msg` — install commit message linter
+- [x] Test the hooks: `pre-commit run --all-files` — fix any reported issues
 
 ---
 
 ### 1.20 GitHub Actions CI/CD
 
-- [ ] Create directory: `mkdir -p .github/workflows`
-- [ ] >> `.github/workflows/ci.yml`:
-  - [ ] Triggers: `push` to `main` and `develop`, all `pull_request` events
-  - [ ] Job 1 `lint`: runs Pint check mode, PHPStan, ESLint, Prettier check
-  - [ ] Job 2 `test`: sets up PHP 8.3, MySQL service, Redis service; runs `composer install`; copies `.env.ci`; runs `php artisan key:generate`; runs `php artisan migrate`; runs `./vendor/bin/pest --coverage --min=80`
-  - [ ] Job 3 `dusk`: sets up Chrome driver; runs Dusk tests
-  - [ ] Job 4 `build`: runs `npm ci && npm run build`; fails on any error
-  - [ ] Artifacts: upload screenshots on Dusk failure, upload coverage report
+- [x] Create directory: `mkdir -p .github/workflows`
+- [x] >> `.github/workflows/ci.yml`:
+  - [x] Triggers: `push` to `main` and `develop`, all `pull_request` events
+  - [x] Job 1 `lint`: runs Pint check mode, PHPStan, ESLint, Prettier check
+  - [x] Job 2 `test`: sets up PHP 8.3, MySQL service, Redis service; runs `composer install`; copies `.env.ci`; runs `php artisan key:generate`; runs `php artisan migrate`; runs `./vendor/bin/pest --coverage --min=80`
+  - [x] Job 3 `dusk`: sets up Chrome driver; runs Dusk tests
+  - [x] Job 4 `build`: runs `npm ci && npm run build`; fails on any error
+  - [x] Artifacts: upload screenshots on Dusk failure, upload coverage report
 
-- [ ] >> `.env.ci` (for GitHub Actions, committed to repo — no secrets):
-  - [ ] `APP_ENV=testing`, `DB_CONNECTION=mysql`, `DB_DATABASE=eventra_testing`, `CACHE_STORE=array`, `SESSION_DRIVER=array`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=array`
+- [x] >> `.env.ci` (for GitHub Actions, committed to repo — no secrets):
+  - [x] `APP_ENV=testing`, `DB_CONNECTION=mysql`, `DB_DATABASE=eventra_testing`, `CACHE_STORE=array`, `SESSION_DRIVER=array`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=array`
 
 ---
 
 ### 1.21 Model Factories
 
-- [ ] `php artisan make:factory CategoryFactory --model=Category`
-- [ ] `php artisan make:factory VenueFactory --model=Venue`
-- [ ] `php artisan make:factory EventFactory --model=Event`
-- [ ] `php artisan make:factory CommentFactory --model=Comment`
-- [ ] `php artisan make:factory ReactionFactory --model=Reaction`
-- [ ] `php artisan make:factory EventAttendeeFactory --model=EventAttendee`
-- [ ] Define realistic fake data in each factory using Faker
-- [ ] `EventFactory` should have states: `pending()`, `approved()`, `denied()`, `cancelled()`, `featured()`
-- [ ] `UserFactory` should have states: `banned()`, `restricted()`, `asEventOrganizer()`, `asModerator()`, `asAdmin()`
+- [x] `php artisan make:factory CategoryFactory --model=Category`
+- [x] `php artisan make:factory VenueFactory --model=Venue`
+- [x] `php artisan make:factory EventFactory --model=Event`
+- [x] `php artisan make:factory CommentFactory --model=Comment`
+- [x] `php artisan make:factory ReactionFactory --model=Reaction`
+- [x] `php artisan make:factory EventAttendeeFactory --model=EventAttendee`
+- [x] Define realistic fake data in each factory using Faker
+- [x] `EventFactory` should have states: `pending()`, `approved()`, `denied()`, `cancelled()`, `featured()`
+- [x] `UserFactory` should have states: `banned()`, `restricted()`, `asEventOrganizer()`, `asModerator()`, `asAdmin()`
 
 ---
 
 ### 1.22 Initial Git Commit
 
-- [ ] Stage all files: `git add .`
-- [ ] Make initial commit: `git commit -m "chore: initial project scaffold with Laravel 12, Filament v4, tooling"`
-- [ ] Create `develop` branch: `git checkout -b develop`
-- [ ] Push to remote (GitHub): `git remote add origin <url> && git push -u origin develop`
-- [ ] !! Confirm CI pipeline runs and all jobs pass on GitHub Actions
+- [x] Stage all files: `git add .`
+- [x] Make initial commit: `git commit -m "chore: initial project scaffold with Laravel 12, Filament v4, tooling"`
+- [x] Create `develop` branch: `git checkout -b develop`
+- [x] Push to remote (GitHub): `git remote add origin <url> && git push -u origin develop`
+- [x] !! Confirm CI pipeline runs and all jobs pass on GitHub Actions
 
 ---
 

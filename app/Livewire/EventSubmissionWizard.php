@@ -3,130 +3,145 @@
 namespace App\Livewire;
 
 use App\Models\Category;
+use App\Models\Event;
 use App\Models\Venue;
-use App\Services\EventService;
-use App\Services\VenueConflictService;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Rule;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
+#[Title('Create Event - Eventra')]
 class EventSubmissionWizard extends Component
 {
     use WithFileUploads;
 
-    public $currentStep = 1;
-
-    public $totalSteps = 4;
+    public int $currentStep = 1;
 
     // Step 1: Basic Info
-    public $title;
+    #[Rule('required|min:5|max:255')]
+    public string $title = '';
 
-    public $slug;
+    #[Rule('required|unique:events,slug')]
+    public string $slug = '';
 
-    public $category_id;
+    #[Rule('required|exists:categories,id')]
+    public ?int $category_id = null;
 
-    public $banner_image;
+    #[Rule('required|min:50')]
+    public string $description = '';
 
-    // Step 2: Time & Location
-    public $start_date;
+    // Step 2: Date & Venue
+    public ?string $start_date = null;
 
-    public $end_date;
+    public ?string $end_date = null;
 
-    public $venue_id;
+    public ?int $venue_id = null;
 
-    public $capacity = 0;
+    public bool $hasConflict = false;
 
-    // Step 3: Content
-    public $content;
+    // Step 3: Images & Capacity
+    #[Rule('nullable|integer|min:1')]
+    public ?int $max_attendees = null;
 
-    protected function rules()
-    {
-        if ($this->currentStep === 1) {
-            return [
-                'title' => 'required|min:5|max:255',
-                'slug' => 'required|unique:events,slug',
-                'category_id' => 'required|exists:categories,id',
-                'banner_image' => 'nullable|image|max:2048', // 2MB Max
-            ];
-        } elseif ($this->currentStep === 2) {
-            return [
-                'start_date' => 'required|date|after:now',
-                'end_date' => 'required|date|after:start_date',
-                'venue_id' => 'required|exists:venues,id',
-                'capacity' => 'required|integer|min:0',
-            ];
-        } elseif ($this->currentStep === 3) {
-            return [
-                'content' => 'required|min:50',
-            ];
-        }
-
-        return [];
-    }
+    #[Rule('nullable|image|max:10240')] // 10MB
+    public $banner;
 
     public function updatedTitle($value): void
     {
         $this->slug = Str::slug($value);
     }
 
+    public function updatedVenueId(): void
+    {
+        $this->checkConflicts();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->checkConflicts();
+    }
+
+    public function updatedEndDate(): void
+    {
+        $this->checkConflicts();
+    }
+
+    protected function checkConflicts()
+    {
+        if ($this->venue_id && $this->start_date && $this->end_date) {
+            $start = Carbon::parse($this->start_date);
+            $end = Carbon::parse($this->end_date);
+
+            $this->hasConflict = Event::where('venue_id', $this->venue_id)
+                ->where(function ($query) use ($start, $end) {
+                    $query->whereBetween('start_date', [$start, $end])
+                        ->orWhereBetween('end_date', [$start, $end])
+                        ->orWhere(function ($q) use ($start, $end) {
+                            $q->where('start_date', '<=', $start)
+                                ->where('end_date', '>=', $end);
+                        });
+                })
+                ->whereIn('status', ['approved', 'pending'])
+                ->exists();
+        }
+    }
+
     public function nextStep(): void
     {
-        $this->validate();
-
-        if ($this->currentStep === 2) {
-            $conflictService = app(VenueConflictService::class);
-            if ($conflictService->hasConflict($this->venue_id, $this->start_date, $this->end_date)) {
-                $this->addError('venue_id', 'The selected venue is already booked for this time period.');
-
-                return;
-            }
+        if ($this->currentStep === 1) {
+            $this->validateOnly('title');
+            $this->validateOnly('slug');
+            $this->validateOnly('category_id');
+            $this->validateOnly('description');
+        } elseif ($this->currentStep === 2) {
+            $this->validate([
+                'start_date' => 'required|date|after:now',
+                'end_date' => 'required|date|after:start_date',
+                'venue_id' => 'required|exists:venues,id',
+            ]);
         }
 
-        if ($this->currentStep < $this->totalSteps) {
-            $this->currentStep++;
-        }
+        $this->currentStep++;
     }
 
     public function previousStep(): void
     {
-        if ($this->currentStep > 1) {
-            $this->currentStep--;
-        }
+        $this->currentStep--;
     }
 
-    public function submit(): void
+    public function submit()
     {
         $this->validate();
 
-        $eventService = app(EventService::class);
-
-        $data = [
-            'title' => $this->title,
-            'slug' => $this->slug,
+        $event = Event::create([
+            'user_id' => Auth::id(),
             'category_id' => $this->category_id,
             'venue_id' => $this->venue_id,
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'description' => $this->description,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
-            'capacity' => $this->capacity,
-            'content' => $this->content,
-        ];
+            'max_attendees' => $this->max_attendees,
+            'status' => 'pending',
+        ]);
 
-        $event = $eventService->createEvent($data, auth()->user());
-
-        if ($this->banner_image) {
-            $event->addMedia($this->banner_image->getRealPath())
+        if ($this->banner) {
+            $event->addMedia($this->banner->getRealPath())
                 ->toMediaCollection('banner');
         }
 
-        session()->flash('message', 'Your event has been submitted for review.');
-        $this->redirect('/events/success');
+        return redirect()->route('events.success');
     }
 
     public function render()
     {
         return view('livewire.event-submission-wizard', [
             'categories' => Category::all(),
-            'venues' => Venue::where('is_active', true)->get(),
+            'venues' => Venue::active()->get(),
         ]);
     }
 }

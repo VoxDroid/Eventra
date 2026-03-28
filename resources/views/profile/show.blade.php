@@ -1,4 +1,4 @@
-<x-layouts-app>
+<x-app-layout>
     <x-slot name="header">
         <h2 class="text-3xl font-bold tracking-tight text-white font-display">
             {{ $user->name }}'s Profile
@@ -78,4 +78,4 @@
             </div>
         </div>
     </div>
-</x-layouts-app>
+</x-app-layout>

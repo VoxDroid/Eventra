@@ -18,7 +18,7 @@ class EventReminderMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Reminder: ' . $this->event->title . ' is coming up!',
+            subject: 'Reminder: '.$this->event->title.' is coming up!',
         );
     }
 

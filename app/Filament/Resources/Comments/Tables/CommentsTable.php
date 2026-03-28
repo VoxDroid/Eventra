@@ -5,10 +5,9 @@ namespace App\Filament\Resources\Comments\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteBulkAction;
-use Filament\Actions\RestoreBulkAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class CommentsTable
@@ -17,36 +16,48 @@ class CommentsTable
     {
         return $table
             ->columns([
-                TextColumn::make('event.title')
-                    ->searchable(),
                 TextColumn::make('user.name')
-                    ->searchable(),
-                TextColumn::make('parent.id')
-                    ->searchable(),
+                    ->label('Author')
+                    ->searchable()
+                    ->sortable()
+                    ->weight('bold'),
+                TextColumn::make('content')
+                    ->limit(50)
+                    ->searchable()
+                    ->color('gray'),
+                TextColumn::make('event.title')
+                    ->label('Event')
+                    ->searchable()
+                    ->sortable()
+                    ->badge()
+                    ->color('indigo'),
+                TextColumn::make('parent_id')
+                    ->label('Type')
+                    ->formatStateUsing(fn ($state) => $state ? 'Reply' : 'Comment')
+                    ->badge()
+                    ->color(fn ($state) => $state ? 'gray' : 'success'),
                 TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('deleted_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                TrashedFilter::make(),
+                SelectFilter::make('user')
+                    ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload(),
+                SelectFilter::make('event')
+                    ->relationship('event', 'title')
+                    ->searchable()
+                    ->preload(),
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
                 ]),
             ]);
     }

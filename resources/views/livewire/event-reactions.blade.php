@@ -1,31 +1,55 @@
-<div class="flex flex-wrap items-center gap-3">
+<div class="flex flex-wrap items-center gap-4" x-data="{ animating: null }">
     @php
         $types = [
-            'like' => ['icon' => '👍', 'label' => 'Like', 'color' => 'indigo'],
-            'love' => ['icon' => '❤️', 'label' => 'Love', 'color' => 'red'],
-            'laugh' => ['icon' => '😂', 'label' => 'Laugh', 'color' => 'amber'],
-            'sad' => ['icon' => '😢', 'label' => 'Sad', 'color' => 'blue'],
-            'angry' => ['icon' => '😡', 'label' => 'Angry', 'color' => 'orange']
+            'like' => [
+                'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 10h4.708c.954 0 1.815.422 2.396 1.1a3 3 0 01.3 3.654l-2.004 3.016A3 3 0 0116.904 19H8V10l3.172-3.172A4 4 0 0114 5.658V10zM8 10H4v9h4"></path></svg>',
+                'label' => 'Like',
+                'color' => 'indigo'
+            ],
+            'love' => [
+                'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>',
+                'label' => 'Love',
+                'color' => 'rose'
+            ],
+            'fire' => [
+                'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.99 7.99 0 0120 13a7.99 7.99 0 01-2.343 5.657z"></path></svg>',
+                'label' => 'Fire',
+                'color' => 'amber'
+            ],
+            'clap' => [
+                'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
+                'label' => 'Wow',
+                'color' => 'emerald'
+            ],
         ];
     @endphp
 
     @foreach($types as $type => $data)
         <button wire:click="toggleReaction('{{ $type }}')" 
-            class="group flex items-center gap-2 px-4 py-2 rounded-2xl border-2 transition-all duration-300 {{ in_array($type, $userReactions) ? 'bg-'.$data['color'].'-500/20 border-'.$data['color'].'-500 text-'.$data['color'].'-400 shadow-lg shadow-'.$data['color'].'-500/10' : 'bg-slate-800 border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200 hover:-translate-y-0.5 active:translate-y-0' }}">
-            <span class="text-lg transition-transform group-hover:scale-125 duration-300">{{ $data['icon'] }}</span>
+            @click="animating = '{{ $type }}'; setTimeout(() => animating = null, 500)"
+            class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 transition-all duration-300
+                {{ in_array($type, $userReactions) 
+                    ? 'bg-'.$data['color'].'-500/20 border-'.$data['color'].'-500/50 text-'.$data['color'].'-400 shadow-[0_0_20px_rgba(var(--'.$data['color'].'-500-rgb),0.1)]' 
+                    : 'bg-slate-950/40 border-white/5 text-slate-500 hover:border-white/20 hover:text-slate-200 hover:bg-slate-900' }}">
+            
+            <div :class="animating === '{{ $type }}' ? 'animate-bounce' : ''" class="transition-transform group-hover:scale-110">
+                {!! $data['icon'] !!}
+            </div>
+
             @if(isset($reactions[$type]) && $reactions[$type] > 0)
-                <span class="text-xs font-black tracking-tighter">{{ $reactions[$type] }}</span>
+                <span class="text-sm font-black tracking-tight">{{ $reactions[$type] }}</span>
             @endif
-            <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-900 border border-slate-700 rounded-lg text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-all pointer-events-none uppercase tracking-widest whitespace-nowrap">
+
+            <span class="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-800 border border-white/10 rounded-lg text-[10px] font-black text-white opacity-0 group-hover:opacity-100 transition-all pointer-events-none uppercase tracking-widest whitespace-nowrap shadow-2xl">
                 {{ $data['label'] }}
             </span>
         </button>
     @endforeach
 
-    <div class="ml-auto flex items-center gap-1.5 text-xs font-black text-slate-500 uppercase tracking-widest bg-slate-800/50 px-4 py-2 rounded-xl border border-slate-700/50">
-        <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-        </svg>
-        <span>Total Interactions: {{ array_sum($reactions) }}</span>
+    <div class="h-8 w-px bg-white/5 mx-2"></div>
+
+    <div class="flex items-center gap-2 text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] bg-white/3 px-4 py-2 rounded-xl border border-white/5">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+        {{ array_sum($reactions) }} Total Interactions
     </div>
 </div>

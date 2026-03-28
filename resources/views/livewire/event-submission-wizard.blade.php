@@ -1,181 +1,238 @@
-<div class="max-w-4xl mx-auto px-4 py-8">
+<div class="max-w-4xl mx-auto px-4 py-8" x-data="{ currentStep: @entangle('currentStep') }">
     {{-- Progress Bar --}}
-    <div class="mb-8">
-        <div class="flex items-center justify-between mb-4">
-            @for ($i = 1; $i <= $totalSteps; $i++)
-                <div class="flex flex-col items-center flex-1 relative">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 {{ $currentStep >= $i ? 'bg-indigo-600 border-indigo-600 text-white shadow-lg' : 'bg-slate-800 border-slate-700 text-slate-500' }}">
-                        @if ($currentStep > $i)
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <div class="mb-12">
+        <div class="flex items-center justify-between relative">
+            <div class="absolute top-1/2 left-0 w-full h-0.5 bg-slate-800 -z-10 -translate-y-1/2"></div>
+            <div class="absolute top-1/2 left-0 h-0.5 bg-indigo-500 transition-all duration-500 -z-10 -translate-y-1/2" 
+                 :style="'width: ' + ((currentStep - 1) / 3 * 100) + '%'"></div>
+            
+            @foreach(['Basic Info', 'Time & Location', 'Banner & Capacity', 'Finish'] as $step => $label)
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-500 shadow-xl
+                        {{ $currentStep > $step + 1 ? 'bg-indigo-600 border-indigo-600 text-white' : ($currentStep == $step + 1 ? 'bg-slate-900 border-indigo-500 text-indigo-500 ring-4 ring-indigo-500/20' : 'bg-slate-900 border-slate-700 text-slate-500') }}">
+                        @if ($currentStep > $step + 1)
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
                         @else
-                            {{ $i }}
+                            <span class="font-bold">{{ $step + 1 }}</span>
                         @endif
                     </div>
-                    <span class="mt-2 text-xs font-medium {{ $currentStep >= $i ? 'text-indigo-400' : 'text-slate-500' }}">
-                        @if ($i === 1) Basic Info @elseif ($i === 2) Time & Location @elseif ($i === 3) Description @elseif ($i === 4) Review @endif
+                    <span class="mt-3 text-xs font-bold uppercase tracking-widest {{ $currentStep >= $step + 1 ? 'text-indigo-400' : 'text-slate-500' }}">
+                        {{ $label }}
                     </span>
-                    @if ($i < $totalSteps)
-                        <div class="absolute top-5 left-[50%] w-full h-0.5 {{ $currentStep > $i ? 'bg-indigo-600' : 'bg-slate-700' }} -z-10"></div>
-                    @endif
                 </div>
-            @endfor
+            @endforeach
         </div>
     </div>
 
-    {{-- Form Content --}}
-    <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden">
+    {{-- Form Container --}}
+    <div class="bg-slate-900 rounded-3xl border border-white/10 shadow-2xl overflow-hidden backdrop-blur-sm">
         <form wire:submit.prevent="submit">
             {{-- Step 1: Basic Info --}}
-            @if ($currentStep === 1)
-                <div class="p-8 space-y-6">
-                    <h2 class="text-2xl font-bold text-white tracking-tight">Basic Information</h2>
-                    <div class="space-y-4">
-                        <div>
-                            <label for="title" class="block text-sm font-medium text-slate-300 mb-1">Event Title</label>
-                            <input type="text" id="title" wire:model.blur="title" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder-slate-500" placeholder="e.g., Tech Summit 2026">
-                            @error('title') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
+            <div x-show="currentStep === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-8" x-transition:enter-end="opacity-100 translate-x-0">
+                <div class="p-8 md:p-12 space-y-8">
+                    <div class="space-y-2">
+                        <h2 class="text-3xl font-black text-white tracking-tight">Tell us about your event.</h2>
+                        <p class="text-slate-400">Start with the basics. You can always edit these later.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-8">
+                        <div class="space-y-2 group">
+                            <label for="title" class="block text-sm font-bold text-slate-300 uppercase tracking-wider group-focus-within:text-indigo-400 transition-colors">Event Title</label>
+                            <input type="text" id="title" wire:model.blur="title" autofocus
+                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder-slate-600 border-2" 
+                                placeholder="e.g., Grand Alumni Homecoming 2026">
+                            @error('title') <span class="text-rose-500 text-xs font-semibold mt-1 flex items-center gap-1"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>{{ $message }}</span> @enderror
                         </div>
 
-                        <div>
-                            <label for="slug" class="block text-sm font-medium text-slate-300 mb-1">Event Slug (Auto-generated)</label>
-                            <input type="text" id="slug" wire:model="slug" readonly class="w-full bg-slate-950 border-slate-800 rounded-xl px-4 py-3 text-slate-500 cursor-not-allowed">
-                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label for="category_id" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Category</label>
+                                <select id="category_id" wire:model="category_id" 
+                                    class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2 appearance-none">
+                                    <option value="">Select a Category</option>
+                                    @foreach($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('category_id') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
+                            </div>
 
-                        <div>
-                            <label for="category_id" class="block text-sm font-medium text-slate-300 mb-1">Category</label>
-                            <select id="category_id" wire:model="category_id" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                                <option value="">Select a Category</option>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('category_id') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
-                        </div>
-
-                        <div>
-                            <label for="banner_image" class="block text-sm font-medium text-slate-300 mb-1">Banner Image</label>
-                            <div class="mt-2 flex items-center justify-center px-6 pt-5 pb-6 border-2 border-slate-700 border-dashed rounded-xl hover:border-indigo-500/50 transition-colors bg-slate-800/50 group">
-                                <div class="space-y-1 text-center">
-                                    @if ($banner_image)
-                                        <img src="{{ $banner_image->temporaryUrl() }}" class="mx-auto h-32 w-auto rounded-lg mb-4 shadow-lg border border-slate-700">
-                                        <button type="button" wire:click="$set('banner_image', null)" class="text-xs text-red-500 hover:text-red-400 transition-colors uppercase font-bold tracking-wider">Remove Image</button>
-                                    @else
-                                        <svg class="mx-auto h-12 w-12 text-slate-500 group-hover:text-indigo-400 transition-colors" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                        <div class="flex text-sm text-slate-400">
-                                            <label for="file-upload" class="relative cursor-pointer rounded-md font-medium text-indigo-500 hover:text-indigo-400 focus-within:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all">
-                                                <span>Upload an image</span>
-                                                <input id="file-upload" type="file" wire:model="banner_image" class="sr-only">
-                                            </label>
-                                            <p class="pl-1">or drag and drop</p>
-                                        </div>
-                                        <p class="text-xs text-slate-500">PNG, JPG, GIF up to 2MB</p>
-                                    @endif
+                            <div class="space-y-2">
+                                <label for="slug" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">URL Slug</label>
+                                <div class="flex items-center bg-slate-950/30 border-white/5 rounded-2xl px-5 py-4 text-slate-500 border-2 italic text-sm">
+                                    <span>eventra.com/events/</span>
+                                    <span class="text-indigo-400 font-semibold">{{ $slug ?: '...' }}</span>
                                 </div>
                             </div>
-                            @error('banner_image') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="description" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Detailed Description</label>
+                            <textarea id="description" wire:model="description" rows="6" 
+                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder-slate-600 border-2" 
+                                placeholder="Describe your event in detail..."></textarea>
+                            @error('description') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 </div>
-            @endif
+            </div>
 
             {{-- Step 2: Time & Location --}}
-            @if ($currentStep === 2)
-                <div class="p-8 space-y-6">
-                    <h2 class="text-2xl font-bold text-white tracking-tight">Time & Location</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="start_date" class="block text-sm font-medium text-slate-300 mb-1">Start Date & Time</label>
-                            <input type="datetime-local" id="start_date" wire:model="start_date" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                            @error('start_date') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
+            <div x-show="currentStep === 2" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-8" x-transition:enter-end="opacity-100 translate-x-0">
+                <div class="p-8 md:p-12 space-y-8">
+                    <div class="space-y-2">
+                        <h2 class="text-3xl font-black text-white tracking-tight">When & Where?</h2>
+                        <p class="text-slate-400">Pick a venue and schedule your event.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label for="start_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Start Date & Time</label>
+                            <input type="datetime-local" id="start_date" wire:model="start_date" 
+                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            @error('start_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
-                        <div>
-                            <label for="end_date" class="block text-sm font-medium text-slate-300 mb-1">End Date & Time</label>
-                            <input type="datetime-local" id="end_date" wire:model="end_date" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                            @error('end_date') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
+                        <div class="space-y-2">
+                            <label for="end_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">End Date & Time</label>
+                            <input type="datetime-local" id="end_date" wire:model="end_date" 
+                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            @error('end_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
                     </div>
 
-                    <div>
-                        <label for="venue_id" class="block text-sm font-medium text-slate-300 mb-1">Venue</label>
-                        <select id="venue_id" wire:model="venue_id" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                            <option value="">Select a Venue</option>
-                            @foreach($venues as $venue)
-                                <option value="{{ $venue->id }}">{{ $venue->name }} (Capacity: {{ $venue->capacity }})</option>
-                            @endforeach
-                        </select>
-                        @error('venue_id') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label for="capacity" class="block text-sm font-medium text-slate-300 mb-1">Max Capacity (Leave 0 for unlimited)</label>
-                        <input type="number" id="capacity" wire:model="capacity" min="0" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
-                        @error('capacity') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-@endif
-
-            {{-- Step 3: Content --}}
-            @if ($currentStep === 3)
-                <div class="p-8 space-y-6">
-                    <h2 class="text-2xl font-bold text-white tracking-tight">Event Description</h2>
                     <div class="space-y-4">
-                        <label for="content" class="block text-sm font-medium text-slate-300 mb-1">Description (Markdown supported)</label>
-                        <textarea id="content" wire:model="content" rows="12" class="w-full bg-slate-800 border-slate-700 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder-slate-600" placeholder="Provide a detailed description of your event..."></textarea>
-                        @error('content') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
-                        <p class="text-xs text-slate-500 italic">Pro-tip: You can use markdown to style your text.</p>
+                        <div class="space-y-2">
+                            <label for="venue_id" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Select Venue</label>
+                            <select id="venue_id" wire:model.live="venue_id" 
+                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2 appearance-none">
+                                <option value="">Choose a Venue</option>
+                                @foreach($venues as $venue)
+                                    <option value="{{ $venue->id }}">{{ $venue->name }} (Capacity: {{ $venue->capacity }})</option>
+                                @endforeach
+                            </select>
+                            @error('venue_id') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        @if($hasConflict)
+                            <div class="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-5 flex items-start gap-4">
+                                <svg class="h-6 w-6 text-amber-400 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.34c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126z" />
+                                </svg>
+                                <div>
+                                    <h4 class="text-amber-400 font-bold uppercase tracking-widest text-xs">Venue Conflict Warning</h4>
+                                    <p class="text-sm text-amber-200/70 mt-1 italic">This venue might be busy during your selected time. You can still proceed, but an administrator will need to manually resolve the conflict.</p>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
-            @endif
+            </div>
+
+            {{-- Step 3: Banner & Capacity --}}
+            <div x-show="currentStep === 3" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-8" x-transition:enter-end="opacity-100 translate-x-0">
+                <div class="p-8 md:p-12 space-y-8">
+                    <div class="space-y-2">
+                        <h2 class="text-3xl font-black text-white tracking-tight">Final Details.</h2>
+                        <p class="text-slate-400">Add a banner image and set the attendee limit.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="group">
+                            <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">Event Banner</label>
+                            <label class="relative flex flex-col items-center justify-center h-64 border-2 border-white/5 border-dashed rounded-3xl bg-slate-950/30 hover:bg-slate-950/50 hover:border-indigo-500/50 transition-all cursor-pointer group overflow-hidden">
+                                <input type="file" wire:model="banner" class="sr-only">
+                                
+                                @if($banner)
+                                    <img src="{{ $banner->temporaryUrl() }}" class="absolute inset-0 w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                        <span class="text-white font-bold uppercase tracking-widest text-xs">Change Image</span>
+                                    </div>
+                                @else
+                                    <div class="flex flex-col items-center gap-3">
+                                        <div class="p-4 rounded-full bg-slate-800 text-indigo-400 group-hover:bg-indigo-600/10 transition-colors">
+                                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                                            </svg>
+                                        </div>
+                                        <p class="text-slate-400 font-medium">Click to upload or drag & drop</p>
+                                        <p class="text-[10px] text-slate-600 uppercase tracking-widest">PNG, JPG, WEBP (Max 10MB)</p>
+                                    </div>
+                                @endif
+                            </label>
+                            @error('banner') <span class="text-rose-500 text-xs font-semibold mt-2 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="max_attendees" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Attendee Limit</label>
+                            <div class="relative">
+                                <input type="number" id="max_attendees" wire:model="max_attendees" 
+                                    class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2" 
+                                    placeholder="e.g., 100">
+                                <div class="absolute right-5 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase text-slate-600 tracking-widest">People</div>
+                            </div>
+                            <p class="text-xs text-slate-500 italic mt-1">Leave empty for no limit.</p>
+                            @error('max_attendees') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             {{-- Step 4: Review --}}
-            @if ($currentStep === 4)
-                <div class="p-8 space-y-6">
-                    <h2 class="text-2xl font-bold text-white tracking-tight">Review Your Event</h2>
-                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700 space-y-4 shadow-inner">
-                        <div class="flex justify-between border-b border-slate-700 pb-2">
-                            <span class="text-slate-400">Title</span>
-                            <span class="text-white font-medium">{{ $title }}</span>
-                        </div>
-                        <div class="flex justify-between border-b border-slate-700 pb-2">
-                            <span class="text-slate-400">Category</span>
-                            <span class="text-white font-medium">{{ $categories->find($category_id)?->name }}</span>
-                        </div>
-                        <div class="flex justify-between border-b border-slate-700 pb-2">
-                            <span class="text-slate-400">Venue</span>
-                            <span class="text-white font-medium">{{ $venues->find($venue_id)?->name }}</span>
-                        </div>
-                        <div class="flex justify-between border-b border-slate-700 pb-2">
-                            <span class="text-slate-400">Date & Time</span>
-                            <div class="text-right">
-                                <p class="text-white text-sm font-medium">{{ \Carbon\Carbon::parse($start_date)->format('M d, Y h:ia') }}</p>
-                                <p class="text-slate-500 text-xs text-center">to</p>
-                                <p class="text-white text-sm font-medium">{{ \Carbon\Carbon::parse($end_date)->format('M d, Y h:ia') }}</p>
+            <div x-show="currentStep === 4" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-8" x-transition:enter-end="opacity-100 translate-x-0">
+                <div class="p-8 md:p-12 space-y-8">
+                    <div class="space-y-2">
+                        <h2 class="text-3xl font-black text-white tracking-tight">Review & Submit.</h2>
+                        <p class="text-slate-400">Everything looks good? Submit your event for review.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                        <div class="relative rounded-3xl overflow-hidden aspect-video shadow-2xl bg-slate-950">
+                            @if($banner)
+                                <img src="{{ $banner->temporaryUrl() }}" class="w-full h-full object-cover">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center bg-slate-800 text-slate-600 uppercase font-black tracking-widest text-xs italic">No Banner Provided</div>
+                            @endif
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-indigo-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-tighter">{{ $categories->find($category_id)?->name ?? 'Category' }}</span>
                             </div>
                         </div>
-                        <div>
-                            <span class="text-slate-400 block mb-2">Description Snippet</span>
-                            <p class="text-white text-sm line-clamp-3 bg-slate-900/50 p-4 rounded-xl italic">"{{ Str::limit($content, 200) }}"</p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">{{ $title }}</h3>
+                                <p class="text-slate-500 text-xs font-mono mt-1">/events/{{ $slug }}</p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 text-slate-300">
+                                    <svg class="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+                                    <span class="text-sm">{{ $start_date ? \Carbon\Carbon::parse($start_date)->format('M d, Y h:ia') : 'No date set' }}</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-slate-300">
+                                    <svg class="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                    <span class="text-sm">{{ $venues->find($venue_id)?->name ?? 'No venue selected' }}</span>
+                                </div>
+                                @if($max_attendees)
+                                    <div class="flex items-center gap-3 text-slate-300">
+                                        <svg class="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                                        <span class="text-sm">Limited to {{ $max_attendees }} attendees</span>
+                                    </div>
+                                @endif
+                            </div>
                         </div>
                     </div>
-                    <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 flex gap-3">
-                        <svg class="h-5 w-5 text-indigo-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <p class="text-sm text-indigo-400">Once submitted, your event will enter the 'pending' status and must be approved by an administrator before appearing on the public calendar.</p>
-                    </div>
                 </div>
-            @endif
+            </div>
 
             {{-- Footer Controls --}}
-            <div class="px-8 py-6 bg-slate-950 border-t border-slate-800 flex justify-between items-center">
+            <div class="px-8 py-8 bg-slate-950 border-t border-white/5 flex justify-between items-center bg-gradient-to-r from-slate-950 to-indigo-950/20">
                 @if ($currentStep > 1)
-                    <button type="button" wire:click="previousStep" class="flex items-center gap-2 px-6 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white transition-all font-medium active:scale-95">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <button type="button" wire:click="previousStep" 
+                        class="group flex items-center gap-3 px-8 py-4 rounded-2xl border-2 border-white/10 text-slate-300 hover:border-indigo-500/50 hover:text-white transition-all font-bold group">
+                        <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                         </svg>
                         Back
@@ -185,17 +242,19 @@
                 @endif
 
                 <div class="flex gap-4">
-                    @if ($currentStep < $totalSteps)
-                        <button type="button" wire:click="nextStep" class="flex items-center gap-2 px-8 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 transition-all font-bold shadow-lg shadow-indigo-500/20 active:scale-95">
-                            Continue
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    @if ($currentStep < 4)
+                        <button type="button" wire:click="nextStep" 
+                            class="group flex items-center gap-3 px-10 py-4 rounded-2xl bg-indigo-600 text-white hover:bg-indigo-500 transition-all font-black shadow-[0_0_30px_rgba(79,70,229,0.3)] hover:shadow-[0_0_40px_rgba(79,70,229,0.5)] active:scale-95 uppercase tracking-widest text-sm">
+                            Next
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform font-bold" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                             </svg>
                         </button>
                     @else
-                        <button type="submit" class="flex items-center gap-2 px-10 py-2.5 rounded-xl bg-green-600 text-white hover:bg-green-500 transition-all font-black shadow-lg shadow-green-500/20 active:scale-95 uppercase tracking-wide">
+                        <button type="submit" 
+                            class="group flex items-center gap-3 px-12 py-4 rounded-2xl bg-emerald-600 text-white hover:bg-emerald-500 transition-all font-black shadow-[0_0_30px_rgba(16,163,74,0.3)] hover:shadow-[0_0_40px_rgba(16,163,74,0.5)] active:scale-95 uppercase tracking-widest text-sm">
                             Submit for Review
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
                         </button>
@@ -205,14 +264,14 @@
         </form>
     </div>
 
-    {{-- Loading Indicator --}}
-    <div wire:loading class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 backdrop-blur-sm">
-        <div class="bg-slate-900 border border-slate-700 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4">
-            <svg class="animate-spin h-5 w-5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            <span class="text-white font-medium tracking-wide">Processing...</span>
+    {{-- Loading Overlay --}}
+    <div wire:loading wire:target="nextStep, previousStep, submit" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 backdrop-blur-md">
+        <div class="flex flex-col items-center gap-6">
+            <div class="relative w-20 h-20">
+                <div class="absolute inset-0 rounded-full border-4 border-indigo-500/20"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin"></div>
+            </div>
+            <p class="text-white font-black uppercase tracking-[0.3em] text-sm animate-pulse">Processing</p>
         </div>
     </div>
 </div>

@@ -669,134 +669,134 @@
 
 ### 3.1 Event Submission — Multi-step Form
 
-- [ ] `php artisan make:livewire EventSubmissionWizard`
-- [ ] >> `app/Livewire/EventSubmissionWizard.php`
-  - [ ] State: `$currentStep` (1–4), `$title`, `$category_id`, `$description`, `$start_datetime`, `$end_datetime`, `$venue_id`, `$max_attendees`, `$banner`, `$notes`
-  - [ ] Method: `nextStep()` — validates current step fields, increments step
-  - [ ] Method: `previousStep()` — decrements step
-  - [ ] Method: `submit()` — final validation, passes to EventService::submit(), redirects to dashboard
-  - [ ] Step 1 validation: title (required, min 5, max 255), category_id (required, exists), description (required, min 50)
-  - [ ] Step 2 validation: start_datetime (required, after: now), end_datetime (required, after: start_datetime), venue_id (required, exists). After venue_id and datetimes are set, call `VenueConflictService::hasConflict()` and add warning if conflict found (warning, not hard block — admin sees conflicts and can still approve)
-  - [ ] Step 3 validation: max_attendees (nullable, integer, min 1), banner (nullable, image, max 10240, mimes: jpg/png/webp)
-  - [ ] Step 4: review screen showing all entered data, no fields — just a confirm button
-  - [ ] Conflict Warning UI: prominent warning card if venue is booked during the requested time — shows conflicting event title and time
-- [ ] >> `resources/views/livewire/event-submission-wizard.blade.php`
-  - [ ] Step progress indicator at top (4 steps, animated active state)
-  - [ ] Smooth step transition animation (Alpine.js slide or fade)
-  - [ ] Each step in its own `<div>` with `x-show` and `x-transition`
-  - [ ] Step 1: title input, category select (with color badge preview), rich description textarea
-  - [ ] Step 2: datetime pickers, venue selector (shows capacity), conflict warning panel (if applicable)
-  - [ ] Step 3: max attendees input, banner image uploader with preview
-  - [ ] Step 4: review cards showing all data before final submission
-  - [ ] Navigation buttons: "Back" and "Next" / "Submit"
-  - [ ] Submit button: disabled + spinner during Livewire processing
+- [x] `php artisan make:livewire EventSubmissionWizard`
+- [x] >> `app/Livewire/EventSubmissionWizard.php`
+  - [x] State: `$currentStep` (1–4), `$title`, `$category_id`, `$description`, `$start_datetime`, `$end_datetime`, `$venue_id`, `$max_attendees`, `$banner`, `$notes`
+  - [x] Method: `nextStep()` — validates current step fields, increments step
+  - [x] Method: `previousStep()` — decrements step
+  - [x] Method: `submit()` — final validation, passes to EventService::submit(), redirects to dashboard
+  - [x] Step 1 validation: title (required, min 5, max 255), category_id (required, exists), description (required, min 50)
+  - [x] Step 2 validation: start_datetime (required, after: now), end_datetime (required, after: start_datetime), venue_id (required, exists). After venue_id and datetimes are set, call `VenueConflictService::hasConflict()` and add warning if conflict found (warning, not hard block — admin sees conflicts and can still approve)
+  - [x] Step 3 validation: max_attendees (nullable, integer, min 1), banner (nullable, image, max 10240, mimes: jpg/png/webp)
+  - [x] Step 4: review screen showing all entered data, no fields — just a confirm button
+  - [x] Conflict Warning UI: prominent warning card if venue is booked during the requested time — shows conflicting event title and time
+- [x] >> `resources/views/livewire/event-submission-wizard.blade.php`
+  - [x] Step progress indicator at top (4 steps, animated active state)
+  - [x] Smooth step transition animation (Alpine.js slide or fade)
+  - [x] Each step in its own `<div>` with `x-show` and `x-transition`
+  - [x] Step 1: title input, category select (with color badge preview), rich description textarea
+  - [x] Step 2: datetime pickers, venue selector (shows capacity), conflict warning panel (if applicable)
+  - [x] Step 3: max attendees input, banner image uploader with preview
+  - [x] Step 4: review cards showing all data before final submission
+  - [x] Navigation buttons: "Back" and "Next" / "Submit"
+  - [x] Submit button: disabled + spinner during Livewire processing
 
-- [ ] >> `GET /events/create` route — requires auth, verified, not.banned, not.restricted middleware
-- [ ] >> `app/Http/Controllers/EventController.php` — `create()` method renders the wizard view
+- [x] >> `GET /events/create` route — requires auth, verified, not.banned, not.restricted middleware
+- [x] >> `app/Http/Controllers/EventController.php` — `create()` method renders the wizard view
 
 ### 3.2 Event Listing Page
 
-- [ ] >> `GET /events` route → `EventController::index()`
-- [ ] >> `app/Http/Controllers/EventController.php` — `index()` method:
-  - [ ] Query: `Event::approved()->with(['user', 'category', 'venue'])`
-  - [ ] Apply filters: category (via `?category=slug`), venue (via `?venue=id`), date range (`?from=`, `?to=`), search (`?q=`)
-  - [ ] Apply sort: newest (default), oldest, most-liked, upcoming
-  - [ ] Cursor paginate: `->cursorPaginate(15)`
-  - [ ] Featured events: separate query `Event::approved()->featured()->take(3)->get()` — shown at top
-  - [ ] Cache categories and venues list in Redis (5-min TTL) for filter dropdowns
+- [x] >> `GET /events` route → `EventController::index()`
+- [x] >> `app/Http/Controllers/EventController.php` — `index()` method:
+  - [x] Query: `Event::approved()->with(['user', 'category', 'venue'])`
+  - [x] Apply filters: category (via `?category=slug`), venue (via `?venue=id`), date range (`?from=`, `?to=`), search (`?q=`)
+  - [x] Apply sort: newest (default), oldest, most-liked, upcoming
+  - [x] Cursor paginate: `->cursorPaginate(15)`
+  - [x] Featured events: separate query `Event::approved()->featured()->take(3)->get()` — shown at top
+  - [x] Cache categories and venues list in Redis (5-min TTL) for filter dropdowns
 
-- [ ] >> `resources/views/events/index.blade.php`
-  - [ ] Featured events section at top (horizontal scroll cards on mobile, 3-column grid on desktop)
-  - [ ] Filter bar: category buttons, venue select, date range pickers, sort select, search input
-  - [ ] Active filter chips (shows applied filters with X to remove each)
-  - [ ] Event card grid: 1-col mobile, 2-col md, 3-col lg
-  - [ ] Event card component: banner image, category badge, title, organizer avatar+name, date/time, venue, like count, comment count
-  - [ ] Empty state: Heroicon illustration + "No events found" message with clear filters button
-  - [ ] Cursor pagination links at bottom
-  - [ ] Page transitions: GSAP stagger fade-in on card load
+- [x] >> `resources/views/events/index.blade.php`
+  - [x] Featured events section at top (horizontal scroll cards on mobile, 3-column grid on desktop)
+  - [x] Filter bar: category buttons, venue select, date range pickers, sort select, search input
+  - [x] Active filter chips (shows applied filters with X to remove each)
+  - [x] Event card grid: 1-col mobile, 2-col md, 3-col lg
+  - [x] Event card component: banner image, category badge, title, organizer avatar+name, date/time, venue, like count, comment count
+  - [x] Empty state: Heroicon illustration + "No events found" message with clear filters button
+  - [x] Cursor pagination links at bottom
+  - [x] Page transitions: GSAP stagger fade-in on card load
 
 ### 3.3 Event Detail Page
 
-- [ ] >> `GET /events/{slug}` route → `EventController::show()`
-- [ ] >> `app/Http/Controllers/EventController.php` — `show(string $slug)` method:
-  - [ ] Find event by slug, eager load: user, category, venue, attendees (count), reactions (counts)
-  - [ ] 404 if not found, 403 if denied and current user is not owner or admin
-  - [ ] Increment a view counter (Redis incr for performance, flush to DB via scheduled command)
-- [ ] >> `resources/views/events/show.blade.php`
-  - [ ] Hero section: banner image (full-width), event title overlay
-  - [ ] Metadata row: date/time, venue, category badge, organizer link, status badge
-  - [ ] Description: rendered with nl2br or Markdown
-  - [ ] Action row: Register/Unregister button, Like/Dislike (Livewire), Share button (copy-to-clipboard), Report button
-  - [ ] Attendees section: avatar stack + "X people registered"
-  - [ ] Comment section: Livewire component `CommentSection`
+- [x] >> `GET /events/{slug}` route → `EventController::show()`
+- [x] >> `app/Http/Controllers/EventController.php` — `show(string $slug)` method:
+  - [x] Find event by slug, eager load: user, category, venue, attendees (count), reactions (counts)
+  - [x] 404 if not found, 403 if denied and current user is not owner or admin
+  - [x] Increment a view counter (Redis incr for performance, flush to DB via scheduled command)
+- [x] >> `resources/views/events/show.blade.php`
+  - [x] Hero section: banner image (full-width), event title overlay
+  - [x] Metadata row: date/time, venue, category badge, organizer link, status badge
+  - [x] Description: rendered with nl2br or Markdown
+  - [x] Action row: Register/Unregister button, Like/Dislike (Livewire), Share button (copy-to-clipboard), Report button
+  - [x] Attendees section: avatar stack + "X people registered"
+  - [x] Comment section: Livewire component `CommentSection`
 
 ### 3.4 Reaction System — Livewire Component
 
-- [ ] `php artisan make:livewire ReactionButton`
-- [ ] >> `app/Livewire/ReactionButton.php`
-  - [ ] Properties: `$reactableType`, `$reactableId`, `$likeCount`, `$dislikeCount`, `$userReaction` (null/'like'/'dislike')
-  - [ ] Method: `react(string $type)` — if user has same reaction, remove it (toggle off); if different reaction, switch; if no reaction, add. Uses `updateOrCreate` on Reaction model. Rate limited.
-  - [ ] Mount: load current counts and user's existing reaction
-- [ ] >> `resources/views/livewire/reaction-button.blade.php`
-  - [ ] Like button with ThumbUpIcon, count badge
-  - [ ] Dislike button with ThumbDownIcon, count badge
-  - [ ] Active state styling on user's current reaction
-  - [ ] Animated count change (Alpine.js key-based re-render animation)
-  - [ ] Guest: redirect to login when clicking
+- [x] `php artisan make:livewire ReactionButton`
+- [x] >> `app/Livewire/ReactionButton.php`
+  - [x] Properties: `$reactableType`, `$reactableId`, `$likeCount`, `$dislikeCount`, `$userReaction` (null/'like'/'dislike')
+  - [x] Method: `react(string $type)` — if user has same reaction, remove it (toggle off); if different reaction, switch; if no reaction, add. Uses `updateOrCreate` on Reaction model. Rate limited.
+  - [x] Mount: load current counts and user's existing reaction
+- [x] >> `resources/views/livewire/reaction-button.blade.php`
+  - [x] Like button with ThumbUpIcon, count badge
+  - [x] Dislike button with ThumbDownIcon, count badge
+  - [x] Active state styling on user's current reaction
+  - [x] Animated count change (Alpine.js key-based re-render animation)
+  - [x] Guest: redirect to login when clicking
 
 ### 3.5 Event Attendee Registration — Livewire Component
 
-- [ ] `php artisan make:livewire AttendeeToggle`
-- [ ] >> `app/Livewire/AttendeeToggle.php`
-  - [ ] Properties: `$event`, `$isRegistered`, `$attendeeCount`, `$isFull`
-  - [ ] Method: `toggleRegistration()` — creates or deletes EventAttendee record; handles max_attendees check; sends registration confirmation notification
-- [ ] >> `resources/views/livewire/attendee-toggle.blade.php`
-  - [ ] Register button when not registered
-  - [ ] Unregister button when registered (with confirmation prompt via Alpine.js)
-  - [ ] "Event Full" state when at capacity
-  - [ ] Registration count display
+- [x] `php artisan make:livewire AttendeeToggle`
+- [x] >> `app/Livewire/AttendeeToggle.php`
+  - [x] Properties: `$event`, `$isRegistered`, `$attendeeCount`, `$isFull`
+  - [x] Method: `toggleRegistration()` — creates or deletes EventAttendee record; handles max_attendees check; sends registration confirmation notification
+- [x] >> `resources/views/livewire/attendee-toggle.blade.php`
+  - [x] Register button when not registered
+  - [x] Unregister button when registered (with confirmation prompt via Alpine.js)
+  - [x] "Event Full" state when at capacity
+  - [x] Registration count display
 
 ### 3.6 Comment Section — Livewire Component
 
-- [ ] `php artisan make:livewire CommentSection`
-- [ ] >> `app/Livewire/CommentSection.php`
-  - [ ] Properties: `$event`, `$comments`, `$body`, `$replyingTo` (nullable comment id), `$page`
-  - [ ] Method: `postComment()` — validates body (required, min 3, max 2000); calls CommentService::post(); resets body; dispatches notification
-  - [ ] Method: `postReply(int $parentId)` — validates body; calls CommentService::reply()
-  - [ ] Method: `loadMore()` — increments `$page`, loads next page of comments
-  - [ ] Method: `deleteComment(int $id)` — checks policy, soft deletes
-  - [ ] Method: `editComment(int $id)` — sets edit mode, loads comment body into input
-  - [ ] Method: `updateComment(int $id)` — validates, saves, exits edit mode
-  - [ ] Comments paginated: 10 per load
-- [ ] >> `resources/views/livewire/comment-section.blade.php`
-  - [ ] Comment count heading
-  - [ ] Top-level comment form (authenticated users only; guest sees "Login to comment" prompt)
-  - [ ] Comment list: avatar, username, timestamp, body, reaction buttons, reply button, edit/delete (own comments)
-  - [ ] Nested replies displayed indented under parent (one level)
-  - [ ] Reply form appears inline below the parent comment (Alpine.js `x-show`)
-  - [ ] "Load More Comments" button (not pagination links)
-  - [ ] New comment fades in from bottom using Alpine.js transition
-  - [ ] Edit mode: textarea replaces text, save/cancel buttons
+- [x] `php artisan make:livewire CommentSection`
+- [x] >> `app/Livewire/CommentSection.php`
+  - [x] Properties: `$event`, `$comments`, `$body`, `$replyingTo` (nullable comment id), `$page`
+  - [x] Method: `postComment()` — validates body (required, min 3, max 2000); calls CommentService::post(); resets body; dispatches notification
+  - [x] Method: `postReply(int $parentId)` — validates body; calls CommentService::reply()
+  - [x] Method: `loadMore()` — increments `$page`, loads next page of comments
+  - [x] Method: `deleteComment(int $id)` — checks policy, soft deletes
+  - [x] Method: `editComment(int $id)` — sets edit mode, loads comment body into input
+  - [x] Method: `updateComment(int $id)` — validates, saves, exits edit mode
+  - [x] Comments paginated: 10 per load
+- [x] >> `resources/views/livewire/comment-section.blade.php`
+  - [x] Comment count heading
+  - [x] Top-level comment form (authenticated users only; guest sees "Login to comment" prompt)
+  - [x] Comment list: avatar, username, timestamp, body, reaction buttons, reply button, edit/delete (own comments)
+  - [x] Nested replies displayed indented under parent (one level)
+  - [x] Reply form appears inline below the parent comment (Alpine.js `x-show`)
+  - [x] "Load More Comments" button (not pagination links)
+  - [x] New comment fades in from bottom using Alpine.js transition
+  - [x] Edit mode: textarea replaces text, save/cancel buttons
 
 ### 3.7 Event Approval / Denial Workflow — Admin
 
-- [ ] >> `app/Filament/Resources/EventResource.php`
-  - [ ] Table columns: title (link), organizer (user), category badge, venue, start_datetime, status badge (color-coded), is_featured toggle, created_at
-  - [ ] Table filters: status, category, venue, date range, organizer
-  - [ ] Table search: title, organizer name
-  - [ ] Row actions:
-    - [ ] View — detailed slide-over with full event info (description, venue, dates, organizer, conflict check result)
-    - [ ] Approve — `Action::make('approve')`: confirmation modal, calls `EventService::approve()`, shows success notification, sends email to organizer
-    - [ ] Deny — `Action::make('deny')`: modal with required `denial_reason` textarea, calls `EventService::deny()`, sends email to organizer
-    - [ ] Edit — full form with all event fields editable by admin
-    - [ ] Feature/Unfeature — toggles `is_featured`
-    - [ ] Cancel — sets status=cancelled
-    - [ ] Force delete / Restore (for soft-deleted events)
-  - [ ] Bulk actions: Approve Selected, Deny Selected (modal for bulk denial reason), Delete Selected
-  - [ ] Form fields: all event fields including status override, denial_reason, is_featured, approved_by display
-  - [ ] Relation managers: Comments (list all comments on the event), Attendees (list registered users)
-  - [ ] Timeline infolist panel showing status history via activity log
-- [ ] Protect Approve/Deny actions with `ApproveEvent`/`DenyEvent` permissions (Shield)
+- [x] >> `app/Filament/Resources/EventResource.php`
+  - [x] Table columns: title (link), organizer (user), category badge, venue, start_datetime, status badge (color-coded), is_featured toggle, created_at
+  - [x] Table filters: status, category, venue, date range, organizer
+  - [x] Table search: title, organizer name
+  - [x] Row actions:
+    - [x] View — detailed slide-over with full event info (description, venue, dates, organizer, conflict check result)
+    - [x] Approve — `Action::make('approve')`: confirmation modal, calls `EventService::approve()`, shows success notification, sends email to organizer
+    - [x] Deny — `Action::make('deny')`: modal with required `denial_reason` textarea, calls `EventService::deny()`, sends email to organizer
+    - [x] Edit — full form with all event fields editable by admin
+    - [x] Feature/Unfeature — toggles `is_featured`
+    - [x] Cancel — sets status=cancelled
+    - [x] Force delete / Restore (for soft-deleted events)
+  - [x] Bulk actions: Approve Selected, Deny Selected (modal for bulk denial reason), Delete Selected
+  - [x] Form fields: all event fields including status override, denial_reason, is_featured, approved_by display
+  - [x] Relation managers: Comments (list all comments on the event), Attendees (list registered users)
+  - [x] Timeline infolist panel showing status history via activity log
+- [x] Protect Approve/Deny actions with `ApproveEvent`/`DenyEvent` permissions (Shield)
 
 ### 3.8 Event Route Map — Complete Route Definitions
 

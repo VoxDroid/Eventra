@@ -4,9 +4,13 @@ namespace App\Filament\Resources\Events\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class EventForm
 {
@@ -14,41 +18,83 @@ class EventForm
     {
         return $schema
             ->components([
-                TextInput::make('title')
-                    ->required(),
-                TextInput::make('slug')
-                    ->required(),
-                Textarea::make('content')
-                    ->default(null)
-                    ->columnSpanFull(),
-                Select::make('category_id')
-                    ->relationship('category', 'name')
-                    ->required(),
-                Select::make('venue_id')
-                    ->relationship('venue', 'name')
-                    ->required(),
-                DateTimePicker::make('start_date')
-                    ->required(),
-                DateTimePicker::make('end_date'),
-                TextInput::make('capacity')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                Select::make('status')
-                    ->options([
-            'pending' => 'Pending',
-            'approved' => 'Approved',
-            'denied' => 'Denied',
-            'cancelled' => 'Cancelled',
-        ])
-                    ->default('pending')
-                    ->required(),
-                Textarea::make('reason')
-                    ->default(null)
-                    ->columnSpanFull(),
-                TextInput::make('user_id')
-                    ->required()
-                    ->numeric(),
+                Grid::make(3)
+                    ->schema([
+                        Section::make('General Information')
+                            ->description('Basic details about the event.')
+                            ->schema([
+                                TextInput::make('title')
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
+                                TextInput::make('slug')
+                                    ->required()
+                                    ->unique(ignoreRecord: true),
+                                Select::make('category_id')
+                                    ->relationship('category', 'name')
+                                    ->required()
+                                    ->preload(),
+                                Textarea::make('content')
+                                    ->required()
+                                    ->columnSpanFull()
+                                    ->rows(8),
+                            ])
+                            ->columnSpan(2),
+
+                        Grid::make(1)
+                            ->schema([
+                                Section::make('Media')
+                                    ->schema([
+                                        SpatieMediaLibraryFileUpload::make('banner')
+                                            ->collection('banner')
+                                            ->image()
+                                            ->imageEditor()
+                                            ->responsiveImages(),
+                                    ]),
+
+                                Section::make('Logistics')
+                                    ->schema([
+                                        Select::make('venue_id')
+                                            ->relationship('venue', 'name')
+                                            ->required()
+                                            ->preload(),
+                                        DateTimePicker::make('start_date')
+                                            ->required()
+                                            ->native(false),
+                                        DateTimePicker::make('end_date')
+                                            ->required()
+                                            ->native(false)
+                                            ->after('start_date'),
+                                        TextInput::make('capacity')
+                                            ->numeric()
+                                            ->default(0)
+                                            ->prefix('Spots')
+                                            ->helperText('0 for unlimited.'),
+                                    ]),
+
+                                Section::make('Administration')
+                                    ->schema([
+                                        Select::make('status')
+                                            ->options([
+                                                'pending' => 'Pending',
+                                                'approved' => 'Approved',
+                                                'denied' => 'Denied',
+                                                'cancelled' => 'Cancelled',
+                                            ])
+                                            ->default('pending')
+                                            ->required()
+                                            ->native(false),
+                                        Select::make('user_id')
+                                            ->relationship('organizer', 'name')
+                                            ->label('Organizer')
+                                            ->required()
+                                            ->searchable()
+                                            ->preload()
+                                            ->default(auth()->id()),
+                                    ]),
+                            ])
+                            ->columnSpan(1),
+                    ]),
             ]);
     }
 }

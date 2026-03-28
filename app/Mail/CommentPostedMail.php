@@ -18,7 +18,7 @@ class CommentPostedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Comment on your event: ' . $this->comment->event->title,
+            subject: 'New Comment on your event: '.$this->comment->event->title,
         );
     }
 

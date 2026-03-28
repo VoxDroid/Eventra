@@ -18,7 +18,7 @@ class ReplyPostedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Reply on your comment: ' . $this->reply->event->title,
+            subject: 'New Reply on your comment: '.$this->reply->event->title,
         );
     }
 

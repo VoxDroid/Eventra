@@ -16,14 +16,14 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full font-sans antialiased text-slate-200 selection:bg-indigo-500 selection:text-white">
-    <div class="min-h-full">
-        @impersonating($guard = null)
+    @impersonating
         <div class="bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white shadow-md relative z-[60]">
             <span>You are currently impersonating <strong>{{ Auth::user()->name }}</strong>.</span>
-            <a href="{{ route('impersonate.leave') }}" class="ml-4 underline hover:text-indigo-100 transition-colors">Stop Impersonating</a>
+            <a href="{{ route('impersonate.leave') }}" class="ml-4 underline hover:text-indigo-100 transition-colors" data-turbo="false">Stop Impersonating</a>
         </div>
-        @endimpersonating
+    @endImpersonating
 
+    <div class="min-h-full">
         <!-- Navigation -->
         <nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/5">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

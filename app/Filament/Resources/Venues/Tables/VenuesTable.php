@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Venues\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -15,25 +16,46 @@ class VenuesTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable()
+                    ->weight('bold'),
                 TextColumn::make('address')
-                    ->searchable(),
+                    ->searchable()
+                    ->limit(30)
+                    ->color('gray'),
                 TextColumn::make('capacity')
                     ->numeric()
+                    ->sortable()
+                    ->badge()
+                    ->color('indigo')
+                    ->suffix(' slots'),
+                TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'active' => 'success',
+                        'inactive' => 'gray',
+                        'maintenance' => 'warning',
+                        default => 'gray',
+                    })
+                    ->sortable(),
+                TextColumn::make('events_count')
+                    ->counts('events')
+                    ->label('Events')
+                    ->badge()
                     ->sortable(),
                 TextColumn::make('contact_email')
-                    ->searchable(),
-                TextColumn::make('contact_phone')
-                    ->searchable(),
-                TextColumn::make('status')
-                    ->badge(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
+                    ->label('Email')
+                    ->searchable()
+                    ->icon('heroicon-m-envelope')
+                    ->color('gray')
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
+                TextColumn::make('contact_phone')
+                    ->label('Phone')
+                    ->searchable()
+                    ->icon('heroicon-m-phone')
+                    ->color('gray')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -42,9 +64,10 @@ class VenuesTable
                 //
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

@@ -33,8 +33,16 @@ jobs:
         php-version: '8.3'
         extensions: mbstring, dom, curl, libxml, mysql, zip, gd, intl, exif
         coverage: none
-    - name: Install Dependencies
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Install PHP Dependencies
       run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+    - name: Install NPM Dependencies
+      run: npm install
+    - name: Build Assets
+      run: npm run build
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"
     - name: Generate key

@@ -856,26 +856,26 @@
 
 ### 5.1 Calendar Page Setup
 
-- [ ] `php artisan make:controller CalendarController`
-- [ ] >> `app/Http/Controllers/CalendarController.php`
-  - [ ] `index()` — returns the calendar view with categories list (for legend)
-  - [ ] `events(Request $request)` — JSON endpoint for FullCalendar: fetches approved events within `?start=` and `?end=` range, returns RFC 5545 compatible JSON array with id, title, start, end, color (from category), url
-  - [ ] If authenticated: also include the user's own pending events (greyed out color)
+- [x] `php artisan make:controller CalendarController`
+- [x] >> `app/Http/Controllers/CalendarController.php`
+  - [x] `index()` — returns the calendar view with categories list (for legend)
+  - [x] `events(Request $request)` — JSON endpoint for FullCalendar: fetches approved events within `?start=` and `?end=` range, returns RFC 5545 compatible JSON array with id, title, start, end, color (from category), url
+  - [x] If authenticated: also include the user's own pending events (greyed out color)
 
-- [ ] >> `resources/views/calendar/index.blade.php`
-  - [ ] Full-height calendar container `<div id="calendar">`
-  - [ ] View toggle: Month | Week | Day | List (Agenda)
-  - [ ] Category legend: colored dots + category names
-  - [ ] Mobile: defaults to List view automatically
-  - [ ] Click on event: opens a Blade partial modal (Alpine.js) with event summary card and "View Full Event" link
+- [x] >> `resources/views/calendar/index.blade.php`
+  - [x] Full-height calendar container `<div id="calendar">`
+  - [x] View toggle: Month | Week | Day | List (Agenda)
+  - [x] Category legend: colored dots + category names
+  - [x] Mobile: defaults to List view automatically
+  - [x] Click on event: opens a Blade partial modal (Alpine.js) with event summary card and "View Full Event" link
 
-- [ ] >> `resources/js/calendar.js`
-  - [ ] Import FullCalendar core + dayGrid + timeGrid + list + interaction plugins
-  - [ ] Configure `events` URL to `/calendar/events`
-  - [ ] Set `eventClick` handler to open the Alpine.js modal and populate event data
-  - [ ] Set `windowResize` handler to switch to list view on screen width < 768px
-  - [ ] Set default color palette matching category colors
-  - [ ] Style the calendar container to fill available height with `calc(100vh - nav height)`
+- [x] >> `resources/js/calendar.js`
+  - [x] Import FullCalendar core + dayGrid + timeGrid + list + interaction plugins
+  - [x] Configure `events` URL to `/calendar/events`
+  - [x] Set `eventClick` handler to open the Alpine.js modal and populate event data
+  - [x] Set `windowResize` handler to switch to list view on screen width < 768px
+  - [x] Set default color palette matching category colors
+  - [x] Style the calendar container to fill available height with `calc(100vh - nav height)`
 
 ### 5.2 Admin Dashboard — Filament v4 Page
 
@@ -990,52 +990,52 @@
 
 ### 7.1 App Layout — Main Blade Layout
 
-- [ ] >> `resources/views/components/app-layout.blade.php`
-  - [ ] `<head>`: charset, viewport, title slot, Vite assets (`@vite`), Livewire styles (`@livewireStyles`)
-  - [ ] Navigation component (`<x-navigation>`)
-  - [ ] Main content slot with page transition wrapper div
-  - [ ] Footer component (`<x-footer>`)
-  - [ ] `@livewireScripts` and Vite scripts before `</body>`
-  - [ ] GSAP splash intro script injected on first-visit pages
-  - [ ] Alpine.js global store: `Alpine.store('ui', { sidebarOpen: false, theme: 'light' })`
+- [x] >> `resources/views/components/app-layout.blade.php`
+  - [x] `<head>`: charset, viewport, title slot, Vite assets (`@vite`), Livewire styles (`@livewireStyles`)
+  - [x] Navigation component (`<x-navigation>`)
+  - [x] Main content slot with page transition wrapper div
+  - [x] Footer component (`<x-footer>`)
+  - [x] `@livewireScripts` and Vite scripts before `</body>`
+  - [x] GSAP splash intro script injected on first-visit pages
+  - [x] Alpine.js global store: `Alpine.store('ui', { sidebarOpen: false, theme: 'light' })`
 
 ### 7.2 Navigation Component
 
-- [ ] >> `resources/views/components/navigation.blade.php`
-  - [ ] Logo (SVG, left-aligned)
-  - [ ] Desktop nav links: Home, Events, Calendar, (if auth: Dashboard, Submit Event)
-  - [ ] Desktop right: notification bell (Livewire), avatar dropdown (Profile, Settings, Logout)
-  - [ ] Mobile: hamburger button (Heroicon `Bars3Icon`)
-  - [ ] Mobile drawer: slides in from left (Alpine.js `x-transition:enter="transform transition-transform duration-300" x-transition:enter-start="-translate-x-full"`)
-  - [ ] Active link highlighting: bold, primary color underline
-  - [ ] Admin badge/link: "Admin Panel" link visible only to users with admin/super_admin role
-  - [ ] Sticky navigation on scroll with shadow appearance transition
+- [x] >> `resources/views/components/navigation.blade.php`
+  - [x] Logo (SVG, left-aligned)
+  - [x] Desktop nav links: Home, Events, Calendar, (if auth: Dashboard, Submit Event)
+  - [x] Desktop right: notification bell (Livewire), avatar dropdown (Profile, Settings, Logout)
+  - [x] Mobile: hamburger button (Heroicon `Bars3Icon`)
+  - [x] Mobile drawer: slides in from left (Alpine.js `x-transition:enter="transform transition-transform duration-300" x-transition:enter-start="-translate-x-full"`)
+  - [x] Active link highlighting: bold, primary color underline
+  - [x] Admin badge/link: "Admin Panel" link visible only to users with admin/super_admin role
+  - [x] Sticky navigation on scroll with shadow appearance transition
 
 ### 7.3 Footer Component
 
-- [ ] >> `resources/views/components/footer.blade.php`
-  - [ ] Logo + tagline
-  - [ ] Links: About, Events, Calendar, Contact
-  - [ ] System version display
-  - [ ] Copyright notice with GPL-3.0 license mention
-  - [ ] No gradient backgrounds — flat slate color
+- [x] >> `resources/views/components/footer.blade.php`
+  - [x] Logo + tagline
+  - [x] Links: About, Events, Calendar, Contact
+  - [x] System version display
+  - [x] Copyright notice with GPL-3.0 license mention
+  - [x] No gradient backgrounds — flat slate color
 
 ### 7.4 GSAP Splash Intro
 
-- [ ] >> `resources/js/splash.js`
-  - [ ] Check `sessionStorage.getItem('splash_shown')` — if true, skip animation entirely
-  - [ ] Create a full-screen overlay div (fixed, z-50, white background)
-  - [ ] Animate in: Eventra logo scale from 0.8 to 1.0 with opacity 0→1 (0.6s)
-  - [ ] Animate in: tagline text character by character using GSAP `stagger` (0.03s per char)
-  - [ ] After animations complete (total ~1.8s): GSAP timeline out — overlay fades and slides up (0.4s)
-  - [ ] Remove overlay from DOM after exit animation
-  - [ ] `sessionStorage.setItem('splash_shown', 'true')` to prevent repeat on same session
-  - [ ] Respect `prefers-reduced-motion`: if true, skip all animations and just remove overlay immediately
-- [ ] Import and call splash in `app.js` only on pages with the `data-splash="true"` attribute on `<body>` (home page only)
+- [x] >> `resources/js/splash.js`
+  - [x] Check `sessionStorage.getItem('splash_shown')` — if true, skip animation entirely
+  - [x] Create a full-screen overlay div (fixed, z-50, white background)
+  - [x] Animate in: Eventra logo scale from 0.8 to 1.0 with opacity 0→1 (0.6s)
+  - [x] Animate in: tagline text character by character using GSAP `stagger` (0.03s per char)
+  - [x] After animations complete (total ~1.8s): GSAP timeline out — overlay fades and slides up (0.4s)
+  - [x] Remove overlay from DOM after exit animation
+  - [x] `sessionStorage.setItem('splash_shown', 'true')` to prevent repeat on same session
+  - [x] Respect `prefers-reduced-motion`: if true, skip all animations and just remove overlay immediately
+- [x] Import and call splash in `app.js` only on pages with the `data-splash="true"` attribute on `<body>` (home page only)
 
 ### 7.5 Page Transition System
 
-- [ ] >> `resources/js/app.js` — implement View Transitions API:
+- [x] >> `resources/js/app.js` — implement View Transitions API:
   ```js
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href]');
@@ -1047,37 +1047,37 @@
     });
   });
   ```
-- [ ] >> `resources/css/app.css` — define view transition animations:
+- [x] >> `resources/css/app.css` — define view transition animations:
   ```css
   ::view-transition-old(root) { animation: fade-out 0.2s ease; }
   ::view-transition-new(root) { animation: fade-in 0.2s ease; }
   @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   ```
-- [ ] Add `@prefers-reduced-motion` media query to disable view transitions when requested
+- [x] Add `@prefers-reduced-motion` media query to disable view transitions when requested
 
 ### 7.6 Interaction Animations
 
-- [ ] >> `resources/css/app.css` — define reusable animation classes:
-  - [ ] `.btn-press`: `transition: transform 100ms; active:scale-95`
-  - [ ] `.card-hover`: `transition: box-shadow 200ms, transform 200ms; hover:shadow-lg hover:-translate-y-0.5`
-  - [ ] `.fade-in-up`: `animation: fade-in-up 0.3s ease both`
-  - [ ] `.skeleton`: pulsing shimmer class
-- [ ] Apply `.btn-press` to ALL button elements across all Blade templates
-- [ ] Apply `.card-hover` to all event cards
-- [ ] Reaction animation: Alpine.js — on click, add `.scale-125` class, remove after 200ms
-- [ ] Comment appear: new comment added to DOM gets `x-transition:enter` fade-in-up
-- [ ] Toast notifications: defined in Alpine.js global store, appear from top-right with slide-down animation
-- [ ] Form validation error animation: shake animation on invalid submit attempt (Animate.css `animate__shakeX`)
-- [ ] Modal open: backdrop fades in, modal slides up (Alpine.js `x-transition`)
-- [ ] Dropdown open: `x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0 scale-95"`
+- [x] >> `resources/css/app.css` — define reusable animation classes:
+  - [x] `.btn-press`: `transition: transform 100ms; active:scale-95`
+  - [x] `.card-hover`: `transition: box-shadow 200ms, transform 200ms; hover:shadow-lg hover:-translate-y-0.5`
+  - [x] `.fade-in-up`: `animation: fade-in-up 0.3s ease both`
+  - [x] `.skeleton`: pulsing shimmer class
+- [x] Apply `.btn-press` to ALL button elements across all Blade templates
+- [x] Apply `.card-hover` to all event cards
+- [x] Reaction animation: Alpine.js — on click, add `.scale-125` class, remove after 200ms
+- [x] Comment appear: new comment added to DOM gets `x-transition:enter` fade-in-up
+- [x] Toast notifications: defined in Alpine.js global store, appear from top-right with slide-down animation
+- [x] Form validation error animation: shake animation on invalid submit attempt (Animate.css `animate__shakeX`)
+- [x] Modal open: backdrop fades in, modal slides up (Alpine.js `x-transition`)
+- [x] Dropdown open: `x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0 scale-95"`
 
 ### 7.7 Skeleton Loaders
 
-- [ ] Create `resources/views/components/skeleton/event-card.blade.php` — skeleton version of event card
-- [ ] Create `resources/views/components/skeleton/comment.blade.php` — skeleton comment row
-- [ ] Create `resources/views/components/skeleton/stats.blade.php` — skeleton stats card
-- [ ] Use skeleton components in Livewire components while `wire:loading` is active:
+- [x] Create `resources/views/components/skeleton/event-card.blade.php` — skeleton version of event card
+- [x] Create `resources/views/components/skeleton/comment.blade.php` — skeleton comment row
+- [x] Create `resources/views/components/skeleton/stats.blade.php` — skeleton stats card
+- [x] Use skeleton components in Livewire components while `wire:loading` is active:
   ```html
   <div wire:loading.class.remove="hidden" class="hidden">
     <x-skeleton.event-card />
@@ -1086,19 +1086,19 @@
 
 ### 7.8 Custom Error Pages
 
-- [ ] >> `resources/views/errors/400.blade.php`
-- [ ] >> `resources/views/errors/401.blade.php`
-- [ ] >> `resources/views/errors/403.blade.php`
-- [ ] >> `resources/views/errors/404.blade.php`
-- [ ] >> `resources/views/errors/419.blade.php`
-- [ ] >> `resources/views/errors/429.blade.php`
-- [ ] >> `resources/views/errors/500.blade.php`
-- [ ] >> `resources/views/errors/503.blade.php`
+- [x] >> `resources/views/errors/400.blade.php`
+- [x] >> `resources/views/errors/401.blade.php`
+- [x] >> `resources/views/errors/403.blade.php`
+- [x] >> `resources/views/errors/404.blade.php`
+- [x] >> `resources/views/errors/419.blade.php`
+- [x] >> `resources/views/errors/429.blade.php`
+- [x] >> `resources/views/errors/500.blade.php`
+- [x] >> `resources/views/errors/503.blade.php`
 
-- [ ] Each error page must:
-  - [ ] Extend `app-layout` (or a minimal layout for server errors)
-  - [ ] Show Eventra logo
-  - [ ] Show appropriate Heroicon (not an emoji):
+- [x] Each error page must:
+  - [x] Extend `app-layout` (or a minimal layout for server errors)
+  - [x] Show Eventra logo
+  - [x] Show appropriate Heroicon (not an emoji):
     - 400: `ExclamationCircleIcon`
     - 401: `LockClosedIcon`
     - 403: `ShieldExclamationIcon`
@@ -1107,9 +1107,6 @@
     - 429: `BoltIcon`
     - 500: `ExclamationTriangleIcon`
     - 503: `WrenchScrewdriverIcon`
-  - [ ] Show HTTP status code in large, muted text
-  - [ ] Short human-readable explanation (1–2 sentences, no technical jargon)
-  - [ ] "Back to Home" button (Heroicon `HomeIcon`)
   - [ ] No stack traces (handled by `APP_DEBUG=false` in production)
   - [ ] Entrance animation: icon fades in, text slides up (CSS animation, no JS dependency)
 

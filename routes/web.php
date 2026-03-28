@@ -11,6 +11,10 @@ Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
 Route::get('/users/{username}', [ProfileController::class, 'show'])->name('profile.show');
 
+// Calendar
+Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
+Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
+
 Route::middleware('auth')->group(function () {
     // Profile
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -29,10 +33,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');
     Route::get('/events/{slug}/manage', [EventController::class, 'manage'])->name('events.manage');
-
-    // Calendar
-    Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
-    Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
 });
 
 Route::impersonate();

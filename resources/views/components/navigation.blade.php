@@ -14,6 +14,7 @@
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-1">
+                        <a href="/calendar" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('calendar*') ? 'bg-slate-900 text-white' : '' }}">Calendar</a>
                         <a href="/events" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('events*') ? 'bg-slate-900 text-white' : '' }}">Events</a>
                         <a href="/venues" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('venues*') ? 'bg-slate-900 text-white' : '' }}">Venues</a>
                         <a href="/organizations" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('organizations*') ? 'bg-slate-900 text-white' : '' }}">Organizations</a>
@@ -87,6 +88,7 @@
          x-transition:enter-end="opacity-100 translate-y-0"
          class="md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-xl">
         <div class="space-y-1 px-2 pb-3 pt-2">
+            <a href="/calendar" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Calendar</a>
             <a href="/events" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Events</a>
             <a href="/venues" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Venues</a>
             <a href="/organizations" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Organizations</a>

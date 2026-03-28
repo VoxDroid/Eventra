@@ -4,47 +4,71 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Event;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class CalendarController extends Controller
 {
     /**
-     * Display the calendar view properly.
+     * Display the calendar page.
      */
-    public function index()
+    public function index(): View
     {
-        return view('calendar', [
-            'categories' => Category::all(),
-        ]);
+        $categories = Category::all();
+
+        return view('calendar.index', compact('categories'));
     }
 
     /**
-     * Return events in JSON format for FullCalendar.
+     * Get events for FullCalendar in JSON format.
      */
-    public function events(Request $request)
+    public function events(Request $request): JsonResponse
     {
-        $start = $request->query('start');
-        $end = $request->query('end');
+        $request->validate([
+            'start' => 'required|date',
+            'end' => 'required|date',
+        ]);
 
-        return Event::approved()
-            ->with('category')
-            ->when($start, fn ($query) => $query->where('start_date', '>=', $start))
-            ->when($end, fn ($query) => $query->where('start_date', '<=', $end))
-            ->get()
-            ->map(fn ($event) => [
+        $query = Event::with('category')
+            ->where(function ($query) use ($request) {
+                $query->whereBetween('start_date', [$request->start, $request->end])
+                    ->orWhereBetween('end_date', [$request->start, $request->end]);
+            });
+
+        // Public users only see approved events
+        // Organizers/Admins see their own pending events too
+        if (auth()->check()) {
+            $query->where(function ($q) {
+                $q->approved()
+                    ->orWhere(function ($sq) {
+                        $sq->pending()->where('user_id', auth()->id());
+                    });
+            });
+        } else {
+            $query->approved();
+        }
+
+        $events = $query->get()->map(function (Event $event) {
+            $isPending = $event->status === 'pending';
+
+            return [
                 'id' => $event->id,
-                'title' => $event->title,
+                'title' => ($isPending ? '[PENDING] ' : '').$event->title,
                 'start' => $event->start_date->toIso8601String(),
                 'end' => $event->end_date->toIso8601String(),
                 'url' => route('events.show', $event->slug),
-                'backgroundColor' => $event->category->color_code,
-                'borderColor' => $event->category->color_code,
+                'color' => $isPending ? '#94a3b8' : ($event->category->color_code ?? '#6366f1'),
                 'allDay' => false,
                 'extendedProps' => [
-                    'venue' => $event->venue->name,
-                    'organizer' => $event->organizer->name,
-                    'category' => $event->category->name,
+                    'category' => $event->category->name ?? 'Uncategorized',
+                    'venue' => $event->venue->name ?? 'TBA',
+                    'status' => $event->status,
+                    'organizer' => $event->organizer->name ?? 'Anonymous',
                 ],
-            ]);
+            ];
+        });
+
+        return response()->json($events);
     }
 }

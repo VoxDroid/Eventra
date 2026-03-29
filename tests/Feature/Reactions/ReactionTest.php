@@ -10,6 +10,7 @@
 use App\Models\Event;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\RateLimiter;
 
 use function Pest\Laravel\actingAs;
 
@@ -62,13 +63,12 @@ test('POST /events/{slug}/reactions handles different types', function () {
 });
 
 test('POST /events/{slug}/reactions is rate limited', function () {
-    // Limits set to 30
+    RateLimiter::clear('reactions:'.$this->user->id);
+
     for ($i = 0; $i < 30; $i++) {
         actingAs($this->user)->postJson(route('events.reactions.toggle', $this->event->slug), [
             'type' => 'like',
         ]);
-        // Note: we need to clear or change the toggle state to keep hitting the limit if needed,
-        // but hit() happens regardless of success of logic.
     }
 
     $response = actingAs($this->user)->postJson(route('events.reactions.toggle', $this->event->slug), [

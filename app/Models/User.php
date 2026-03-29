@@ -57,12 +57,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
 
     protected static function booted(): void
     {
-        static::saving(function (User $user) {
-            $user->name = strip_tags($user->name);
-            if ($user->bio) {
-                $user->bio = strip_tags($user->bio);
-            }
-        });
+        // No automatic stripping to allow literal storage; sanitization happens at render time via Blade.
     }
 
     protected $hidden = [

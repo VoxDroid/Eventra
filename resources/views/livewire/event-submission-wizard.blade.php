@@ -1,7 +1,7 @@
-<x-app-layout>
-    <x-slot name="header">
+<div>
+    <x-slot:header>
         <h2 class="text-3xl font-black text-white tracking-tight">Submit Your Event</h2>
-    </x-slot>
+    </x-slot:header>
 
     <div class="max-w-4xl mx-auto px-4 py-8" x-data="{ currentStep: @entangle('currentStep') }">
     {{-- Progress Bar --}}
@@ -95,14 +95,14 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="space-y-2">
                             <label for="start_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Start Date & Time</label>
-                            <input type="datetime-local" id="start_date" wire:model="start_date"
+                            <input type="datetime-local" id="start_date" wire:model.blur="start_date"
                                 class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
                             @error('start_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="space-y-2">
                             <label for="end_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">End Date & Time</label>
-                            <input type="datetime-local" id="end_date" wire:model="end_date"
+                            <input type="datetime-local" id="end_date" wire:model.blur="end_date"
                                 class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
                             @error('end_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
@@ -150,7 +150,7 @@
                             <label class="relative flex flex-col items-center justify-center h-64 border-2 border-white/5 border-dashed rounded-3xl bg-slate-950/30 hover:bg-slate-950/50 hover:border-indigo-500/50 transition-all cursor-pointer group overflow-hidden">
                                 <input type="file" wire:model="banner" class="sr-only">
 
-                                @if($banner)
+                                @if($banner && $banner->isPreviewable())
                                     <img src="{{ $banner->temporaryUrl() }}" class="absolute inset-0 w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                         <span class="text-white font-bold uppercase tracking-widest text-xs">Change Image</span>
@@ -195,8 +195,8 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
                         <div class="relative rounded-3xl overflow-hidden aspect-video shadow-2xl bg-slate-950">
-                            @if($banner)
-                                <img src="{{ $banner->temporaryUrl() }}" class="w-full h-full object-cover">
+                            @if($banner && $banner->isPreviewable())
+                                <img src="{{ $banner->temporaryUrl() }}" class="w-full h-full object-cover text-white">
                             @else
                                 <div class="w-full h-full flex items-center justify-center bg-slate-800 text-slate-600 uppercase font-black tracking-widest text-xs italic">No Banner Provided</div>
                             @endif
@@ -280,4 +280,3 @@
         </div>
     </div>
 </div>
-</x-app-layout>

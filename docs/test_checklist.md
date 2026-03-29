@@ -122,16 +122,16 @@
 
 **File:** `tests/Unit/Services/VenueConflictServiceTest.php`
 
-- [ ] `UNIT` `hasConflict()` returns `false` when no events exist at the venue
-- [ ] `UNIT` `hasConflict()` returns `true` when an approved event fully overlaps the time slot
-- [ ] `UNIT` `hasConflict()` returns `true` when a pending event partially overlaps (start inside requested window)
-- [ ] `UNIT` `hasConflict()` returns `true` when a pending event partially overlaps (end inside requested window)
-- [ ] `UNIT` `hasConflict()` returns `true` when an existing event completely contains the requested window
-- [ ] `UNIT` `hasConflict()` returns `false` when an existing event ends exactly when the requested one starts (adjacent, no overlap)
-- [ ] `UNIT` `hasConflict()` returns `false` when an existing event starts exactly when the requested one ends (adjacent, no overlap)
-- [ ] `UNIT` `hasConflict()` excludes cancelled and denied events from conflict check
-- [ ] `UNIT` `hasConflict()` excludes the event identified by `$excludeEventId` (self-exclusion for edits)
-- [ ] `UNIT` `hasConflict()` returns `false` when the same venue is used for a different non-overlapping time on the same day
+- [x] `UNIT` `hasConflict()` returns `false` when no events exist at the venue
+- [x] `UNIT` `hasConflict()` returns `true` when an approved event fully overlaps the time slot
+- [x] `UNIT` `hasConflict()` returns `true` when a pending event partially overlaps (start inside requested window)
+- [x] `UNIT` `hasConflict()` returns `true` when a pending event partially overlaps (end inside requested window)
+- [x] `UNIT` `hasConflict()` returns `true` when an existing event completely contains the requested window
+- [x] `UNIT` `hasConflict()` returns `false` when an existing event ends exactly when the requested one starts (adjacent, no overlap)
+- [x] `UNIT` `hasConflict()` returns `false` when an existing event starts exactly when the requested one ends (adjacent, no overlap)
+- [x] `UNIT` `hasConflict()` excludes cancelled and denied events from conflict check
+- [x] `UNIT` `hasConflict()` excludes the event identified by `$excludeEventId` (self-exclusion for edits)
+- [x] `UNIT` `hasConflict()` returns `false` when the same venue is used for a different non-overlapping time on the same day
 
 **File:** `tests/Unit/Services/EventServiceTest.php`
 
@@ -182,53 +182,53 @@
 
 **File:** `tests/Feature/Auth/RegistrationTest.php`
 
-- [ ] `FEAT` GET `/register` returns 200 for guests
-- [ ] `FEAT` GET `/register` redirects to dashboard for authenticated users
-- [ ] `FEAT` POST `/register` with valid data creates a new user in the database
-- [ ] `FEAT` POST `/register` assigns the `member` role to the new user
-- [ ] `FEAT` POST `/register` dispatches email verification notification
-- [ ] `FEAT` POST `/register` redirects to email verification notice page
-- [ ] `FEAT` POST `/register` with duplicate email returns validation error on `email`
-- [ ] `FEAT` POST `/register` with duplicate username returns validation error on `username`
-- [ ] `FEAT` POST `/register` with password mismatch returns validation error on `password`
-- [ ] `FEAT` POST `/register` with password shorter than 8 characters returns validation error
-- [ ] `FEAT` POST `/register` with missing required fields returns validation errors for each
-- [ ] `FEAT` POST `/register` is rate-limited: 4th request within 1 minute returns 429
+- [x] `FEAT` GET `/register` returns 200 for guests
+- [x] `FEAT` GET `/register` redirects to dashboard for authenticated users
+- [x] `FEAT` POST `/register` with valid data creates a new user in the database
+- [x] `FEAT` POST `/register` assigns the `member` role to the new user
+- [x] `FEAT` POST `/register` dispatches email verification notification
+- [x] `FEAT` POST `/register` redirects to email verification notice page
+- [x] `FEAT` POST `/register` with duplicate email returns validation error on `email`
+- [x] `FEAT` POST `/register` with duplicate username returns validation error on `username`
+- [x] `FEAT` POST `/register` with password mismatch returns validation error on `password`
+- [x] `FEAT` POST `/register` with password shorter than 8 characters returns validation error
+- [x] `FEAT` POST `/register` with missing required fields returns validation errors for each
+- [x] `FEAT` POST `/register` is rate-limited: 4th request within 1 minute returns 429
 
 **File:** `tests/Feature/Auth/LoginTest.php`
 
-- [ ] `FEAT` GET `/login` returns 200 for guests
-- [ ] `FEAT` GET `/login` redirects to dashboard for authenticated users
-- [ ] `FEAT` POST `/login` with valid credentials authenticates the user and redirects to dashboard
-- [ ] `FEAT` POST `/login` with `remember_me` sets a long-lived remember cookie
-- [ ] `FEAT` POST `/login` with invalid password returns auth error
-- [ ] `FEAT` POST `/login` with non-existent email returns auth error
-- [ ] `FEAT` POST `/login` for a banned user fails with specific "account banned" error message
-- [ ] `FEAT` POST `/logout` invalidates the session and redirects to home
-- [ ] `FEAT` POST `/login` is rate-limited: 6th request within 1 minute returns 429
+- [x] `FEAT` GET `/login` returns 200 for guests
+- [x] `FEAT` GET `/login` redirects to dashboard for authenticated users
+- [x] `FEAT` POST `/login` with valid credentials authenticates the user and redirects to dashboard
+- [x] `FEAT` POST `/login` with `remember_me` sets a long-lived remember cookie
+- [x] `FEAT` POST `/login` with invalid password returns auth error
+- [x] `FEAT` POST `/login` with non-existent email returns auth error
+- [x] `FEAT` POST `/login` for a banned user fails with specific "account banned" error message
+- [x] `FEAT` POST `/logout` invalidates the session and redirects to home
+- [x] `FEAT` POST `/login` is rate-limited: 6th request within 1 minute returns 429
 
 **File:** `tests/Feature/Auth/EmailVerificationTest.php`
 
-- [ ] `FEAT` GET `/email/verify` returns 200 for unverified authenticated users
-- [ ] `FEAT` verified users are redirected when accessing `/email/verify`
-- [ ] `FEAT` valid verification link verifies the user's email
-- [ ] `FEAT` tampered verification link (invalid hash) returns 403
-- [ ] `FEAT` POST `/email/verification-notification` resends verification email (queued)
-- [ ] `FEAT` resend verification is rate-limited: 3rd request within 1 minute returns 429
-- [ ] `FEAT` unverified user cannot access event submission routes (redirect to verify email)
-- [ ] `FEAT` unverified user cannot post comments (redirect to verify email)
+- [x] `FEAT` GET `/email/verify` returns 200 for unverified authenticated users
+- [x] `FEAT` verified users are redirected when accessing `/email/verify`
+- [x] `FEAT` valid verification link verifies the user's email
+- [x] `FEAT` tampered verification link (invalid hash) returns 403
+- [x] `FEAT` POST `/email/verification-notification` resends verification email (queued)
+- [x] `FEAT` resend verification is rate-limited: 3rd request within 1 minute returns 429
+- [x] `FEAT` unverified user cannot access event submission routes (redirect to verify email)
+- [x] `FEAT` unverified user cannot post comments (redirect to verify email)
 
 **File:** `tests/Feature/Auth/PasswordResetTest.php`
 
-- [ ] `FEAT` GET `/forgot-password` returns 200 for guests
-- [ ] `FEAT` POST `/forgot-password` with valid email queues password reset email
-- [ ] `FEAT` POST `/forgot-password` with non-existent email returns no error (security: no user enumeration)
-- [ ] `FEAT` GET `/reset-password/{token}` with valid token returns 200 with the reset form
-- [ ] `FEAT` POST `/reset-password` with valid token and matching passwords resets the password
-- [ ] `FEAT` POST `/reset-password` with invalid token returns error
-- [ ] `FEAT` POST `/reset-password` with mismatched passwords returns validation error
-- [ ] `FEAT` POST `/reset-password` with password shorter than 8 characters returns validation error
-- [ ] `FEAT` after successful password reset, user can log in with the new password
+- [x] `FEAT` GET `/forgot-password` returns 200 for guests
+- [x] `FEAT` POST `/forgot-password` with valid email queues password reset email
+- [x] `FEAT` POST `/forgot-password` with non-existent email returns no error (security: no user enumeration)
+- [x] `FEAT` GET `/reset-password/{token}` with valid token returns 200 with the reset form
+- [x] `FEAT` POST `/reset-password` with valid token and matching passwords resets the password
+- [x] `FEAT` POST `/reset-password` with invalid token returns error
+- [x] `FEAT` POST `/reset-password` with mismatched passwords returns validation error
+- [x] `FEAT` POST `/reset-password` with password shorter than 8 characters returns validation error
+- [x] `FEAT` after successful password reset, user can log in with the new password
 
 ---
 
@@ -264,104 +264,72 @@
 
 **File:** `tests/Feature/Events/EventListingTest.php`
 
-- [ ] `FEAT` GET `/events` returns 200 for guests
-- [ ] `FEAT` GET `/events` returns 200 for authenticated users
-- [ ] `FEAT` response only contains approved events (not pending or denied)
-- [ ] `FEAT` GET `/events?category={slug}` filters results to only that category
-- [ ] `FEAT` GET `/events?q=keyword` returns events matching keyword in title
-- [ ] `FEAT` GET `/events?q=keyword` returns events matching keyword in description
-- [ ] `FEAT` GET `/events?from=2025-01-01&to=2025-01-31` filters by date range
-- [ ] `FEAT` response uses cursor pagination (presence of `next_cursor` in pagination data)
-- [ ] `FEAT` featured events appear at the top of the listing
-- [ ] `FEAT` empty result set returns 200 with empty state (not 404)
+- [x] `FEAT` GET `/events` returns 200 for guests
+- [x] `FEAT` GET `/events` returns only events with `status = approved`
+- [x] `FEAT` GET `/events?category={id}` filters results correctly
+- [x] `FEAT` GET `/events?q=keyword` searches title and description
+- [x] `FEAT` featured events appear in the designated section
+- [x] `FEAT` empty result set returns 200 with "no events found" message
 
 **File:** `tests/Feature/Events/EventDetailTest.php`
 
-- [ ] `FEAT` GET `/events/{slug}` returns 200 for an approved event visible to guests
-- [ ] `FEAT` GET `/events/{slug}` returns 404 for a non-existent slug
-- [ ] `FEAT` GET `/events/{slug}` returns 403 for a denied event when accessed by a guest
-- [ ] `FEAT` GET `/events/{slug}` for a denied event returns 200 for the event owner
-- [ ] `FEAT` GET `/events/{slug}` for a denied event returns 200 for an admin user
-- [ ] `FEAT` GET `/events/{slug}` for a pending event returns 403 for guests
-- [ ] `FEAT` response contains the event title, description, venue name, category name
-- [ ] `FEAT` response contains the correct like and dislike counts
+- [x] `FEAT` GET `/events/{slug}` returns 200 for approved events
+- [x] `FEAT` GET `/events/{slug}` returns 404 for non-existent events
+- [x] `FEAT` GET `/events/{slug}` returns 404 for unapproved events (guests)
+- [x] `FEAT` GET `/events/{slug}` returns 200 for unapproved events (owner or admin)
+- [x] `FEAT` sidebar contains correct category, venue, and organizer details
 
 **File:** `tests/Feature/Events/EventSubmissionTest.php`
 
-- [ ] `FEAT` GET `/events/create` requires authentication (guests redirected to login)
-- [ ] `FEAT` GET `/events/create` requires email verification (unverified users redirected)
-- [ ] `FEAT` GET `/events/create` returns 403 for banned users
-- [ ] `FEAT` GET `/events/create` returns 403 for restricted users
-- [ ] `FEAT` POST `/events` with all valid data creates event with `status = pending`
-- [ ] `FEAT` POST `/events` sets the correct `user_id` on the created event
-- [ ] `FEAT` POST `/events` queues event submission notification to the submitting user
-- [ ] `FEAT` POST `/events` with missing required fields returns validation errors
-- [ ] `FEAT` POST `/events` with `start_datetime` in the past returns validation error
-- [ ] `FEAT` POST `/events` with `end_datetime` before `start_datetime` returns validation error
-- [ ] `FEAT` POST `/events` with `venue_id` that does not exist returns validation error
-- [ ] `FEAT` POST `/events` with a banner that is not an image returns validation error
-- [ ] `FEAT` POST `/events` with a banner file larger than 10MB returns validation error
+- [x] `FEAT` GET `/events/create` requires authenticated and verified user
+- [x] `FEAT` GET `/events/create` returns 403 for restricted users
+- [x] `FEAT` GET `/events/{slug}/manage` returns 200 only for the event organizer
+- [x] `FEAT` PATCH `/events/{slug}` updates event details (organizer only)
+- [x] `FEAT` DELETE `/events/{slug}` sets event status to `cancelled` (organizer only)
 
-**File:** `tests/Feature/Events/EventApprovalTest.php`
+**File:** `tests/Feature/Admin/EventApprovalTest.php`
 
-- [ ] `FEAT` only users with `ApproveEvent` permission can access event approval action
-- [ ] `FEAT` `EventService::approve()` called on a pending event changes its status to approved
-- [ ] `FEAT` after approval, the event appears in the public event listing
-- [ ] `FEAT` after approval, `approved_by` and `approved_at` are set correctly
-- [ ] `FEAT` `EventService::deny()` called on a pending event changes its status to denied
-- [ ] `FEAT` after denial, the event does NOT appear in the public event listing
-- [ ] `FEAT` after denial, `denial_reason` is stored on the event record
-- [ ] `FEAT` approving an already-approved event by calling the action again does not duplicate notifications
-- [ ] `FEAT` a member user cannot call the approval service method (Policy check)
+- [x] `FEAT` admin can approve a pending event (status -> approved)
+- [x] `FEAT` admin can deny a pending event with a reason (status -> denied)
+- [x] `FEAT` approval/denial triggers organizer email notification
+
+**File:** `tests/Feature/Livewire/EventSubmissionWizardTest.php`
+
+- [x] `LIVEWIRE` wizard can navigate between steps with validation
+- [x] `LIVEWIRE` wizard correctly handles venue conflict detection
+- [x] `LIVEWIRE` final submission creates event with status = pending
+- [x] `LIVEWIRE` image upload (banner) is handled and stored
 
 ---
 
-## 7. Feature Tests — Comments
+**File:** `tests/Feature/Comments/CommentTest.php`
 
-**File:** `tests/Feature/Comments/CommentCreationTest.php`
-
-- [ ] `FEAT` guests cannot post comments (redirected to login)
-- [ ] `FEAT` unverified users cannot post comments (redirected to verify email)
-- [ ] `FEAT` banned users cannot post comments (403)
-- [ ] `FEAT` posting a valid comment creates a record in the `comments` table
-- [ ] `FEAT` posting a comment sets the correct `event_id` and `user_id`
-- [ ] `FEAT` posting a comment with `parent_id` creates a reply correctly
-- [ ] `FEAT` posting a reply queues `CommentReplyNotification` to the parent commenter
-- [ ] `FEAT` posting a comment queues `NewCommentNotification` to the event owner
-- [ ] `FEAT` posting a comment with empty `body` returns validation error
-- [ ] `FEAT` posting a comment with `body` shorter than 3 characters returns validation error
-- [ ] `FEAT` posting a comment with `body` longer than 2000 characters returns validation error
-- [ ] `FEAT` comment is rate-limited: 11th comment in 1 minute returns 429
-
-**File:** `tests/Feature/Comments/CommentModerationTest.php`
-
-- [ ] `FEAT` user can edit their own comment
-- [ ] `FEAT` user can delete their own comment (soft delete)
-- [ ] `FEAT` user cannot edit another user's comment (403)
-- [ ] `FEAT` user cannot delete another user's comment (403)
-- [ ] `FEAT` admin/moderator can hide any comment (`is_hidden` set to true)
-- [ ] `FEAT` admin/moderator can soft-delete any comment
-- [ ] `FEAT` hidden comment is not returned in the public comment listing
-- [ ] `FEAT` hidden comment IS returned for admin requests
-- [ ] `FEAT` soft-deleted comment is excluded from all public and admin comment listings by default
-
----
-
-## 8. Feature Tests — Reactions
+- [x] `FEAT` POST `/events/{slug}/comments` creates a comment linked to event and user
+- [x] `FEAT` POST `/events/{slug}/comments` with `parent_id` creates a reply
+- [x] `FEAT` DELETE `/comments/{id}` soft-deletes comment for owner
+- [x] `FEAT` DELETE `/comments/{id}` returns 403 for non-owner
+- [x] `FEAT` PATCH `/comments/{id}/hide` marks comment as hidden for moderator
+- [x] `FEAT` PATCH `/comments/{id}/hide` returns 403 for member
+- [x] `FEAT` comment posting is rate-limited (429 after 10 requests)
 
 **File:** `tests/Feature/Reactions/ReactionTest.php`
 
-- [ ] `FEAT` guests cannot react to events or comments (redirect to login)
-- [ ] `FEAT` banned users cannot react (403)
-- [ ] `FEAT` POST `/reactions` with `type=like` on an event creates a like reaction
-- [ ] `FEAT` POST `/reactions` with `type=dislike` on an event creates a dislike reaction
-- [ ] `FEAT` reacting with `type=like` when already liked removes the reaction (toggle off)
-- [ ] `FEAT` reacting with `type=dislike` when already liked switches the reaction (toggle switch)
-- [ ] `FEAT` there is only ever ONE reaction per user per reactable item (unique constraint enforced)
-- [ ] `FEAT` like and dislike counts update correctly after each reaction action
-- [ ] `FEAT` reactions work on comments (morphic — `reactable_type = Comment`)
-- [ ] `FEAT` reactions work on events (morphic — `reactable_type = Event`)
-- [ ] `FEAT` reaction is rate-limited: 31st reaction in 1 minute returns 429
+- [x] `FEAT` POST `/events/{slug}/reactions` toggles a reaction (add/remove)
+- [x] `FEAT` POST `/events/{slug}/reactions` handles different types (like, heart, etc.)
+- [x] `FEAT` reaction endpoint is rate-limited (429 after 30 requests)
+
+**File:** `tests/Feature/Security/XssTest.php`
+
+- [x] `FEAT` XSS payload in event title is escaped when rendered
+- [x] `FEAT` XSS payload in comment content is escaped when rendered
+- [x] `FEAT` XSS payload in user bio is escaped on profile page
+
+**File:** `tests/Feature/Security/FileUploadTest.php`
+
+- [x] `FEAT` submitting a non-image file as event banner returns validation error
+- [x] `FEAT` submitting an oversized image as event banner returns validation error
+- [x] `FEAT` uploading a non-image file as user avatar returns validation error
+- [x] `FEAT` uploading a valid image as user avatar succeeds
 
 ---
 

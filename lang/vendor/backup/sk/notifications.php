@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * Eventra (EMS)
+ *
+ * Copyright (C) 2026 VoxDroid
+ * Licensed under the GNU General Public License v3.0.
+ */
+
 return [
     'exception_message' => 'Správa výnimky: :message',
     'exception_trace' => 'Stopa výnimky: :trace',

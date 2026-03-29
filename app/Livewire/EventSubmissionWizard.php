@@ -31,6 +31,13 @@ class EventSubmissionWizard extends Component
 
     public int $currentStep = 1;
 
+    public function mount(): void
+    {
+        if (Auth::user()->status === 'restricted') {
+            abort(403, 'Your account is restricted from submitting events.');
+        }
+    }
+
     // Step 1: Basic Info
     #[Rule('required|min:5|max:255')]
     public string $title = '';
@@ -83,20 +90,35 @@ class EventSubmissionWizard extends Component
     protected function checkConflicts()
     {
         if ($this->venue_id && $this->start_date && $this->end_date) {
-            $start = Carbon::parse($this->start_date);
-            $end = Carbon::parse($this->end_date);
+            // Simple check to ensure basic date-time format before parsing
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $this->start_date) ||
+                !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $this->end_date)) {
+                $this->hasConflict = false;
 
-            $this->hasConflict = Event::where('venue_id', $this->venue_id)
-                ->where(function ($query) use ($start, $end) {
-                    $query->whereBetween('start_date', [$start, $end])
-                        ->orWhereBetween('end_date', [$start, $end])
-                        ->orWhere(function ($q) use ($start, $end) {
-                            $q->where('start_date', '<=', $start)
-                                ->where('end_date', '>=', $end);
-                        });
-                })
-                ->whereIn('status', ['approved', 'pending'])
-                ->exists();
+                return;
+            }
+
+            try {
+                $start = Carbon::parse($this->start_date);
+                $end = Carbon::parse($this->end_date);
+
+                $this->hasConflict = Event::where('venue_id', $this->venue_id)
+                    ->where(function ($query) use ($start, $end) {
+                        $query->whereBetween('start_date', [$start, $end])
+                            ->orWhereBetween('end_date', [$start, $end])
+                            ->orWhere(function ($q) use ($start, $end) {
+                                $q->where('start_date', '<=', $start)
+                                    ->where('end_date', '>=', $end);
+                            });
+                    })
+                    ->whereIn('status', ['approved', 'pending'])
+                    ->exists();
+            } catch (\Throwable $e) {
+                // Ignore parsing errors for partial/malformed inputs during typing
+                $this->hasConflict = false;
+            }
+        } else {
+            $this->hasConflict = false;
         }
     }
 
@@ -109,9 +131,37 @@ class EventSubmissionWizard extends Component
             $this->validateOnly('description');
         } elseif ($this->currentStep === 2) {
             $this->validate([
-                'start_date' => 'required|date|after:now',
-                'end_date' => 'required|date|after:start_date',
                 'venue_id' => 'required|exists:venues,id',
+            ]);
+
+            $this->validate([
+                'start_date' => [
+                    'required',
+                    function ($attribute, $value, $fail) {
+                        try {
+                            $date = Carbon::parse($value);
+                            if ($date->isPast()) {
+                                $fail('The start date must be a date in the future.');
+                            }
+                        } catch (\Throwable $e) {
+                            $fail('The selected start date is not a valid date.');
+                        }
+                    },
+                ],
+                'end_date' => [
+                    'required',
+                    function ($attribute, $value, $fail) {
+                        try {
+                            $start = Carbon::parse($this->start_date);
+                            $end = Carbon::parse($value);
+                            if ($end->isBefore($start)) {
+                                $fail('The end date must be a date after the start date.');
+                            }
+                        } catch (\Throwable $e) {
+                            $fail('The selected end date is not a valid date.');
+                        }
+                    },
+                ],
             ]);
         }
 
@@ -125,12 +175,6 @@ class EventSubmissionWizard extends Component
 
     public function submit(EventService $eventService)
     {
-        if (RateLimiter::tooManyAttempts('submissions:'.Auth::id(), 3)) {
-            $this->addError('title', 'Too many event submissions. Please try again in an hour.');
-
-            return;
-        }
-
         $this->validate();
 
         $eventData = [

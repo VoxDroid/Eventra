@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * Eventra (EMS)
+ *
+ * Copyright (C) 2026 VoxDroid
+ * Licensed under the GNU General Public License v3.0.
+ */
+
 return [
     'exception_message' => 'अपवाद संदेश: :message',
     'exception_trace' => 'अपवाद निशान: :trace',

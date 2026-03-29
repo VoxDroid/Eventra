@@ -39,7 +39,7 @@ class EventController extends Controller
             ->firstOrFail();
 
         // Check if event is approved, or if the user is the owner/admin
-        if ($event->status !== 'approved' && (!auth()->check() || (auth()->id() !== $event->user_id && !auth()->user()->hasRole('admin')))) {
+        if ($event->status !== 'approved' && (!auth()->check() || (auth()->id() !== $event->user_id && !auth()->user()->hasAnyRole(['admin', 'super_admin'])))) {
             abort(404);
         }
 

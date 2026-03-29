@@ -11,6 +11,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class RolesAndPermissionsSeeder extends Seeder
@@ -22,6 +23,10 @@ class RolesAndPermissionsSeeder extends Seeder
     {
         // Create basic roles
         $superAdmin = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+
+        // Ensure ManageSettings permission exists
+        Permission::firstOrCreate(['name' => 'ManageSettings', 'guard_name' => 'web']);
+        $superAdmin->givePermissionTo('ManageSettings');
         Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
         Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'web']);
         $organizer = Role::firstOrCreate(['name' => 'organizer', 'guard_name' => 'web']);

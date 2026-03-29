@@ -61,8 +61,8 @@ class EventSubmissionWizard extends Component
     public bool $hasConflict = false;
 
     // Step 3: Images & Capacity
-    #[Rule('nullable|integer|min:1')]
-    public ?int $max_attendees = null;
+    #[Rule('required|integer|min:0')]
+    public int $max_attendees = 0;
 
     #[Rule('nullable|image|max:10240')] // 10MB
     public $banner;

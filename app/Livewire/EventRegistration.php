@@ -40,9 +40,7 @@ class EventRegistration extends Component
         }
 
         if ($this->event->user_id === Auth::id()) {
-            $this->addError('registration', 'As an organizer, you are already the primary attendee.');
-
-            return;
+            abort(403, 'Organizers cannot register for their own events.');
         }
 
         $eventService = app(EventService::class);

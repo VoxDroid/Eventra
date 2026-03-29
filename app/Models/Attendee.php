@@ -25,6 +25,7 @@ class Attendee extends Model
         'user_id',
         'event_id',
         'status',
+        'reminder_sent_at',
     ];
 
     public function user(): BelongsTo

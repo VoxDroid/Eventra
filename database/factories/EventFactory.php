@@ -41,6 +41,9 @@ class EventFactory extends Factory
             'status' => $this->faker->randomElement(['pending', 'approved', 'denied', 'cancelled']),
             'reason' => null,
             'user_id' => User::factory(),
+            'approved_by' => null,
+            'approved_at' => fn (array $attributes) => $attributes['status'] === 'approved' ? now() : null,
+            'organization_id' => null,
         ];
     }
 

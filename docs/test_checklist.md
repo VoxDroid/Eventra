@@ -236,11 +236,11 @@
 
 **File:** `tests/Feature/Profile/PublicProfileTest.php`
 
-- [ ] `FEAT` GET `/users/{username}` returns 200 for any visitor (guests and authenticated)
-- [ ] `FEAT` GET `/users/{username}` for non-existent username returns 404
-- [ ] `FEAT` response contains the user's name, username, and bio
-- [ ] `FEAT` response lists the user's approved events (not pending or denied ones)
-- [ ] `FEAT` response does NOT expose the user's email address to guests
+- [x] `FEAT` GET `/users/{username}` returns 200 for any visitor (guests and authenticated)
+- [x] `FEAT` GET `/users/{username}` for non-existent username returns 404
+- [x] `FEAT` response contains the user's name, username, and bio
+- [x] `FEAT` response lists the user's approved events (not pending or denied ones)
+- [x] `FEAT` response does NOT expose the user's email address to guests
 
 **File:** `tests/Feature/Profile/EditProfileTest.php`
 
@@ -337,15 +337,15 @@
 
 **File:** `tests/Feature/Attendees/AttendeeTest.php`
 
-- [ ] `FEAT` guests cannot register for events (redirect to login)
-- [ ] `FEAT` authenticated user can register for an approved event
-- [ ] `FEAT` registering creates an `EventAttendee` record with `status = registered`
-- [ ] `FEAT` user can unregister from an event (record is deleted or set to `cancelled`)
-- [ ] `FEAT` registering for an event that has reached `max_attendees` returns an error
-- [ ] `FEAT` registering for an event with `max_attendees = null` always succeeds
-- [ ] `FEAT` user cannot register for the same event twice (unique constraint)
-- [ ] `FEAT` user cannot register for their own event (if business rule applies)
-- [ ] `FEAT` registering for a denied or cancelled event is not allowed
+- [x] `FEAT` guests cannot register for events (redirect to login)
+- [x] `FEAT` authenticated user can register for an approved event
+- [x] `FEAT` registering creates an `EventAttendee` record with `status = registered`
+- [x] `FEAT` user can unregister from an event (record is deleted or set to `cancelled`)
+- [x] `FEAT` registering for an event that has reached `max_attendees` returns an error
+- [x] `FEAT` registering for an event with `max_attendees = null` always succeeds
+- [x] `FEAT` user cannot register for the same event twice (unique constraint)
+- [x] `FEAT` user cannot register for their own event (if business rule applies)
+- [x] `FEAT` registering for a denied or cancelled event is not allowed
 
 ---
 
@@ -353,18 +353,18 @@
 
 **File:** `tests/Feature/Notifications/NotificationTest.php`
 
-- [ ] `FEAT` `EventApprovedNotification` is queued when an event is approved
-- [ ] `FEAT` `EventApprovedNotification` sends to the event organizer's email (via Mailpit/mail fake)
-- [ ] `FEAT` `EventApprovedNotification` is stored in the `notifications` DB table for the organizer
-- [ ] `FEAT` `EventDeniedNotification` is queued when an event is denied
-- [ ] `FEAT` `EventDeniedNotification` email contains the `denial_reason`
-- [ ] `FEAT` `NewCommentNotification` is queued when a comment is posted on a user's event
-- [ ] `FEAT` `CommentReplyNotification` is queued when a reply is posted on a user's comment
-- [ ] `FEAT` `EventReminderNotification` is queued for all attendees of an event starting in 24h
-- [ ] `FEAT` `UserBannedNotification` is queued when a user is banned
-- [ ] `FEAT` marking a notification as read sets `read_at` timestamp
-- [ ] `FEAT` marking all notifications as read sets `read_at` on all unread notifications for the user
-- [ ] `FEAT` self-notification is prevented (event owner commenting on their own event does NOT get NewCommentNotification)
+- [x] `FEAT` `EventApprovedNotification` is queued when an event is approved
+- [x] `FEAT` `EventApprovedNotification` sends to the event organizer's email (via Mailpit/mail fake)
+- [x] `FEAT` `EventApprovedNotification` is stored in the `notifications` DB table for the organizer
+- [x] `FEAT` `EventDeniedNotification` is queued when an event is denied
+- [x] `FEAT` `EventDeniedNotification` email contains the `denial_reason`
+- [x] `FEAT` `NewCommentNotification` is queued when a comment is posted on a user's event
+- [x] `FEAT` `CommentReplyNotification` is queued when a reply is posted on a user's comment
+- [x] `FEAT` `EventReminderNotification` is queued for all attendees of an event starting in 24h
+- [x] `FEAT` `UserBannedNotification` is queued when a user is banned
+- [x] `FEAT` marking a notification as read sets `read_at` timestamp
+- [x] `FEAT` marking all notifications as read sets `read_at` on all unread notifications for the user
+- [x] `FEAT` self-notification is prevented (event owner commenting on their own event does NOT get NewCommentNotification)
 
 ---
 
@@ -372,13 +372,13 @@
 
 **File:** `tests/Feature/Calendar/CalendarApiTest.php`
 
-- [ ] `FEAT` GET `/calendar` returns 200 for guests
-- [ ] `FEAT` GET `/calendar/events` returns JSON with the correct structure (id, title, start, end, color, url)
-- [ ] `FEAT` GET `/calendar/events?start=...&end=...` returns only events within the requested date range
-- [ ] `FEAT` GET `/calendar/events` response contains only `approved` events for guest users
-- [ ] `FEAT` GET `/calendar/events` for an authenticated user also includes their own `pending` events
-- [ ] `FEAT` each event in the JSON has a `color` property matching its category's color
-- [ ] `FEAT` each event in the JSON has a `url` property linking to the event detail page
+- [x] `FEAT` GET `/calendar` returns 200 for guests
+- [x] `FEAT` GET `/calendar/events` returns JSON with the correct structure (id, title, start, end, color, url)
+- [x] `FEAT` GET `/calendar/events?start=...&end=...` returns only events within the requested date range
+- [x] `FEAT` GET `/calendar/events` response contains only `approved` events for guest users
+- [x] `FEAT` GET `/calendar/events` for an authenticated user also includes their own `pending` events
+- [x] `FEAT` each event in the JSON has a `color` property matching its category's color
+- [x] `FEAT` each event in the JSON has a `url` property linking to the event detail page
 
 ---
 
@@ -492,17 +492,17 @@
 
 **File:** `tests/Feature/Security/XssTest.php`
 
-- [ ] `FEAT` submitting `<script>alert(1)</script>` as comment body — the stored body is the literal string (not executed) and is properly escaped in the view (check response HTML)
-- [ ] `FEAT` submitting XSS payload as event title — rendered safely in event cards and detail page
-- [ ] `FEAT` submitting XSS payload as username — rendered safely in profile and comments
+- [x] `FEAT` submitting `<script>alert(1)</script>` as comment body — the stored body is the literal string (not executed) and is properly escaped in the view (check response HTML)
+- [x] `FEAT` submitting XSS payload as event title — rendered safely in event cards and detail page
+- [x] `FEAT` submitting XSS payload as username — rendered safely in profile and comments
 
 **File:** `tests/Feature/Security/FileUploadTest.php`
 
-- [ ] `FEAT` uploading a `.php` file as event banner returns 422 (validation rejects non-image MIME)
-- [ ] `FEAT` uploading a `.exe` file as avatar returns 422
-- [ ] `FEAT` uploading a valid `.jpg` file succeeds (for both banner and avatar)
-- [ ] `FEAT` uploading a valid `.webp` file succeeds
-- [ ] `FEAT` uploaded file is stored in the non-public disk (not directly web-accessible at a guessable path)
+- [x] `FEAT` uploading a `.php` file as event banner returns 422 (validation rejects non-image MIME)
+- [x] `FEAT` uploading a `.exe` file as avatar returns 422
+- [x] `FEAT` uploading a valid `.jpg` file succeeds (for both banner and avatar)
+- [x] `FEAT` uploading a valid `.webp` file succeeds
+- [x] `FEAT` uploaded file is stored in the non-public disk (not directly web-accessible at a guessable path)
 
 ---
 
@@ -524,18 +524,18 @@
 
 **File:** `tests/Feature/Commands/SendEventRemindersTest.php`
 
-- [ ] `FEAT` running `php artisan app:send-event-reminders` dispatches notifications for all attendees of events starting within the next 24 hours
-- [ ] `FEAT` reminder notifications are NOT sent for events starting more than 24 hours away
-- [ ] `FEAT` reminder notifications are NOT sent for events that have already started
-- [ ] `FEAT` reminder notifications are NOT sent for cancelled events
-- [ ] `FEAT` each attendee receives exactly one reminder notification per command run
+- [x] `FEAT` running `php artisan app:send-event-reminders` dispatches notifications for all attendees of events starting within the next 24 hours
+- [x] `FEAT` reminder notifications are NOT sent for events starting more than 24 hours away
+- [x] `FEAT` reminder notifications are NOT sent for events that have already started
+- [x] `FEAT` reminder notifications are NOT sent for cancelled events
+- [x] `FEAT` each attendee receives exactly one reminder notification per command run
 
 **File:** `tests/Feature/Commands/CleanupExpiredEventsTest.php`
 
-- [ ] `FEAT` running `php artisan app:cleanup-expired-events` soft-deletes events whose `end_datetime` is more than 30 days ago
-- [ ] `FEAT` events ending fewer than 30 days ago are NOT soft-deleted
-- [ ] `FEAT` already soft-deleted events are not affected by the cleanup command
-- [ ] `FEAT` the command logs a count of how many events were cleaned up
+- [x] `FEAT` running `php artisan app:cleanup-expired-events` soft-deletes events whose `end_datetime` is more than 30 days ago
+- [x] `FEAT` events ending fewer than 30 days ago are NOT soft-deleted
+- [x] `FEAT` already soft-deleted events are not affected by the cleanup command
+- [x] `FEAT` the command logs a count of how many events were cleaned up
 
 ---
 

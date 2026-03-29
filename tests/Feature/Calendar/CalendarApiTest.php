@@ -96,3 +96,29 @@ test('calendar event url links correctly to event show page', function () {
         'url' => route('events.show', 'test-event-slug'),
     ]);
 });
+
+test('calendar view page returns 200', function () {
+    $response = $this->get('/calendar');
+
+    $response->assertStatus(200);
+});
+
+test('calendar events have correct hex color based on category', function () {
+    $category = Category::factory()->create(['color_code' => '#FF5733']);
+    $event = Event::factory()->create([
+        'status' => 'approved',
+        'category_id' => $category->id,
+        'start_date' => now()->addDay(),
+        'end_date' => now()->addDay()->addHour(),
+        'approved_at' => now(),
+    ]);
+
+    $start = now()->startOfDay();
+    $end = now()->addDays(7)->endOfDay();
+
+    $response = $this->getJson("/calendar/events?start={$start->toDateString()}&end={$end->toDateString()}");
+
+    $response->assertJsonFragment([
+        'color' => '#FF5733',
+    ]);
+});

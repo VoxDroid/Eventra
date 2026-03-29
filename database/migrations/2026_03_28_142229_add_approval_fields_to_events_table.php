@@ -20,8 +20,8 @@ return new class extends Migration
     {
         Schema::table('events', function (Blueprint $table) {
             if (!Schema::hasColumn('events', 'approved_by')) {
-                $table->foreignId('approved_by')->nullable()->constrained('users')->nullOnDelete();
-                $table->timestamp('approved_at')->nullable();
+                $table->foreignId('approved_by')->nullable()->default(null)->constrained('users')->nullOnDelete();
+                $table->timestamp('approved_at')->nullable()->default(null);
             }
         });
     }

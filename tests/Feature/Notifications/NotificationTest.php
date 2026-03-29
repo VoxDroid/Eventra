@@ -138,3 +138,33 @@ test('banning a user triggers UserBannedNotification', function () {
         return $notification->reason === 'Spamming';
     });
 });
+
+test('notifications are stored in the database', function () {
+    $user = User::factory()->create();
+    $event = Event::factory()->create();
+
+    $user->notify(new EventApprovedNotification($event));
+
+    $this->assertDatabaseHas('notifications', [
+        'notifiable_id' => $user->id,
+        'notifiable_type' => get_class($user),
+        'type' => EventApprovedNotification::class,
+    ]);
+});
+
+test('self-replying does not trigger notification', function () {
+    Notification::fake();
+    $user = User::factory()->create();
+    $event = Event::factory()->create(['status' => 'approved']);
+    $comment = Comment::factory()->create([
+        'event_id' => $event->id,
+        'user_id' => $user->id,
+    ]);
+
+    Livewire::actingAs($user)
+        ->test(EventComments::class, ['event' => $event])
+        ->set('replyContent', 'Replying to myself.')
+        ->call('postReply', $comment->id);
+
+    Notification::assertNothingSent();
+});

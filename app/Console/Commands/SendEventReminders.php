@@ -9,6 +9,10 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Attendee;
+use App\Models\Event;
+use App\Models\User;
+use App\Notifications\EventReminderNotification;
 use Illuminate\Console\Command;
 
 class SendEventReminders extends Command
@@ -32,6 +36,33 @@ class SendEventReminders extends Command
      */
     public function handle(): void
     {
-        //
+        $this->info('Finding upcoming events for reminders...');
+
+        $upcomingEvents = Event::where('status', 'approved')
+            ->whereBetween('start_date', [
+                now()->addHours(24)->subMinutes(30),
+                now()->addHours(24)->addMinutes(30),
+            ])->get();
+
+        $count = 0;
+
+        /** @var Event $event */
+        foreach ($upcomingEvents as $event) {
+            $attendees = $event->attendees()
+                ->where('status', 'registered')
+                ->whereNull('reminder_sent_at')
+                ->get();
+
+            /** @var Attendee $attendee */
+            foreach ($attendees as $attendee) {
+                /** @var User $user */
+                $user = $attendee->user;
+                $user->notify(new EventReminderNotification($event));
+                $attendee->update(['reminder_sent_at' => now()]);
+                $count++;
+            }
+        }
+
+        $this->info("Sent {$count} reminders.");
     }
 }

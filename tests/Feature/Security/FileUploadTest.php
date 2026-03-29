@@ -9,18 +9,21 @@
 
 use App\Livewire\EventSubmissionWizard;
 use App\Models\Category;
+use App\Models\Event;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 
 use function Pest\Laravel\actingAs;
 
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    Role::create(['name' => 'admin']);
     $this->user = User::factory()->create();
     $this->category = Category::factory()->create();
     $this->venue = Venue::factory()->create();
@@ -78,4 +81,33 @@ test('uploading a valid image as user avatar succeeds', function () {
     actingAs($this->user)->post(route('profile.avatar'), [
         'avatar' => $file,
     ])->assertRedirect();
+});
+test('uploading event banner stores it in the media collection', function () {
+    Storage::fake('public');
+    $file = UploadedFile::fake()->image('banner.jpg');
+
+    Livewire::actingAs($this->user)
+        ->test(EventSubmissionWizard::class)
+        ->set('title', 'Event with Image')
+        ->set('slug', 'event-with-image')
+        ->set('category_id', $this->category->id)
+        ->set('description', 'This is a very long description that should easily exceed the fifty characters requirement for the event submission wizard validation rules.')
+        ->call('nextStep')
+        ->set('venue_id', $this->venue->id)
+        ->set('start_date', now()->addDays(1)->format('Y-m-d\TH:i'))
+        ->set('end_date', now()->addDays(1)->addHours(2)->format('Y-m-d\TH:i'))
+        ->call('nextStep')
+        ->set('banner', $file)
+        ->call('nextStep')
+        ->call('submit')
+        ->assertHasNoErrors();
+
+    $event = Event::where('title', 'Event with Image')->first();
+    $this->assertNotNull($event, 'Event was not created - likely validation failed');
+    $this->assertCount(1, $event->getMedia('banner'));
+    $this->assertDatabaseHas('media', [
+        'model_type' => Event::class,
+        'model_id' => $event->id,
+        'collection_name' => 'banner',
+    ]);
 });

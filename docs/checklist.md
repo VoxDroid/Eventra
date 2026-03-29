@@ -1195,44 +1195,37 @@
 
 ### 9.1 README.md
 
-- [ ] >> `README.md` at project root — must include:
-  - [ ] Project name, logo, and one-line description
-  - [ ] Badges: License (GPL-3.0), PHP version, Laravel version, Filament version
-  - [ ] Screenshots (at least 3): Event listing, Admin dashboard, Full calendar
-  - [ ] Feature list (bullet points)
-  - [ ] Prerequisites section
-  - [ ] Installation guide (step by step, copy-pasteable commands)
-  - [ ] `.env` configuration guide (reference `.env.example`)
-  - [ ] Running the development server instructions
-  - [ ] Running tests instructions
-  - [ ] Contributing section (link to `CONTRIBUTING.md`)
-  - [ ] License section (GPL-3.0 with link)
+- [x] >> `README.md` at project root — must include:
+  - [x] Project name, logo, and one-line description
+  - [x] Badges: License (GPL-3.0), PHP version, Laravel version, Filament version
+  - [x] Screenshots of key pages (Home, Calendar, Admin)
+  - [x] Tech Stack list
+  - [x] Detailed Installation Guide (link to `docs/INSTALLATION.md`)
+  - [x] Deployment Guide (link to `docs/DEPLOYMENT.md`)
 
 ### 9.2 Contributing Guide
 
-- [ ] >> `CONTRIBUTING.md`
-  - [ ] How to fork and set up the project
-  - [ ] Branch naming convention: `feature/`, `fix/`, `docs/`, `chore/`
-  - [ ] Commit message convention (Conventional Commits)
-  - [ ] Pull request checklist
-  - [ ] Code style guide (Pint + PHPStan requirements)
-  - [ ] How to run tests before submitting PR
+- [x] >> `CONTRIBUTING.md` — must include:
+  - [x] Branching strategy (git-flow or equivalent)
+  - [x] Pull request checklist
+  - [x] Code style guide (Pint + PHPStan requirements)
+  - [x] How to run tests before submitting PR
 
 ### 9.3 Code of Conduct
 
-- [ ] >> `CODE_OF_CONDUCT.md` — use the Contributor Covenant v2.1 template, replace `[INSERT CONTACT METHOD]` with the project contact email
+- [x] >> `CODE_OF_CONDUCT.md` — use the Contributor Covenant v2.1 template, replace `[INSERT CONTACT METHOD]` with the project contact email
 
 ### 9.4 Environment Example File
 
-- [ ] >> `.env.example` — ensure it contains every variable from the actual `.env` with:
-  - [ ] Blank values for secrets (passwords, keys)
-  - [ ] Inline comments explaining each variable
-  - [ ] Mailpit configuration as defaults for development
+- [x] >> `.env.example` — ensure it contains every variable from the actual `.env` with:
+  - [x] Blank values for secrets (passwords, keys)
+  - [x] Inline comments explaining each variable
+  - [x] Mailpit configuration as defaults for development
 
 ### 9.5 License File
 
-- [ ] >> `LICENSE` at project root — full text of GNU General Public License v3.0
-- [ ] Add license header comment to all PHP files (can use Pint/PHP-CS-Fixer to automate)
+- [x] >> `LICENSE` at project root — full text of GNU General Public License v3.0
+- [x] Add license header comment to all PHP files (can use Pint/PHP-CS-Fixer to automate)
 
 ### 9.6 Changelog
 

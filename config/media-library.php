@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * Eventra (EMS)
+ *
+ * Copyright (C) 2026 VoxDroid
+ * Licensed under the GNU General Public License v3.0.
+ */
+
 use Spatie\ImageOptimizer\Optimizers\Avifenc;
 use Spatie\ImageOptimizer\Optimizers\Cwebp;
 use Spatie\ImageOptimizer\Optimizers\Gifsicle;

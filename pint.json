@@ -1,6 +1,11 @@
 {
     "preset": "laravel",
     "rules": {
+        "header_comment": {
+            "header": "Eventra (EMS)\n\nCopyright (C) 2026 VoxDroid\nLicensed under the GNU General Public License v3.0.",
+            "comment_type": "comment",
+            "separate": "both"
+        },
         "array_syntax": { "syntax": "short" },
         "no_unused_imports": true,
         "not_operator_with_successor_space": false,

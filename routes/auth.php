@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * Eventra (EMS)
+ *
+ * Copyright (C) 2026 VoxDroid
+ * Licensed under the GNU General Public License v3.0.
+ */
+
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;

@@ -1,6 +1,14 @@
 <?php
 
 declare(strict_types=1);
+
+/*
+ * Eventra (EMS)
+ *
+ * Copyright (C) 2026 VoxDroid
+ * Licensed under the GNU General Public License v3.0.
+ */
+
 use App\Models\User;
 use BezhanSalleh\FilamentShield\Resources\Roles\RoleResource;
 use Filament\Pages\Dashboard;

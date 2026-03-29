@@ -4,10 +4,6 @@
     </x-slot>
 
     <div class="max-w-4xl mx-auto px-4 py-8" x-data="{ currentStep: @entangle('currentStep') }">
-        {{-- Progress Bar --}}
-        ... (existing content) ...
-    </div>
-</x-app-layout>
     {{-- Progress Bar --}}
     <div class="mb-12">
         <div class="flex items-center justify-between relative">
@@ -284,3 +280,4 @@
         </div>
     </div>
 </div>
+</x-app-layout>

@@ -20,9 +20,9 @@ class EventStatusChangedNotification extends Notification implements ShouldQueue
     use Queueable;
 
     public function __construct(
-        protected Event $event,
-        protected string $status,
-        protected ?string $reason = null
+        public Event $event,
+        public string $status,
+        public ?string $reason = null
     ) {}
 
     public function via(object $notifiable): array

@@ -117,7 +117,7 @@ class EventsTable
                         ->action(fn ($record) => $record->update(['is_featured' => true]))
                         ->visible(fn ($record) => !$record->is_featured && $record->status === 'approved'),
                     Action::make('unfeature')
-                        ->icon('heroicon-o-star-slash')
+                        ->icon('heroicon-o-x-circle')
                         ->color('gray')
                         ->action(fn ($record) => $record->update(['is_featured' => false]))
                         ->visible(fn ($record) => $record->is_featured),

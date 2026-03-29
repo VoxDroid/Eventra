@@ -19,7 +19,7 @@ class CommentReplyNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(protected Comment $reply) {}
+    public function __construct(public Comment $reply) {}
 
     public function via(object $notifiable): array
     {

@@ -66,6 +66,7 @@ class Event extends Model implements HasMedia
         'start_date' => 'datetime',
         'end_date' => 'datetime',
         'capacity' => 'integer',
+        'is_featured' => 'boolean',
     ];
 
     protected static function booted(): void

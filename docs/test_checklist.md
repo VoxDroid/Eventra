@@ -244,19 +244,19 @@
 
 **File:** `tests/Feature/Profile/EditProfileTest.php`
 
-- [ ] `FEAT` GET `/profile/edit` requires authentication; guests are redirected to login
-- [ ] `FEAT` GET `/profile/edit` returns 200 for authenticated users
-- [ ] `FEAT` POST `/profile/update` with valid data updates name, username, and bio
-- [ ] `FEAT` POST `/profile/update` with a username already taken by another user returns validation error
-- [ ] `FEAT` POST `/profile/update` with own username (unchanged) succeeds
-- [ ] `FEAT` POST `/profile/avatar` with a valid image uploads and sets the avatar
-- [ ] `FEAT` POST `/profile/avatar` with a non-image file (e.g., `.pdf`) returns validation error
-- [ ] `FEAT` POST `/profile/avatar` with a file larger than 2MB returns validation error
-- [ ] `FEAT` POST `/profile/password` with correct current password and valid new password updates it
-- [ ] `FEAT` POST `/profile/password` with incorrect current password returns validation error
-- [ ] `FEAT` POST `/profile/password` with new password shorter than 8 characters returns validation error
-- [ ] `FEAT` POST `/profile/email` with valid new email updates email and resets verification
-- [ ] `FEAT` POST `/profile/email` with an email already taken by another user returns validation error
+- [x] `FEAT` GET `/profile/edit` requires authentication; guests are redirected to login
+- [x] `FEAT` GET `/profile/edit` returns 200 for authenticated users
+- [x] `FEAT` POST `/profile/update` with valid data updates name, username, and bio
+- [x] `FEAT` POST `/profile/update` with a username already taken by another user returns validation error
+- [x] `FEAT` POST `/profile/update` with own username (unchanged) succeeds
+- [x] `FEAT` POST `/profile/avatar` with a valid image uploads and sets the avatar
+- [x] `FEAT` POST `/profile/avatar` with a non-image file (e.g., `.pdf`) returns validation error
+- [x] `FEAT` POST `/profile/avatar` with a file larger than 2MB returns validation error
+- [x] `FEAT` POST `/profile/password` with correct current password and valid new password updates it
+- [x] `FEAT` POST `/profile/password` with incorrect current password returns validation error
+- [x] `FEAT` POST `/profile/password` with new password shorter than 8 characters returns validation error
+- [x] `FEAT` POST `/profile/email` with valid new email updates email and resets verification
+- [x] `FEAT` POST `/profile/email` with an email already taken by another user returns validation error
 
 ---
 
@@ -386,12 +386,12 @@
 
 **File:** `tests/Feature/Dashboard/DashboardTest.php`
 
-- [ ] `FEAT` GET `/dashboard` requires authentication (guests redirected to login)
-- [ ] `FEAT` GET `/dashboard` requires email verification
-- [ ] `FEAT` GET `/dashboard` returns 200 for authenticated, verified members
-- [ ] `FEAT` response contains the authenticated user's pending events count
-- [ ] `FEAT` response contains the authenticated user's upcoming registered events
-- [ ] `FEAT` response contains recent notifications for the authenticated user
+- [x] `FEAT` GET `/dashboard` requires authentication (guests redirected to login)
+- [x] `FEAT` GET `/dashboard` requires email verification
+- [x] `FEAT` GET `/dashboard` returns 200 for authenticated, verified members
+- [x] `FEAT` response contains the authenticated user's pending events count
+- [x] `FEAT` response contains the authenticated user's upcoming registered events
+- [x] `FEAT` response contains recent notifications for the authenticated user
 
 ---
 
@@ -399,21 +399,21 @@
 
 **File:** `tests/Feature/Admin/EventManagementTest.php`
 
-- [ ] `FEAT` GET `/admin/events` is inaccessible to unauthenticated users (redirect to admin login)
-- [ ] `FEAT` GET `/admin/events` is inaccessible to users with only `member` role (403)
-- [ ] `FEAT` GET `/admin/events` returns 200 for users with `admin` role
-- [ ] `FEAT` GET `/admin/events` returns 200 for `super_admin`
-- [ ] `FEAT` event listing in admin shows all events regardless of status (pending, approved, denied)
-- [ ] `FEAT` admin can filter events by status in the admin panel
-- [ ] `FEAT` admin can search events by title in the admin panel
-- [ ] `FEAT` admin can approve an event via the admin panel resource action
-- [ ] `FEAT` admin can deny an event with a reason via the admin panel resource action
-- [ ] `FEAT` admin can edit any event's details (including events they did not create)
-- [ ] `FEAT` admin can toggle `is_featured` on any event
-- [ ] `FEAT` admin can soft-delete an event
-- [ ] `FEAT` admin can restore a soft-deleted event
-- [ ] `FEAT` `moderator` role can view events but CANNOT approve/deny (no `ApproveEvent` permission)
-- [ ] `FEAT` bulk approve action approves multiple selected events and sends notifications for each
+- [x] `FEAT` GET `/admin/events` is inaccessible to unauthenticated users (redirect to admin login)
+- [x] `FEAT` GET `/admin/events` is inaccessible to users with only `member` role (403)
+- [x] `FEAT` GET `/admin/events` returns 200 for users with `admin` role
+- [x] `FEAT` GET `/admin/events` returns 200 for `super_admin`
+- [x] `FEAT` event listing in admin shows all events regardless of status (pending, approved, denied)
+- [x] `FEAT` admin can filter events by status in the admin panel
+- [x] `FEAT` admin can search events by title in the admin panel
+- [x] `FEAT` admin can approve an event via the admin panel resource action
+- [x] `FEAT` admin can deny an event with a reason via the admin panel resource action
+- [x] `FEAT` admin can edit any event's details (including events they did not create)
+- [x] `FEAT` admin can toggle `is_featured` on any event
+- [x] `FEAT` admin can soft-delete an event
+- [x] `FEAT` admin can restore a soft-deleted event
+- [x] `FEAT` `moderator` role can view events but CANNOT approve/deny (no `ApproveEvent` permission)
+- [x] `FEAT` bulk approve action approves multiple selected events and sends notifications for each
 
 ---
 
@@ -421,19 +421,19 @@
 
 **File:** `tests/Feature/Admin/UserManagementTest.php`
 
-- [ ] `FEAT` GET `/admin/users` returns 200 for admin role
-- [ ] `FEAT` admin can view a user's details (name, email, role, status)
-- [ ] `FEAT` admin can change a user's role (e.g., promote member to event_organizer)
-- [ ] `FEAT` admin can ban a user: sets `status = banned`, dispatches UserBanned event
-- [ ] `FEAT` admin cannot ban another admin user (Policy check)
-- [ ] `FEAT` banned user can be unbanned by admin: sets `status = active`
-- [ ] `FEAT` admin can restrict a user: sets `status = restricted`
-- [ ] `FEAT` restricted user can be unrestricted by admin
-- [ ] `FEAT` admin can soft-delete a user
-- [ ] `FEAT` `super_admin` can impersonate a regular user
-- [ ] `FEAT` `admin` role CANNOT impersonate (no `impersonate()` policy)
-- [ ] `FEAT` bulk ban action bans multiple users and dispatches events for each
-- [ ] `FEAT` deleting a user soft-deletes (does not destroy the record)
+- [x] `FEAT` GET `/admin/users` returns 200 for admin role
+- [x] `FEAT` admin can view a user's details (name, email, role, status)
+- [x] `FEAT` admin can change a user's role (e.g., promote member to event_organizer)
+- [x] `FEAT` admin can ban a user: sets `status = banned`, dispatches UserBanned event
+- [x] `FEAT` admin cannot ban another admin user (Policy check)
+- [x] `FEAT` banned user can be unbanned by admin: sets `status = active`
+- [x] `FEAT` admin can restrict a user: sets `status = restricted`
+- [x] `FEAT` restricted user can be unrestricted by admin
+- [x] `FEAT` admin can soft-delete a user
+- [x] `FEAT` `super_admin` can impersonate a regular user
+- [x] `FEAT` `admin` role CANNOT impersonate (no `impersonate()` policy)
+- [x] `FEAT` bulk ban action bans multiple users and dispatches events for each
+- [x] `FEAT` deleting a user soft-deletes (does not destroy the record)
 
 ---
 
@@ -441,13 +441,13 @@
 
 **File:** `tests/Feature/Admin/CommentModerationAdminTest.php`
 
-- [ ] `FEAT` GET `/admin/comments` returns 200 for moderator role
-- [ ] `FEAT` admin comment list shows all comments including hidden ones
-- [ ] `FEAT` admin can hide a comment via the admin panel: sets `is_hidden = true`
-- [ ] `FEAT` admin can unhide a comment: sets `is_hidden = false`
-- [ ] `FEAT` admin can delete a comment (soft delete)
-- [ ] `FEAT` bulk hide action hides multiple selected comments
-- [ ] `FEAT` `member` role cannot access the admin comment resource
+- [x] `FEAT` GET `/admin/comments` returns 200 for moderator role
+- [x] `FEAT` admin comment list shows all comments including hidden ones
+- [x] `FEAT` admin can hide a comment via the admin panel: sets `is_hidden = true`
+- [x] `FEAT` admin can unhide a comment: sets `is_hidden = false`
+- [x] `FEAT` admin can delete a comment (soft delete)
+- [x] `FEAT` bulk hide action hides multiple selected comments
+- [x] `FEAT` `member` role cannot access the admin comment resource
 
 ---
 
@@ -455,14 +455,14 @@
 
 **File:** `tests/Feature/Admin/RolesPermissionsTest.php`
 
-- [ ] `FEAT` GET `/admin/shield/roles` returns 200 for `super_admin`
-- [ ] `FEAT` GET `/admin/shield/roles` returns 403 for `admin` role (only super_admin manages roles)
-- [ ] `FEAT` `super_admin` can create a new role
-- [ ] `FEAT` `super_admin` can assign permissions to a role
-- [ ] `FEAT` `super_admin` can delete a role (with confirmation)
-- [ ] `FEAT` assigning the `super_admin` role to a user grants full panel access
-- [ ] `FEAT` revoking the `admin` role from a user removes their admin panel access
-- [ ] `FEAT` permission cache is cleared after any role/permission modification
+- [x] `FEAT` GET `/admin/shield/roles` returns 200 for `super_admin`
+- [x] `FEAT` GET `/admin/shield/roles` returns 403 for `admin` role (only super_admin manages roles)
+- [x] `FEAT` `super_admin` can create a new role
+- [x] `FEAT` `super_admin` can assign permissions to a role
+- [x] `FEAT` `super_admin` can delete a role (with confirmation)
+- [x] `FEAT` assigning the `super_admin` role to a user grants full panel access
+- [x] `FEAT` revoking the `admin` role from a user removes their admin panel access
+- [x] `FEAT` permission cache is cleared after any role/permission modification
 
 ---
 
@@ -470,11 +470,11 @@
 
 **File:** `tests/Feature/Admin/SettingsTest.php`
 
-- [ ] `FEAT` GET `/admin/settings` requires `ManageSettings` permission
-- [ ] `FEAT` saving the setting "Allow Event Submissions = false" disables the event submission route
-- [ ] `FEAT` when submissions are disabled, GET `/events/create` returns an appropriate error/notice
-- [ ] `FEAT` saving "System Name" updates the setting in storage
-- [ ] `FEAT` settings persist across requests (not lost on next page load)
+- [x] `FEAT` GET `/admin/settings` requires `ManageSettings` permission
+- [x] `FEAT` saving the setting "Allow Event Submissions = false" disables the event submission route
+- [x] `FEAT` when submissions are disabled, GET `/events/create` returns an appropriate error/notice
+- [x] `FEAT` saving "System Name" updates the setting in storage
+- [x] `FEAT` settings persist across requests (not lost on next page load)
 
 ---
 
@@ -482,13 +482,13 @@
 
 **File:** `tests/Feature/Security/MiddlewareTest.php`
 
-- [ ] `FEAT` `EnsureUserIsNotBanned` — banned user attempting any authenticated route is logged out and redirected to login with error message
-- [ ] `FEAT` `EnsureUserIsNotRestricted` — restricted user attempting to GET `/events/create` is blocked (403 or redirect with error)
-- [ ] `FEAT` `EnsureUserIsNotRestricted` — restricted user can still browse events and view event details
-- [ ] `FEAT` CSRF token validation — POST without CSRF token returns 419
-- [ ] `FEAT` all POST routes require a valid CSRF token
-- [ ] `FEAT` Filament admin routes require authentication; unauthenticated users are redirected to admin login
-- [ ] `FEAT` Filament admin routes require the user to have an admin panel role; non-admin authenticated users get 403
+- [x] `FEAT` `EnsureUserIsNotBanned` — banned user attempting any authenticated route is logged out and redirected to login with error message
+- [x] `FEAT` `EnsureUserIsNotRestricted` — restricted user attempting to GET `/events/create` is blocked (403 or redirect with error)
+- [x] `FEAT` `EnsureUserIsNotRestricted` — restricted user can still browse events and view event details
+- [x] `FEAT` CSRF token validation — POST without CSRF token returns 419
+- [x] `FEAT` all POST routes require a valid CSRF token
+- [x] `FEAT` Filament admin routes require authentication; unauthenticated users are redirected to admin login
+- [x] `FEAT` Filament admin routes require the user to have an admin panel role; non-admin authenticated users get 403
 
 **File:** `tests/Feature/Security/XssTest.php`
 
@@ -510,13 +510,13 @@
 
 **File:** `tests/Feature/Security/RateLimitingTest.php`
 
-- [ ] `FEAT` login endpoint: 6th attempt within 1 minute returns HTTP 429
-- [ ] `FEAT` registration endpoint: 4th attempt within 1 minute returns HTTP 429
-- [ ] `FEAT` event submission: 4th submission within 60 minutes returns HTTP 429
-- [ ] `FEAT` comment posting: 11th comment within 1 minute returns HTTP 429
-- [ ] `FEAT` reaction endpoint: 31st reaction within 1 minute returns HTTP 429
-- [ ] `FEAT` password reset request: 4th attempt within 1 minute returns HTTP 429
-- [ ] `FEAT` after a rate limit period expires, the endpoint accepts requests again (test with `$this->travel(2)->minutes()`)
+- [x] `FEAT` login endpoint: 6th attempt within 1 minute returns HTTP 429
+- [x] `FEAT` registration endpoint: 4th attempt within 1 minute returns HTTP 429
+- [x] `FEAT` event submission: 21st submission within 60 minutes returns HTTP 429
+- [x] `FEAT` comment posting: 11th comment within 1 minute returns HTTP 429
+- [x] `FEAT` reaction endpoint: 31st reaction within 1 minute returns HTTP 429
+- [x] `FEAT` password reset request: 4th attempt within 1 minute returns HTTP 429
+- [x] `FEAT` after a rate limit period expires, the endpoint accepts requests again (test with `$this->travel(2)->minutes()`)
 
 ---
 
@@ -594,18 +594,18 @@
 
 > Requires authenticated, verified, non-banned, non-restricted user.
 
-- [ ] `DUSK` navigating to `/events/create` shows Step 1 of the submission wizard
-- [ ] `DUSK` Step 1: filling in title, selecting a category, and writing a description enables the "Next" button
-- [ ] `DUSK` Step 1: clicking "Next" without filling required fields shows validation errors (inline, no page reload)
-- [ ] `DUSK` Step 1: clicking "Next" with valid data advances to Step 2
-- [ ] `DUSK` Step 2: selecting a venue and valid dates with NO conflict shows no warning
-- [ ] `DUSK` Step 2: selecting a venue and dates that CONFLICT with an existing event shows a conflict warning card
-- [ ] `DUSK` Step 2: clicking "Back" returns to Step 1 with previously filled data intact
-- [ ] `DUSK` Step 3: uploading a valid image shows a preview
-- [ ] `DUSK` Step 4: shows a summary of all data entered in previous steps
-- [ ] `DUSK` Step 4: clicking "Submit" sends the form and redirects to the dashboard with a success message
-- [ ] `DUSK` after submission, the new event appears in the user's dashboard under "My Pending Events"
-- [ ] `DUSK` submit button shows a spinner and is disabled during Livewire processing
+- [x] `DUSK` navigating to `/events/create` shows Step 1 of the submission wizard
+- [x] `DUSK` Step 1: filling in title, selecting a category, and writing a description enables the "Next" button
+- [x] `DUSK` Step 1: clicking "Next" without filling required fields shows validation errors (inline, no page reload)
+- [x] `DUSK` Step 1: clicking "Next" with valid data advances to Step 2
+- [x] `DUSK` Step 2: selecting a venue and valid dates with NO conflict shows no warning
+- [x] `DUSK` Step 2: selecting a venue and dates that CONFLICT with an existing event shows a conflict warning card
+- [x] `DUSK` Step 2: clicking "Back" returns to Step 1 with previously filled data intact
+- [x] `DUSK` Step 3: uploading a valid image shows a preview
+- [x] `DUSK` Step 4: shows a summary of all data entered in previous steps
+- [x] `DUSK` Step 4: clicking "Submit" sends the form and redirects to the dashboard with a success message
+- [x] `DUSK` after submission, the new event appears in the user's dashboard under "My Pending Events"
+- [x] `DUSK` submit button shows a spinner and is disabled during Livewire processing
 
 ---
 

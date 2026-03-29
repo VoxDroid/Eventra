@@ -10,6 +10,7 @@
 namespace App\Listeners;
 
 use App\Events\UserBanned;
+use App\Notifications\UserBannedNotification;
 use Illuminate\Support\Facades\DB;
 
 class HandleBannedUser
@@ -21,6 +22,9 @@ class HandleBannedUser
     {
         // Clear user sessions
         DB::table('sessions')->where('user_id', $event->user->id)->delete();
+
+        // Notify User
+        $event->user->notify(new UserBannedNotification($event->reason));
 
         // Additional cleanup like cancelling pending events can be added here
     }

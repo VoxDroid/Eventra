@@ -35,6 +35,16 @@ class EventRegistration extends Component
             return $this->redirect('/login');
         }
 
+        if ($this->event->status !== 'approved') {
+            abort(403, 'This event is not available for registration.');
+        }
+
+        if ($this->event->user_id === Auth::id()) {
+            $this->addError('registration', 'As an organizer, you are already the primary attendee.');
+
+            return;
+        }
+
         $eventService = app(EventService::class);
         if ($eventService->isFull($this->event)) {
             $this->addError('registration', 'This event is already full.');
@@ -42,14 +52,17 @@ class EventRegistration extends Component
             return;
         }
 
-        Attendee::create([
+        $attendee = Attendee::firstOrCreate([
             'event_id' => $this->event->id,
             'user_id' => Auth::id(),
+        ], [
             'status' => 'registered',
         ]);
 
-        // Notify User
-        Auth::user()->notify(new EventRegisteredNotification($this->event));
+        if ($attendee->wasRecentlyCreated) {
+            // Notify User
+            Auth::user()->notify(new EventRegisteredNotification($this->event));
+        }
 
         $this->updateStatus();
         session()->flash('registration-status', 'You have successfully registered for this event!');

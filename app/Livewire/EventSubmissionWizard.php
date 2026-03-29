@@ -175,6 +175,13 @@ class EventSubmissionWizard extends Component
 
     public function submit(EventService $eventService)
     {
+        if (RateLimiter::tooManyAttempts('submissions:'.Auth::id(), 20)) {
+            $seconds = RateLimiter::availableIn('submissions:'.Auth::id());
+            $this->addError('title', 'Too many event submissions. Please try again in '.ceil($seconds / 60).' minutes.');
+
+            return;
+        }
+
         $this->validate();
 
         $eventData = [

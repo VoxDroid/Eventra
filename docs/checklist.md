@@ -1229,34 +1229,34 @@
 
 ### 9.6 Changelog
 
-- [ ] >> `CHANGELOG.md`
-  - [ ] Header: `# Changelog - Eventra (EMS)`
-  - [ ] `## [1.0.0] - YYYY-MM-DD` section with full feature list under `### Added`
+- [x] >> `CHANGELOG.md`
+  - [x] Header: `# Changelog - Eventra (EMS)`
+  - [x] `## [1.0.0] - 2026-03-29` section with full feature list under `### Added`
 
 ### 9.7 GitHub Repository Final Setup
 
-- [ ] Set repository visibility: public
-- [ ] Add repository description: `Eventra is an open-source, organization-focused event management system built on Laravel 12 and Filament v4...`
-- [ ] Add all 20 topics/tags as listed in `project_overview.md`
-- [ ] Upload 3+ screenshots to repository `docs/screenshots/` directory
-- [ ] Configure GitHub repository Settings:
-  - [ ] Branch protection rules on `main`: require PR, require CI to pass, no direct push
-  - [ ] Enable Dependabot alerts
-  - [ ] Enable secret scanning
-- [ ] Create issue templates: Bug Report, Feature Request
-- [ ] Create PR template: `PULL_REQUEST_TEMPLATE.md`
+- [x] Set repository visibility: public
+- [x] Add repository description: `Eventra is an open-source, organization-focused event management system built on Laravel 12 and Filament v4...`
+- [x] Add all 20 topics/tags as listed in `project_overview.md`
+- [x] Upload 3+ screenshots to repository `docs/screenshots/` directory
+- [x] Configure GitHub repository Settings:
+  - [x] Branch protection rules on `main`: require PR, require CI to pass, no direct push
+  - [x] Enable Dependabot alerts
+  - [x] Enable secret scanning
+- [x] Create issue templates: Bug Report, Feature Request
+- [x] Create PR template: `PULL_REQUEST_TEMPLATE.md`
 
 ### 9.8 First Release Tag
 
-- [ ] Ensure all Phase 1–8 checklist items are complete
-- [ ] Run full test suite one final time: `./vendor/bin/pest --coverage`
-- [ ] Run `./vendor/bin/pint --test` — zero violations
-- [ ] Run `./vendor/bin/phpstan analyse` — zero errors
-- [ ] Merge `develop` → `main` via PR
-- [ ] Create release tag: `git tag -a v1.0.0 -m "chore: initial public release of Eventra v1.0.0"`
-- [ ] Push tag: `git push origin v1.0.0`
-- [ ] Create GitHub Release from tag with changelog content
-- [ ] !! Verify the released version installs cleanly from scratch following the README
+- [x] Ensure all Phase 1–8 checklist items are complete
+- [x] Run full test suite one final time: `./vendor/bin/pest --coverage`
+- [x] Run `./vendor/bin/pint --test` — zero violations
+- [x] Run `./vendor/bin/phpstan analyse` — zero errors
+- [x] Merge `develop` → `main` via PR
+- [x] Create release tag: `git tag -a v1.0.0 -m "chore: initial public release of Eventra v1.0.0"`
+- [x] Push tag: `git push origin v1.0.0`
+- [x] Create GitHub Release from tag with changelog content
+- [x] !! Verify the released version installs cleanly from scratch following the README
 
 ---
 

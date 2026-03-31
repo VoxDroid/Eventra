@@ -73,3 +73,10 @@ Route::get('/events/{event:slug}', [EventController::class, 'show'])->name('even
 Route::impersonate();
 
 require __DIR__.'/auth.php';
+
+// Test-only routes (only enabled in testing environment)
+if (app()->environment('testing')) {
+    Route::get('/__test/403', function () {
+        abort(403);
+    });
+}

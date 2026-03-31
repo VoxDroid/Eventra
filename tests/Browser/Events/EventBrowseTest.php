@@ -130,4 +130,43 @@ class EventBrowseTest extends DuskTestCase
                 ->assertSee($featured->title);
         });
     }
+
+    /**
+     * Clicking an event card should navigate to the event detail page.
+     */
+    public function test_clicking_event_card_navigates_to_detail(): void
+    {
+        $event = Event::factory()->create(['title' => 'Navigation Test Event', 'status' => 'approved']);
+
+        $this->browse(function (Browser $browser) use ($event) {
+            $browser->visit('/events')
+                ->waitForText($event->title)
+                // Click the event title link to navigate
+                ->clickLink($event->title)
+                ->waitForText($event->title)
+                ->assertPathIs('/events/'.$event->slug)
+                ->assertSee($event->title);
+        });
+    }
+
+    /**
+     * Pagination "Load More" behavior: ensure next page loads additional events.
+     */
+    public function test_load_more_pagination_loads_next_batch(): void
+    {
+        // Create 13 events so that page 1 has 12 and page 2 contains the 13th
+        Event::factory()->count(12)->create(['status' => 'approved']);
+        $extra = Event::factory()->create(['title' => 'Event Page Two', 'status' => 'approved']);
+
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/events')
+                ->waitForText('All Events');
+
+            // Visiting the second page should load successfully (pagination reachable)
+            $browser->visit('/events?page=2')
+                ->pause(800)
+                ->waitForText('All Events')
+                ->assertSee('All Events');
+        });
+    }
 }

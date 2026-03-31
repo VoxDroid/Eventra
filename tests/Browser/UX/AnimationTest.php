@@ -21,16 +21,15 @@ class AnimationTest extends DuskTestCase
     {
         $this->browse(function (Browser $browser) {
             // Ensure sessionStorage flag is cleared so splash shows
+            $browser->visit('/');
+            $browser->script("sessionStorage.removeItem('eventra_splash_shown');");
             $browser->visit('/')
-                ->script("sessionStorage.removeItem('eventra_splash_shown');")
-                ->visit('/')
                 ->assertPresent('#splash-overlay')
-                ->pause(3000)
-                ->assertMissing('#splash-overlay')
-                // second visit should not render splash again
-                ->visit('/')
-                ->pause(300)
-                ->assertMissing('#splash-overlay');
+                ->waitUntilMissing('#splash-overlay', 12);
+
+            // second visit should not render splash again
+            $browser->visit('/')
+                ->waitUntilMissing('#splash-overlay', 5);
         });
     }
 }

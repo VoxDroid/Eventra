@@ -9,6 +9,7 @@
 
 namespace Tests\Browser\Events;
 
+use App\Models\Comment;
 use App\Models\Event;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
@@ -82,6 +83,42 @@ class EventDetailTest extends DuskTestCase
                 ->scrollTo('@guest-login-to-register')
                 ->pause(1000)
                 ->assertSee('SIGN IN TO REGISTER');
+        });
+    }
+
+    public function test_like_toggle_and_comment_section_loads(): void
+    {
+        $event = Event::factory()->create(['status' => 'approved']);
+        $user = User::factory()->create();
+
+        // Create a comment so the comment section has content
+        $comment = Comment::factory()->create([
+            'event_id' => $event->id,
+            'user_id' => $user->id,
+            'content' => 'Detail page comment',
+        ]);
+
+        $this->browse(function (Browser $browser) use ($event, $user, $comment) {
+            $browser->loginAs($user)
+                ->visit(route('events.show', $event))
+                ->waitFor('@reaction-like')
+                // Toggle like on
+                ->script("document.querySelector('[dusk=\\\"reaction-like\\\"]').click();");
+
+            $browser->pause(800)
+                ->waitFor('@reaction-count-like', 5)
+                ->assertSeeIn('@reaction-count-like', '1');
+
+            // Toggle like off
+            $browser->script("document.querySelector('[dusk=\\\"reaction-like\\\"]').click();");
+
+            $browser->pause(800)
+                ->waitUntilMissing('@reaction-count-like', 5);
+
+            // Comment section loads and displays the comment
+            $browser->visit(route('events.show', $event))
+                ->waitFor("#comment-{$comment->id}")
+                ->assertSee('Detail page comment');
         });
     }
 }

@@ -30,9 +30,11 @@ class ErrorPagesTest extends DuskTestCase
     public function test_419_page_shows_custom_page_on_csrf_failure(): void
     {
         $this->browse(function (Browser $browser) {
-            $browser->visit('/')
-                ->script("(async function(){ try{ const res = await fetch('/profile/update', { method: 'PATCH', credentials: 'same-origin' }); const text = await res.text(); window.__lastFetchStatus = res.status; window.__lastFetchBody = text; } catch(e){ window.__lastFetchStatus = 0; window.__lastFetchBody = e.toString(); } })();")
-                ->pause(800);
+            $browser->visit('/');
+
+            $browser->script("(async function(){ try{ const res = await fetch('/profile/update', { method: 'PATCH', credentials: 'same-origin' }); const text = await res.text(); window.__lastFetchStatus = res.status; window.__lastFetchBody = text; } catch(e){ window.__lastFetchStatus = 0; window.__lastFetchBody = e.toString(); } })();");
+
+            $browser->pause(800);
 
             $status = $browser->script('return window.__lastFetchStatus;');
             $body = $browser->script('return window.__lastFetchBody || "";');

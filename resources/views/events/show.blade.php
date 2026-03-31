@@ -110,7 +110,7 @@
                         @auth
                             <livewire:event-registration :event="$event" />
                         @else
-                            <a href="{{ route('login') }}" class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-500/20 transition-all uppercase tracking-widest text-sm">
+                            <a href="{{ route('login') }}" dusk="guest-login-to-register" class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-500/20 transition-all uppercase tracking-widest text-sm">
                                 Sign In to Register
                             </a>
                         @endauth

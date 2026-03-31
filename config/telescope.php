@@ -7,6 +7,7 @@
  * Licensed under the GNU General Public License v3.0.
  */
 
+use Illuminate\Support\Str;
 use Laravel\Telescope\Http\Middleware\Authorize;
 use Laravel\Telescope\Watchers;
 
@@ -23,7 +24,7 @@ return [
     |
     */
 
-    'enabled' => env('TELESCOPE_ENABLED', true),
+    'enabled' => env('TELESCOPE_ENABLED', true) && !(Str::contains(env('APP_ENV', 'production'), 'dusk')),
 
     /*
     |--------------------------------------------------------------------------

@@ -30,7 +30,7 @@ class ReactionFactory extends Factory
             'user_id' => User::factory(),
             'target_id' => Event::factory(),
             'target_type' => Event::class,
-            'type' => $this->faker->randomElement(['like', 'heart', 'celebrate']),
+            'type' => $this->faker->randomElement(['like', 'love', 'heart', 'fire', 'clap']),
         ];
     }
 }

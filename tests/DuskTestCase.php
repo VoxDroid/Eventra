@@ -44,6 +44,55 @@ abstract class DuskTestCase extends BaseTestCase
             '--headless=new',
         ]))->all());
 
+        // Prefer an explicit DUSK_CHROME_BINARY env var, otherwise try Puppeteer's
+        // downloaded Chromium in the user's cache or the node_modules folder.
+        $chromeBinary = $_ENV['DUSK_CHROME_BINARY'] ?? env('DUSK_CHROME_BINARY') ?? null;
+
+        if (!$chromeBinary) {
+            $home = $_SERVER['HOME'] ?? getenv('HOME');
+
+            // Puppeteer cache location: choose the newest Chromium binary available.
+            $candidates = [];
+            if ($home) {
+                $dirs = glob($home.'/.cache/puppeteer/chrome/*', GLOB_ONLYDIR) ?: [];
+                foreach ($dirs as $dir) {
+                    // common layout: .../chrome/linux-<version>/chrome-linux*/chrome
+                    $paths = glob($dir.DIRECTORY_SEPARATOR.'chrome-linux*'.DIRECTORY_SEPARATOR.'chrome') ?: glob($dir.DIRECTORY_SEPARATOR.'chrome'.DIRECTORY_SEPARATOR.'chrome') ?: [];
+                    foreach ($paths as $p) {
+                        $candidates[$dir] = $p;
+                    }
+                }
+            }
+
+            // Fallback to node_modules (if Puppeteer used local install)
+            if (empty($candidates)) {
+                $dirs = glob(base_path('node_modules/puppeteer/.local-chromium/*'), GLOB_ONLYDIR) ?: [];
+                foreach ($dirs as $dir) {
+                    $paths = glob($dir.DIRECTORY_SEPARATOR.'chrome-linux*'.DIRECTORY_SEPARATOR.'chrome') ?: glob($dir.DIRECTORY_SEPARATOR.'chrome'.DIRECTORY_SEPARATOR.'chrome') ?: [];
+                    foreach ($paths as $p) {
+                        $candidates[$dir] = $p;
+                    }
+                }
+            }
+
+            if (!empty($candidates)) {
+                // Sort candidates by directory name (version-like), prefer highest
+                uksort($candidates, function ($a, $b) {
+                    // Extract numeric part from dirname, e.g. linux-146.0.7680.153
+                    $va = preg_replace('/^.*?(\d[\d\.]*).*$/', '$1', basename($a));
+                    $vb = preg_replace('/^.*?(\d[\d\.]*).*$/', '$1', basename($b));
+
+                    return version_compare($vb, $va);
+                });
+
+                $chromeBinary = reset($candidates);
+            }
+        }
+
+        if ($chromeBinary && file_exists($chromeBinary)) {
+            $options->setBinary($chromeBinary);
+        }
+
         return RemoteWebDriver::create(
             config('dusk.driver_url', 'http://localhost:9515'),
             DesiredCapabilities::chrome()->setCapability(

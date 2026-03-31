@@ -21,6 +21,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Telescope\Telescope;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +35,11 @@ class AppServiceProvider extends ServiceProvider
             $loader = AliasLoader::getInstance();
             $loader->alias('SEOTools', SEOTools::class);
         });
+
+        // Conditionally register Telescope for non-test environments
+        if (!$this->app->environment('dusk', 'dusk.local', 'testing')) {
+            $this->app->register(TelescopeServiceProvider::class);
+        }
     }
 
     /**
@@ -41,17 +47,23 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('dusk', 'dusk.local', 'testing')) {
+            if (class_exists(Telescope::class)) {
+                Telescope::stopRecording();
+            }
+        }
+
         Paginator::defaultView('components.pagination');
 
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('login', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(5)->by($request->ip()));
 
-        RateLimiter::for('registration', fn (Request $request) => Limit::perMinute(3)->by($request->ip()));
+        RateLimiter::for('registration', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(3)->by($request->ip()));
 
-        RateLimiter::for('submissions', fn (Request $request) => Limit::perHour(20)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('submissions', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perHour(20)->by($request->user()?->id ?: $request->ip()));
 
-        RateLimiter::for('comments', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('comments', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
 
-        RateLimiter::for('reactions', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('reactions', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
 
         Schema::defaultStringLength(191);
         Event::observe(EventObserver::class);

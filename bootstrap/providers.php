@@ -16,5 +16,5 @@ return [
     AppServiceProvider::class,
     AdminPanelProvider::class,
     HorizonServiceProvider::class,
-    TelescopeServiceProvider::class,
+    ...(env('TELESCOPE_ENABLED', true) ? [TelescopeServiceProvider::class] : []),
 ];

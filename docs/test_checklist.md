@@ -543,21 +543,21 @@
 
 **File:** `tests/Browser/Auth/LoginTest.php`
 
-- [ ] `DUSK` user can see the login form at `/login`
-- [ ] `DUSK` user fills in valid credentials and is redirected to the dashboard
-- [ ] `DUSK` user sees an error message when submitting invalid credentials
-- [ ] `DUSK` "Remember Me" checkbox is present and functional
-- [ ] `DUSK` clicking "Forgot Password?" navigates to the forgot password page
-- [ ] `DUSK` clicking "Register" link navigates to the registration page
+- [x] `DUSK` user can see the login form at `/login`
+- [x] `DUSK` user fills in valid credentials and is redirected to the dashboard (home)
+- [x] `DUSK` user sees an error message when submitting invalid credentials
+- [x] `DUSK` "Remember Me" checkbox is present and functional
+- [x] `DUSK` clicking "Forgot Password?" navigates to the forgot password page
+- [x] `DUSK` clicking "Register" link navigates to the registration page
 
 **File:** `tests/Browser/Auth/RegistrationTest.php`
 
-- [ ] `DUSK` user can see the registration form at `/register`
-- [ ] `DUSK` user fills in valid registration data and sees a success / email verification notice
-- [ ] `DUSK` submitting the form with empty fields shows validation error messages (inline)
-- [ ] `DUSK` submitting with mismatched passwords shows a password confirmation error
-- [ ] `DUSK` submitting with a duplicate email shows a validation error on the email field
-- [ ] `DUSK` submit button shows a loading state during form submission
+- [x] `DUSK` user can see the registration form at `/register`
+- [x] `DUSK` user fills in valid registration data and sees a success / email verification notice (home redirect)
+- [x] `DUSK` submitting the form with empty fields shows validation error messages (inline)
+- [x] `DUSK` submitting with mismatched passwords shows a password confirmation error
+- [x] `DUSK` submitting with a duplicate email shows a validation error on the email field
+- [x] `DUSK` submit button shows a loading state (GSAP animation/disabled) during form submission
 
 ---
 

@@ -23,21 +23,9 @@ class VenueConflictService
         $end = Carbon::parse($endDate);
 
         $query = Event::where('venue_id', $venueId)
-            ->where(function ($query) use ($start, $end) {
-                $query->where(function ($q) use ($start, $end) {
-                    $q->where('start_date', '>=', $start)
-                        ->where('start_date', '<', $end);
-                })
-                    ->orWhere(function ($q) use ($start, $end) {
-                        $q->where('end_date', '>', $start)
-                            ->where('end_date', '<=', $end);
-                    })
-                    ->orWhere(function ($q) use ($start, $end) {
-                        $q->where('start_date', '<=', $start)
-                            ->where('end_date', '>=', $end);
-                    });
-            })
-            ->whereIn('status', ['approved', 'pending']); // Only check against non-rejected events
+            ->where('start_date', '<', $end)
+            ->where('end_date', '>', $start)
+            ->whereIn('status', ['approved', 'pending']);
 
         if ($excludeEventId) {
             $query->where('id', '!=', $excludeEventId);

@@ -22,7 +22,7 @@ return new class extends Migration
             $blueprint->id();
             $blueprint->foreignId('user_id')->constrained()->cascadeOnDelete();
             $blueprint->morphs('target'); // For events, comments, etc.
-            $blueprint->enum('type', ['like', 'heart', 'celebrate'])->default('like');
+            $blueprint->enum('type', ['like', 'love', 'heart', 'fire', 'celebrate', 'clap'])->default('like');
             $blueprint->timestamps();
         });
     }

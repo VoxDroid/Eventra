@@ -23,6 +23,12 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
     #[\Override]
     public function register(): void
     {
+        if ($this->app->environment('dusk', 'dusk.local', 'testing')) {
+            Telescope::stopRecording();
+
+            return;
+        }
+
         // Telescope::night();
 
         $this->hideSensitiveRequestDetails();

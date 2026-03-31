@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tl = gsap.timeline({
         onComplete: () => {
-            splash.style.display = 'none';
+            splash.remove();
             sessionStorage.setItem('eventra_splash_shown', 'true');
         }
     });

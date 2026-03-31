@@ -46,12 +46,12 @@ it('belongsTo relationship to User resolves correctly', function () {
         ->and($reaction->user)->toBeInstanceOf(User::class);
 });
 
-it('reaction type is either like, heart, or celebrate (enum validation at db level)', function () {
-    $reaction = Reaction::factory()->create(['type' => 'like']);
-    expect($reaction->type)->toBe('like');
-
-    $reaction2 = Reaction::factory()->create(['type' => 'heart']);
-    expect($reaction2->type)->toBe('heart');
+it('reaction type is either like, love, heart, fire, celebrate or clap (enum validation at db level)', function () {
+    $validTypes = ['like', 'love', 'heart', 'fire', 'celebrate', 'clap'];
+    foreach ($validTypes as $type) {
+        $reaction = Reaction::factory()->create(['type' => $type]);
+        expect($reaction->type)->toBe($type);
+    }
 
     // We expect this to throw an exception because it violates the constraint
     $this->expectException(QueryException::class);

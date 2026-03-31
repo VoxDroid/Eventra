@@ -6,7 +6,7 @@
             <div>
                 <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Search</h3>
                 <div class="relative group">
-                    <input type="text" wire:model.live.debounce.300ms="search" placeholder="Find an event..."
+                    <input type="text" wire:model.live.debounce.300ms="search" placeholder="Find an event..." dusk="search-input"
                         class="w-full bg-slate-800 border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder:text-slate-600">
                     <svg class="absolute left-3 top-3 h-4 w-4 text-slate-500 group-focus-within:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -18,11 +18,12 @@
             <div>
                 <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Category</h3>
                 <div class="space-y-2">
-                    <button wire:click="$set('categoryId', null)" class="w-full text-left flex items-center px-3 py-2 rounded-lg text-sm {{ is_null($categoryId) ? 'bg-indigo-500/10 text-indigo-400 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} transition-all">
+                    <button wire:click="$set('categoryId', null)" dusk="all-categories-filter"
+                        class="w-full text-left flex items-center px-3 py-2 rounded-lg text-sm {{ is_null($categoryId) ? 'bg-indigo-500/10 text-indigo-400 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} transition-all">
                         All Categories
                     </button>
                     @foreach($categories as $category)
-                        <button wire:click="$set('categoryId', {{ $category->id }})"
+                        <button wire:click="$set('categoryId', {{ $category->id }})" dusk="category-filter-{{ $category->id }}"
                             class="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-sm {{ $categoryId == $category->id ? 'bg-indigo-500/10 text-indigo-400 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} transition-all group">
                             <span class="flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full" style="background-color: {{ $category->color_code }}"></span>
@@ -36,7 +37,7 @@
             {{-- Venue Filter --}}
             <div>
                 <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Venue</h3>
-                <select wire:model.live="venueId" class="w-full bg-slate-800 border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                <select wire:model.live="venueId" dusk="venue-filter" class="w-full bg-slate-800 border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
                     <option value="">All Venues</option>
                     @foreach($venues as $venue)
                         <option value="{{ $venue->id }}">{{ $venue->name }}</option>

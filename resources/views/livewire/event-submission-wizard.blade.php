@@ -1,4 +1,4 @@
-<div>
+<div id="event-submission-wizard">
     <x-slot:header>
         <h2 class="text-3xl font-black text-white tracking-tight">Submit Your Event</h2>
     </x-slot:header>
@@ -248,7 +248,7 @@
 
                 <div class="flex gap-4">
                     @if ($currentStep < 4)
-                        <button type="button" wire:click="nextStep"
+                        <button type="button" wire:click="nextStep" id="next-step-button"
                             class="group flex items-center gap-3 px-10 py-4 rounded-2xl bg-indigo-600 text-white hover:bg-indigo-500 transition-all font-black shadow-[0_0_30px_rgba(79,70,229,0.3)] hover:shadow-[0_0_40px_rgba(79,70,229,0.5)] active:scale-95 uppercase tracking-widest text-sm">
                             Next
                             <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform font-bold" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -256,7 +256,7 @@
                             </svg>
                         </button>
                     @else
-                        <button type="submit"
+                        <button type="submit" id="submit-button"
                             class="group flex items-center gap-3 px-12 py-4 rounded-2xl bg-emerald-600 text-white hover:bg-emerald-500 transition-all font-black shadow-[0_0_30px_rgba(16,163,74,0.3)] hover:shadow-[0_0_40px_rgba(16,163,74,0.5)] active:scale-95 uppercase tracking-widest text-sm">
                             Submit for Review
                             <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">

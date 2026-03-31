@@ -31,6 +31,7 @@
     @foreach($types as $type => $data)
         <button wire:click="toggleReaction('{{ $type }}')"
             @click="animating = '{{ $type }}'; setTimeout(() => animating = null, 500)"
+            dusk="reaction-{{ $type }}"
             class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 transition-all duration-300
                 {{ in_array($type, $userReactions)
                     ? 'bg-'.$data['color'].'-500/20 border-'.$data['color'].'-500/50 text-'.$data['color'].'-400 ' . $data['shadow']
@@ -41,7 +42,7 @@
             </div>
 
             @if(isset($reactions[$type]) && $reactions[$type] > 0)
-                <span class="text-sm font-black tracking-tight">{{ $reactions[$type] }}</span>
+                <span class="text-sm font-black tracking-tight" dusk="reaction-count-{{ $type }}">{{ $reactions[$type] }}</span>
             @endif
 
             <span class="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-800 border border-white/10 rounded-lg text-[10px] font-black text-white opacity-0 group-hover:opacity-100 transition-all pointer-events-none uppercase tracking-widest whitespace-nowrap shadow-2xl">

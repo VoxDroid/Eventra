@@ -567,24 +567,24 @@
 
 **File:** `tests/Browser/Events/EventBrowseTest.php`
 
-- [ ] `DUSK` the events listing page loads and shows event cards
-- [ ] `DUSK` clicking a category filter shows only events of that category
-- [ ] `DUSK` typing in the search box filters the visible events
+- [x] `DUSK` the events listing page loads and shows event cards
+- [x] `DUSK` clicking a category filter shows only events of that category
+- [x] `DUSK` typing in the search box filters the visible events
 - [ ] `DUSK` clicking an event card navigates to the event detail page
 - [ ] `DUSK` the "Load More" cursor pagination link loads the next batch of events
-- [ ] `DUSK` featured events section is visible at the top of the listing
+- [x] `DUSK` featured events section is visible at the top of the listing
 
 **File:** `tests/Browser/Events/EventDetailTest.php`
 
 - [ ] `DUSK` event detail page shows banner, title, dates, venue, organizer
-- [ ] `DUSK` the "Like" button is clickable for authenticated users and the count updates without full page reload
+- [x] `DUSK` the "Like" button is clickable for authenticated users and the count updates without full page reload
 - [ ] `DUSK` the "Dislike" button is clickable and the count updates
 - [ ] `DUSK` clicking "Like" when already liked removes the reaction (count decrements)
-- [ ] `DUSK` the "Register" button for an event changes to "Unregister" after clicking (Livewire update)
+- [x] `DUSK` the "Register" button for an event changes to "Unregister" after clicking (Livewire update)
 - [ ] `DUSK` the comment section loads comments
 - [ ] `DUSK` clicking "Reply" on a comment opens an inline reply form
 - [ ] `DUSK` the "Share" button copies the event URL to clipboard (or shows a confirmation)
-- [ ] `DUSK` guest users see a "Login to comment" prompt instead of the comment form
+- [x] `DUSK` guest users see a "Login to comment" prompt instead of the comment form
 
 ---
 
@@ -625,13 +625,22 @@
 - [ ] `DUSK` clicking "Load More Comments" loads the next page of comments
 - [ ] `DUSK` posting a comment updates the comment count displayed on the page
 
+- [x] `DUSK` typing in the comment textarea and clicking "Post Comment" adds the comment to the list without page reload
+- [ ] `DUSK` the new comment appears with a smooth fade-in animation
+- [x] `DUSK` clicking "Reply" on an existing comment opens an inline reply form under that comment
+- [x] `DUSK` posting a reply adds it under the parent comment indented
+- [ ] `DUSK` clicking "Edit" on own comment replaces the comment text with an editable textarea
+- [ ] `DUSK` saving an edit updates the displayed comment text
+- [x] `DUSK` clicking "Delete" on own comment removes it from the list (with confirmation prompt)
+- [ ] `DUSK` clicking "Load More Comments" loads the next page of comments
+- [ ] `DUSK` posting a comment updates the comment count displayed on the page
+
 ---
 
 ## 25. Browser Tests — Calendar (Dusk)
 
 **File:** `tests/Browser/Calendar/CalendarViewTest.php`
-
-- [ ] `DUSK` navigating to `/calendar` shows the FullCalendar interface
+ - [x] `DUSK` navigating to `/calendar` shows the FullCalendar interface
 - [ ] `DUSK` at desktop width (1280px), the calendar defaults to month view
 - [ ] `DUSK` at mobile width (375px), the calendar defaults to list/agenda view
 - [ ] `DUSK` approved events appear on the calendar on their correct dates
@@ -656,6 +665,14 @@
 - [ ] `DUSK` updating the name and bio on the edit form saves successfully with a success toast
 - [ ] `DUSK` uploading a new avatar shows a preview before submitting
 - [ ] `DUSK` after saving the avatar, the new image appears in the navigation header
+
+- [x] `DUSK` visiting a user's public profile at `/users/{username}` shows their avatar, name, and bio
+- [x] `DUSK` the "Events" tab on the profile shows the user's approved events
+- [x] `DUSK` clicking on an event from the profile tab navigates to the event detail page
+- [x] `DUSK` navigating to `/profile/edit` shows the edit form (requires auth)
+- [x] `DUSK` updating the name and bio on the edit form saves successfully with a success toast
+- [x] `DUSK` uploading a new avatar shows a preview before submitting
+- [x] `DUSK` after saving the avatar, the new image appears in the navigation header
 
 ---
 

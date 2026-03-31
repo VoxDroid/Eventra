@@ -50,7 +50,7 @@
                                         <span class="text-xs text-slate-500">{{ $event->start_date->format('M d, Y') }}</span>
                                     </div>
                                     <h4 class="text-lg font-bold text-white leading-snug tracking-tight mb-2">
-                                        <a href="{{ route('profile.show', $user->username) }}">
+                                        <a href="{{ route('events.show', $event) }}">
                                             <span class="absolute inset-0"></span>
                                             {{ $event->title }}
                                         </a>

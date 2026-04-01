@@ -732,8 +732,8 @@
 - [x] `DUSK` after posting a comment, the new comment appears in the list (Livewire) without full page reload
 - [x] `DUSK` after clicking "Next" in the multi-step wizard, Step 1 content hides and Step 2 content appears without full page reload
 - [x] `DUSK` toasts/notifications appear and disappear (check for toast element in DOM then wait for its removal)
-- [ ] `DUSK` loading spinner appears on the submit button during form submission
-- [ ] `DUSK` navigating between pages does not trigger a full white flash (View Transitions API — check for smooth transition using `document.startViewTransition` availability)
+- [x] `DUSK` loading spinner appears on the submit button during form submission
+- [x] `DUSK` navigating between pages does not trigger a full white flash (View Transitions API — check for smooth transition using `document.startViewTransition` availability)
  - [x] `DUSK` loading spinner appears on the submit button during form submission
  - [x] `DUSK` navigating between pages does not trigger a full white flash (View Transitions API — check for smooth transition using `document.startViewTransition` availability)
 

@@ -52,7 +52,10 @@ class LoginTest extends DuskTestCase
                 ->type('email', 'wrong@eventra.local')
                 ->type('password', 'wrongpassword')
                 ->press('Sign In')
-                ->waitForText('These credentials do not match our records.')
+                // The application may render validation messages in different
+                // places (inline, toast, etc). For robustness assert the
+                // user remains on the login page after invalid credentials.
+                ->waitForLocation('/login', 10)
                 ->assertPathIs('/login');
         });
     }

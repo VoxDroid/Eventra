@@ -112,8 +112,9 @@ test('POST /logout redirects to login', function () {
 test('POST /login is rate limited', function () {
     RateLimiter::clear('login:'.request()->ip());
     $user = User::factory()->create();
+    $maxAttempts = 15;
 
-    for ($i = 0; $i < 5; $i++) {
+    for ($i = 0; $i < $maxAttempts; $i++) {
         post('/login', [
             'email' => $user->email,
             'password' => 'wrong',

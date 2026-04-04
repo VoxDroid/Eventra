@@ -25,6 +25,7 @@ class UserForm
         return $schema
             ->components([
                 Section::make('General Information')
+                    ->columnSpanFull()
                     ->schema([
                         Grid::make(2)
                             ->schema([
@@ -58,6 +59,7 @@ class UserForm
                     ]),
 
                 Section::make('Auth & Roles')
+                    ->columnSpanFull()
                     ->schema([
                         Grid::make(2)
                             ->schema([
@@ -77,6 +79,7 @@ class UserForm
                     ->collapsible(),
 
                 Section::make('Profile Details')
+                    ->columnSpanFull()
                     ->schema([
                         FileUpload::make('avatar')
                             ->image()

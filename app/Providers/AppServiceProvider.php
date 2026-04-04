@@ -55,7 +55,7 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::defaultView('components.pagination');
 
-        RateLimiter::for('login', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('login', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(15)->by($request->ip()));
 
         RateLimiter::for('registration', fn (Request $request) => app()->environment('dusk') ? Limit::none() : Limit::perMinute(3)->by($request->ip()));
 

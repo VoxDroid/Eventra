@@ -23,6 +23,7 @@ class CategoryForm
         return $schema
             ->components([
                 Section::make('Category Details')
+                    ->columnSpanFull()
                     ->schema([
                         TextInput::make('name')
                             ->required()
@@ -44,7 +45,10 @@ class CategoryForm
                             ->columnSpanFull()
                             ->rows(3),
                     ])
-                    ->columns(2),
+                    ->columns([
+                        'default' => 1,
+                        'md' => 2,
+                    ]),
             ]);
     }
 }

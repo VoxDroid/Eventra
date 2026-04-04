@@ -25,7 +25,11 @@ class EventForm
     {
         return $schema
             ->components([
-                Grid::make(3)
+                Grid::make([
+                    'default' => 1,
+                    'xl' => 3,
+                ])
+                    ->columnSpanFull()
                     ->schema([
                         Section::make('General Information')
                             ->description('Basic details about the event.')
@@ -46,7 +50,10 @@ class EventForm
                                     ->columnSpanFull()
                                     ->rows(8),
                             ])
-                            ->columnSpan(2),
+                            ->columnSpan([
+                                'default' => 1,
+                                'xl' => 2,
+                            ]),
 
                         Grid::make(1)
                             ->schema([

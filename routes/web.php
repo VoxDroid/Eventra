@@ -46,6 +46,12 @@ Route::middleware(['auth', 'verified', 'not.banned'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Organizations
+    Route::get('/organizations/request', [OrganizationController::class, 'requestForm'])->name('organizations.request');
+    Route::post('/organizations/request', [OrganizationController::class, 'storeRequest'])
+        ->middleware('throttle:submissions')
+        ->name('organizations.request.store');
+
     // Private Events
     Route::get('/events/create', EventSubmissionWizard::class)
         ->middleware('throttle:submissions')

@@ -1,12 +1,31 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-3xl font-bold tracking-tight text-white font-display">
-            Event Organizations
-        </h2>
-        <p class="text-slate-400 mt-2">Connecting communities with the world's leading event creators.</p>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h2 class="text-3xl font-bold tracking-tight text-white font-display">
+                    Event Organizations
+                </h2>
+                <p class="text-slate-400 mt-2">Connecting communities with the world's leading event creators.</p>
+            </div>
+            @auth
+                <a href="{{ route('organizations.request') }}" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors">
+                    Request Organization
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-xl border border-white/10 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/5 transition-colors">
+                    Sign in to request an organization
+                </a>
+            @endauth
+        </div>
     </x-slot>
 
     <div class="py-12">
+        @if(session('status'))
+            <div class="mb-8 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-4 text-sm font-medium text-emerald-300">
+                {{ session('status') }}
+            </div>
+        @endif
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($organizations as $org)
                 <div class="group bg-slate-900/50 backdrop-blur-md border border-white/5 rounded-3xl overflow-hidden hover:border-indigo-500/50 transition-all duration-500 shadow-xl">

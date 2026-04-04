@@ -17,7 +17,7 @@
                 <label for="email" class="block text-sm font-medium leading-6 text-slate-300">Email Address</label>
                 <div class="mt-2">
                     <input id="email" name="email" type="email" autocomplete="email" required
-                        class="block w-full rounded-lg border-0 bg-white/5 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
+                        class="block w-full rounded-lg border-0 bg-white/5 px-4 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-slate-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="john@example.com" value="{{ old('email') }}">
                     @error('email')
                         <p class="mt-2 text-sm text-red-500 animate-shake">{{ $message }}</p>

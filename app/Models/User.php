@@ -13,6 +13,7 @@ use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
+use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -23,6 +24,7 @@ use Illuminate\Support\Carbon;
 use Lab404\Impersonate\Models\Impersonate;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
@@ -64,6 +66,30 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
         'password',
         'remember_token',
     ];
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if ($this->isBanned() || $this->isRestricted() || !$this->isActive()) {
+            return false;
+        }
+
+        return $this->hasRoleSafely(config('filament-shield.super_admin.name', 'super_admin'))
+            || $this->hasRoleSafely(config('filament-shield.panel_user.name', 'panel_user'))
+            || $this->hasRoleSafely('admin')
+            || $this->hasRoleSafely('moderator')
+            || $this->can('AccessDatabaseManager');
+    }
+
+    private function hasRoleSafely(string $roleName): bool
+    {
+        $guardName = $this->getDefaultGuardName();
+
+        if (!Role::query()->where('name', $roleName)->where('guard_name', $guardName)->exists()) {
+            return false;
+        }
+
+        return $this->hasRole($roleName);
+    }
 
     public function getFilamentAvatarUrl(): ?string
     {

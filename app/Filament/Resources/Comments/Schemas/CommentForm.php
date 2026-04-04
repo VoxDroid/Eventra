@@ -23,6 +23,7 @@ class CommentForm
         return $schema
             ->components([
                 Section::make('Comment Content')
+                    ->columnSpanFull()
                     ->schema([
                         Textarea::make('content')
                             ->required()
@@ -34,8 +35,12 @@ class CommentForm
                     ]),
 
                 Section::make('Relationships')
+                    ->columnSpanFull()
                     ->schema([
-                        Grid::make(3)
+                        Grid::make([
+                            'default' => 1,
+                            'lg' => 3,
+                        ])
                             ->schema([
                                 Select::make('user_id')
                                     ->relationship('user', 'name')

@@ -87,7 +87,7 @@ class EventSubmissionWizard extends Component
         $this->checkConflicts();
     }
 
-    protected function checkConflicts()
+    protected function checkConflicts(): void
     {
         if ($this->venue_id && $this->start_date && $this->end_date) {
             // Simple check to ensure basic date-time format before parsing
@@ -102,14 +102,21 @@ class EventSubmissionWizard extends Component
                 $start = Carbon::parse($this->start_date);
                 $end = Carbon::parse($this->end_date);
 
+                if ($end->lessThanOrEqualTo($start)) {
+                    $this->hasConflict = false;
+
+                    return;
+                }
+
                 $this->hasConflict = Event::where('venue_id', $this->venue_id)
                     ->where(function ($query) use ($start, $end) {
-                        $query->whereBetween('start_date', [$start, $end])
-                            ->orWhereBetween('end_date', [$start, $end])
-                            ->orWhere(function ($q) use ($start, $end) {
-                                $q->where('start_date', '<=', $start)
-                                    ->where('end_date', '>=', $end);
-                            });
+                        $query->where(function ($rangeQuery) use ($start, $end) {
+                            $rangeQuery->where('start_date', '<', $end)
+                                ->where('end_date', '>', $start);
+                        })->orWhere(function ($openEndedQuery) use ($start, $end) {
+                            $openEndedQuery->whereNull('end_date')
+                                ->whereBetween('start_date', [$start, $end]);
+                        });
                     })
                     ->whereIn('status', ['approved', 'pending'])
                     ->exists();

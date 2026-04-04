@@ -1135,6 +1135,17 @@
 - [x] All touch targets: minimum 44×44px per WCAG 2.5.5
 - [x] !! No horizontal scroll on any page at any of the 4 tested breakpoints
 
+### 7.9.1 Post-QA UX Hardening Pass (March 2026)
+
+- [x] Updated auth/profile text inputs and textareas with consistent horizontal padding (`px-*`) to prevent edge-touching text in login/register/recovery/profile forms
+- [x] Centered the event submission wizard progress connector so the timeline line aligns with the step indicator circles across breakpoints
+- [x] Refined Time & Location step controls with custom datetime input styling and white picker icons for improved contrast
+- [x] Improved submission conflict detection to use strict overlap logic (`start < requested_end` and `end > requested_start`) with invalid-range guards
+- [x] Expanded Filament admin panel content width and converted key resource forms (events, venues, categories, comments) to responsive schemas to prevent halved/deformed create/edit layouts
+- [x] Added organization request workflow for authenticated users (`/organizations/request`) with pending status, unique slug generation, and owner membership linkage
+- [x] Added Filament Organization management resource (list/create/edit) so admins can manage organizations directly in the panel
+- [x] Redesigned the Database Manager page with consistent spacing, clearer status hierarchy, maintenance command output clarity, and responsive table snapshot cards
+
 ### 7.10 Pagination Components
 
 - [x] >> `resources/views/components/pagination.blade.php` — custom pagination component:

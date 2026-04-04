@@ -9,8 +9,10 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Filament\Actions\Action;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -22,10 +24,34 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DatabaseManager extends Page
 {
+    /**
+     * @var array<int, array{email: string, role: string, password: string}>
+     */
+    private const DEFAULT_ACCOUNTS = [
+        [
+            'email' => 'admin@eventra.local',
+            'role' => 'super_admin',
+            'password' => 'password',
+        ],
+        [
+            'email' => 'organizer@eventra.local',
+            'role' => 'organizer',
+            'password' => 'password',
+        ],
+        [
+            'email' => 'attendee@eventra.local',
+            'role' => 'member',
+            'password' => 'password',
+        ],
+    ];
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-circle-stack';
 
     protected static string|\UnitEnum|null $navigationGroup = 'System';
@@ -46,13 +72,28 @@ class DatabaseManager extends Page
 
     public function mount(): void
     {
-        // Only super_admin or users with AccessDatabaseManager permission
-        // This should be handled by policy/shield, but as a fallback:
-        if (!Auth::check() || !Auth::user()->can('AccessDatabaseManager')) {
+        if (!Auth::check()) {
+            abort(403);
+        }
+
+        $user = Auth::user();
+        $adminPanel = Filament::getPanel('admin');
+        $canOpenDatabaseManager = $user->can('AccessDatabaseManager')
+            || $user->canAccessPanel($adminPanel);
+
+        if (!$canOpenDatabaseManager) {
             abort(403);
         }
 
         $this->latestExportPath = $this->findLatestExportPath();
+    }
+
+    /**
+     * @return array<int, array{email: string, role: string, password: string}>
+     */
+    public function getDefaultAccounts(): array
+    {
+        return self::DEFAULT_ACCOUNTS;
     }
 
     public function getConnectionStatus(): array
@@ -136,7 +177,7 @@ class DatabaseManager extends Page
 
         try {
             Artisan::call($command);
-            $this->artisanOutput = Artisan::output();
+            $this->artisanOutput = (string) Artisan::output();
 
             Notification::make()
                 ->title('Maintenance command completed')
@@ -352,16 +393,21 @@ class DatabaseManager extends Page
                     '--option' => 'permissions',
                     '--panel' => 'admin',
                 ]);
-
-                Artisan::call('db:seed', [
-                    '--class' => RolesAndPermissionsSeeder::class,
-                    '--force' => true,
-                ]);
             } catch (\Throwable $e) {
                 Log::warning('DatabaseManager@resetDatabase permissions sync warning: '.$e->getMessage());
             }
 
-            $this->artisanOutput = Artisan::output();
+            // Always reseed baseline roles/permissions/accounts even if shield generation fails.
+            Artisan::call('db:seed', [
+                '--class' => RolesAndPermissionsSeeder::class,
+                '--force' => true,
+            ]);
+
+            $this->ensureDefaultAdminAccess();
+
+            Artisan::call('optimize:clear');
+
+            $this->artisanOutput = (string) Artisan::output();
 
             $this->resetConfirmation = null;
 
@@ -372,6 +418,13 @@ class DatabaseManager extends Page
                 ->send();
         } catch (\Throwable $e) {
             Log::error('DatabaseManager@resetDatabase: '.$e->getMessage());
+
+            try {
+                $this->ensureDefaultAdminAccess();
+                Artisan::call('optimize:clear');
+            } catch (\Throwable $fallbackException) {
+                Log::warning('DatabaseManager@resetDatabase fallback recovery failed: '.$fallbackException->getMessage());
+            }
 
             Notification::make()
                 ->title('Database reset failed')
@@ -556,5 +609,39 @@ class DatabaseManager extends Page
         } catch (\Throwable $e) {
             Log::warning('DatabaseManager@setForeignKeyChecks: '.$e->getMessage());
         }
+    }
+
+    private function ensureDefaultAdminAccess(): void
+    {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        $superAdminRole = Role::firstOrCreate([
+            'name' => 'super_admin',
+            'guard_name' => 'web',
+        ]);
+
+        Permission::firstOrCreate([
+            'name' => 'AccessDatabaseManager',
+            'guard_name' => 'web',
+        ]);
+
+        $adminUser = User::updateOrCreate(
+            ['email' => 'admin@eventra.local'],
+            [
+                'name' => 'Super Admin',
+                'username' => 'admin',
+                'password' => 'password',
+                'email_verified_at' => now(),
+                'status' => 'active',
+            ],
+        );
+
+        $adminUser->syncRoles([$superAdminRole->name]);
+
+        if (!$adminUser->can('AccessDatabaseManager')) {
+            $adminUser->givePermissionTo('AccessDatabaseManager');
+        }
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 }

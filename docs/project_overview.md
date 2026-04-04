@@ -443,9 +443,10 @@ updated_at      timestamp
 #### Event Submission (Authenticated, non-banned/restricted users)
 - Multi-step form:
   - Step 1: Basic Info (title, category, description)
-  - Step 2: Schedule (start/end datetime, venue selection with conflict detection)
+  - Step 2: Schedule (custom-styled start/end datetime controls, venue selection with conflict detection)
   - Step 3: Details (max attendees, banner image upload, additional notes)
   - Step 4: Review & Submit
+- Progress timeline connector is aligned to step indicators for a consistent guided-flow layout on mobile and desktop
 - Venue conflict checker: shows warning if venue is already booked for the requested time slot
 - Submission creates event with `status = pending` and sends notification to admin
 - User receives email confirmation that their submission is under review
@@ -464,6 +465,12 @@ updated_at      timestamp
 - Private profile edit: update info, change avatar, change password
 - My Events tab: list of submitted events with statuses
 - My Registered Events tab
+
+#### Organization Directory & Requests
+- Public organization listing and profile pages
+- Authenticated users can request a new organization via a dedicated request form
+- Requests are stored as `pending` organizations and use unique slug generation
+- Requesting user is attached as an owner/member through the organization-user pivot for admin follow-up
 
 #### Notifications
 - Real-time (Livewire polling or Echo + Pusher-compatible driver)
@@ -536,6 +543,11 @@ updated_at      timestamp
 - View upcoming events scheduled at venue (relation manager)
 - Conflict calendar view: see booked slots for a venue
 
+#### Organization Management Resource
+- Full CRUD for organizations in the Filament admin panel
+- Status-aware organization handling (`pending` / active lifecycle)
+- Manage contact metadata, descriptions, and ownership/membership relationships
+
 #### Roles & Permissions (Shield v4 UI)
 - Shield-generated RoleResource: create/edit/delete roles
 - Granular permission toggle matrix for each role
@@ -553,6 +565,7 @@ updated_at      timestamp
 #### Database Management Page
 - Custom Filament Page (protected by `AccessDatabaseManager` permission)
 - Database health snapshot: connection status, table count, estimated rows, latest export indicator
+- Visual status blocks and top-table summaries for quicker capacity checks before export/import operations
 - One-click SQL export generation with downloadable file output
 - Guided SQL import flow with optional reset-first mode (requires explicit confirmation)
 - Safe reset operation (`migrate:fresh --seed`) with typed confirmation guard
@@ -581,10 +594,11 @@ updated_at      timestamp
 ## 8. UI/UX Design Guidelines
 
 ### Core Principles
-- **No gradients** — flat color design only. All backgrounds, buttons, and panels use solid colors.
+- **Avoid heavy gradients** — default to clean flat surfaces, with subtle status gradients allowed only in high-signal admin utility cards.
 - **No emojis** — use Heroicons (v2) exclusively for all iconography.
 - **Consistent icon color** — icons follow a single color palette across both the frontend and the admin panel. Icons should use the same tonal family (e.g., all within `slate`, `indigo`, or the theme's primary).
 - **Clean typography** — Inter font (loaded locally via Filament v4 default), with clear hierarchy via weight and size rather than decoration.
+- **Comfortable form controls** — all text inputs/selects/textarea controls use consistent horizontal padding and clear focus states.
 
 ### Color Palette
 
@@ -1063,7 +1077,7 @@ Each error page includes:
 - **Event Cards:** Mobile 1-col → md 2-col → lg 3-col grid
 - **Calendar:** Mobile list/agenda view → Tablet week view → Desktop month view (FullCalendar responsive API)
 - **Admin Panel Tables:** Horizontal scroll on `<md`, column hiding on smaller screens (Filament v4 `->toggleable()` columns)
-- **Forms:** Full width on mobile, two-column layout on `md+`
+- **Forms:** Full width on mobile, two-column layout on `md+`; admin resource forms use breakpoint-aware schemas to prevent clipped or halved layouts
 - **Modals:** Full-screen on mobile, centered dialog on desktop
 - **Image Uploads:** Compressed on upload via Spatie Media Library responsive conversions
 
@@ -1463,4 +1477,4 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ---
 
-*Document version: 1.0 · Last updated: March 2026 · Validated against Laravel 12 (released Feb 24, 2025), Filament v4 (stable Aug 12, 2025), Filament Shield v4 (supports Filament v4 stable), Spatie Laravel Permission v6, Pest v3, and Tailwind CSS v4.*
+*Document version: 1.0 · Last updated: April 2026 · Validated against Laravel 12 (released Feb 24, 2025), Filament v4 (stable Aug 12, 2025), Filament Shield v4 (supports Filament v4 stable), Spatie Laravel Permission v6, Pest v3, and Tailwind CSS v4.*

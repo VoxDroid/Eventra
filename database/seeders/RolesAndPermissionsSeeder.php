@@ -30,6 +30,14 @@ class RolesAndPermissionsSeeder extends Seeder
         $moderator = Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'web']);
         $organizer = Role::firstOrCreate(['name' => 'organizer', 'guard_name' => 'web']);
         $member = Role::firstOrCreate(['name' => 'member', 'guard_name' => 'web']);
+
+        if ((bool) config('filament-shield.panel_user.enabled', false)) {
+            Role::firstOrCreate([
+                'name' => (string) config('filament-shield.panel_user.name', 'panel_user'),
+                'guard_name' => 'web',
+            ]);
+        }
+
         Role::firstOrCreate(['name' => 'restricted', 'guard_name' => 'web']);
         Role::firstOrCreate(['name' => 'banned', 'guard_name' => 'web']);
 
@@ -70,8 +78,8 @@ class RolesAndPermissionsSeeder extends Seeder
         // Super admin should always start with every available permission selected.
         $superAdmin->syncPermissions(Permission::query()->pluck('name')->all());
 
-        // Create Super Admin User
-        $adminUser = User::firstOrCreate(
+        // Keep baseline login accounts deterministic on every run.
+        $adminUser = User::updateOrCreate(
             ['email' => 'admin@eventra.local'],
             [
                 'name' => 'Super Admin',
@@ -84,8 +92,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $adminUser->syncRoles([$superAdmin]);
 
-        // Create Test Organizer User
-        $organizerUser = User::firstOrCreate(
+        $organizerUser = User::updateOrCreate(
             ['email' => 'organizer@eventra.local'],
             [
                 'name' => 'Test Organizer',
@@ -98,8 +105,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $organizerUser->syncRoles([$organizer]);
 
-        // Create Test Attendee User
-        $attendeeUser = User::firstOrCreate(
+        $attendeeUser = User::updateOrCreate(
             ['email' => 'attendee@eventra.local'],
             [
                 'name' => 'Test Attendee',

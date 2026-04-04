@@ -11,6 +11,7 @@ namespace Tests\Feature\Admin;
 
 use App\Filament\Pages\DatabaseManager;
 use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
@@ -43,8 +44,8 @@ class DatabaseManagerTest extends TestCase
         $this->actingAs($this->admin)
             ->get(DatabaseManager::getUrl())
             ->assertStatus(200)
-            ->assertSee('Database Health')
-            ->assertSee('Safe Operations')
+            ->assertSee('Database Manager')
+            ->assertSee('Database and Environment')
             ->assertDontSee('SQL Query Preview');
     }
 
@@ -117,10 +118,57 @@ class DatabaseManagerTest extends TestCase
             ->once();
 
         Artisan::shouldHaveReceived('call')
-            ->withArgs(function (string $command, array $arguments = []): bool {
-                return in_array($command, ['shield:generate', 'db:seed'], true);
-            })
+            ->with('db:seed', [
+                '--class' => RolesAndPermissionsSeeder::class,
+                '--force' => true,
+            ])
             ->atLeast()
             ->times(1);
+
+        Artisan::shouldHaveReceived('call')
+            ->withArgs(function (string $command, array $arguments = []): bool {
+                return $command === 'shield:generate'
+                    && ($arguments['--panel'] ?? null) === 'admin';
+            })
+            ->once();
+    }
+
+    public function test_reset_database_still_reseeds_when_shield_generation_fails(): void
+    {
+        Artisan::shouldReceive('call')
+            ->once()
+            ->with('migrate:fresh', [
+                '--seed' => true,
+                '--force' => true,
+            ]);
+
+        Artisan::shouldReceive('call')
+            ->once()
+            ->withArgs(function (string $command, array $arguments = []): bool {
+                return $command === 'shield:generate'
+                    && ($arguments['--panel'] ?? null) === 'admin';
+            })
+            ->andThrow(new \RuntimeException('shield command failed'));
+
+        Artisan::shouldReceive('call')
+            ->once()
+            ->with('db:seed', [
+                '--class' => RolesAndPermissionsSeeder::class,
+                '--force' => true,
+            ]);
+
+        Artisan::shouldReceive('call')
+            ->once()
+            ->with('optimize:clear');
+
+        Artisan::shouldReceive('output')
+            ->once()
+            ->andReturn('Caches cleared');
+
+        Livewire::actingAs($this->admin)
+            ->test(DatabaseManager::class)
+            ->set('resetConfirmation', 'RESET')
+            ->call('resetDatabase')
+            ->assertSet('artisanOutput', 'Caches cleared');
     }
 }

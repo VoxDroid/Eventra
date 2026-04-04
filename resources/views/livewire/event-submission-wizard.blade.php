@@ -6,28 +6,32 @@
     <div class="max-w-4xl mx-auto px-4 py-8" x-data="{ currentStep: @entangle('currentStep') }">
     {{-- Progress Bar --}}
     <div class="mb-12">
-        <div class="flex items-center justify-between relative">
-            <div class="absolute top-1/2 left-0 w-full h-0.5 bg-slate-800 -z-10 -translate-y-1/2"></div>
-            <div class="absolute top-1/2 left-0 h-0.5 bg-indigo-500 transition-all duration-500 -z-10 -translate-y-1/2"
-                 :style="'width: ' + ((currentStep - 1) / 3 * 100) + '%'"></div>
+        <div class="relative">
+            <div class="absolute left-5 right-5 top-5 h-0.5 bg-slate-800"></div>
+            <div
+                class="absolute left-5 top-5 h-0.5 bg-indigo-500 transition-all duration-500"
+                :style="'width: calc(' + (((currentStep - 1) / 3) * 100) + '% - ' + (((currentStep - 1) / 3) * 2.5) + 'rem)'"
+            ></div>
 
-            @foreach(['Basic Info', 'Time & Location', 'Banner & Capacity', 'Finish'] as $step => $label)
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-500 shadow-xl
-                        {{ $currentStep > $step + 1 ? 'bg-indigo-600 border-indigo-600 text-white' : ($currentStep == $step + 1 ? 'bg-slate-900 border-indigo-500 text-indigo-500 ring-4 ring-indigo-500/20' : 'bg-slate-900 border-slate-700 text-slate-500') }}">
-                        @if ($currentStep > $step + 1)
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-                            </svg>
-                        @else
-                            <span class="font-bold">{{ $step + 1 }}</span>
-                        @endif
+            <div class="grid grid-cols-4 gap-2 relative">
+                @foreach(['Basic Info', 'Time & Location', 'Banner & Capacity', 'Finish'] as $step => $label)
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-500 shadow-xl
+                            {{ $currentStep > $step + 1 ? 'bg-indigo-600 border-indigo-600 text-white' : ($currentStep == $step + 1 ? 'bg-slate-900 border-indigo-500 text-indigo-500 ring-4 ring-indigo-500/20' : 'bg-slate-900 border-slate-700 text-slate-500') }}">
+                            @if ($currentStep > $step + 1)
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                                </svg>
+                            @else
+                                <span class="font-bold">{{ $step + 1 }}</span>
+                            @endif
+                        </div>
+                        <span class="mt-3 text-[10px] md:text-xs font-bold uppercase tracking-widest {{ $currentStep >= $step + 1 ? 'text-indigo-400' : 'text-slate-500' }}">
+                            {{ $label }}
+                        </span>
                     </div>
-                    <span class="mt-3 text-xs font-bold uppercase tracking-widest {{ $currentStep >= $step + 1 ? 'text-indigo-400' : 'text-slate-500' }}">
-                        {{ $label }}
-                    </span>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </div>
     </div>
 
@@ -95,15 +99,29 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="space-y-2">
                             <label for="start_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Start Date & Time</label>
-                            <input type="datetime-local" id="start_date" wire:model.blur="start_date"
-                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                                    </svg>
+                                </span>
+                                <input type="datetime-local" id="start_date" wire:model.blur="start_date"
+                                    class="wizard-date-input w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            </div>
                             @error('start_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="space-y-2">
                             <label for="end_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">End Date & Time</label>
-                            <input type="datetime-local" id="end_date" wire:model.blur="end_date"
-                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </span>
+                                <input type="datetime-local" id="end_date" wire:model.blur="end_date"
+                                    class="wizard-date-input w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            </div>
                             @error('end_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -111,13 +129,26 @@
                     <div class="space-y-4">
                         <div class="space-y-2">
                             <label for="venue_id" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Select Venue</label>
-                            <select id="venue_id" wire:model.live="venue_id"
-                                class="w-full bg-slate-950/50 border-white/10 rounded-2xl px-5 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2 appearance-none">
-                                <option value="">Choose a Venue</option>
-                                @foreach($venues as $venue)
-                                    <option value="{{ $venue->id }}">{{ $venue->name }} (Capacity: {{ $venue->capacity }})</option>
-                                @endforeach
-                            </select>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                    </svg>
+                                </span>
+                                <select id="venue_id" wire:model.live="venue_id"
+                                    class="w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-10 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2 appearance-none">
+                                    <option value="">Choose a Venue</option>
+                                    @foreach($venues as $venue)
+                                        <option value="{{ $venue->id }}">{{ $venue->name }} (Capacity: {{ $venue->capacity }})</option>
+                                    @endforeach
+                                </select>
+                                <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/90">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </span>
+                            </div>
                             @error('venue_id') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
@@ -279,4 +310,26 @@
             <p class="text-white font-black uppercase tracking-[0.3em] text-sm animate-pulse">Processing</p>
         </div>
     </div>
+
+    <style>
+        #event-submission-wizard .wizard-date-input {
+            color-scheme: dark;
+        }
+
+        #event-submission-wizard .wizard-date-input::-webkit-calendar-picker-indicator {
+            filter: invert(1) brightness(1.2);
+            opacity: 0.9;
+            cursor: pointer;
+        }
+
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit,
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-text,
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-month-field,
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-day-field,
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-year-field,
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-hour-field,
+        #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-minute-field {
+            color: #f8fafc;
+        }
+    </style>
 </div>

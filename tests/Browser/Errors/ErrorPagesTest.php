@@ -44,4 +44,21 @@ class ErrorPagesTest extends DuskTestCase
             $this->assertTrue(intval($status[0]) === 419 || intval($status[0]) === 0 || is_string($body[0]));
         });
     }
+
+    public function test_error_pages_render_visible_status_codes(): void
+    {
+        $this->browse(function (Browser $browser) {
+            $browser->visit('/this-route-does-not-exist-xyz')
+                ->waitForText('404', 5)
+                ->assertSee('404');
+
+            $browser->visit('/__test/403')
+                ->waitForText('403', 5)
+                ->assertSee('403');
+
+            $browser->visit('/__test/419')
+                ->waitForText('419', 5)
+                ->assertSee('419');
+        });
+    }
 }

@@ -27,12 +27,24 @@ class EventComments extends Component
 
     public $replyContent;
 
+    public ?int $editingCommentId = null;
+
+    public string $editingContent = '';
+
+    public int $commentsPerPage = 5;
+
     protected $rules = [
         'content' => 'required|min:3|max:1000',
     ];
 
     public function postComment(): void
     {
+        if (!Auth::check()) {
+            $this->redirectRoute('login');
+
+            return;
+        }
+
         if (RateLimiter::tooManyAttempts('comments:'.Auth::id(), 10)) {
             $this->addError('content', 'Too many comments. Please try again in a minute.');
 
@@ -61,6 +73,12 @@ class EventComments extends Component
 
     public function postReply($parentId): void
     {
+        if (!Auth::check()) {
+            $this->redirectRoute('login');
+
+            return;
+        }
+
         if (RateLimiter::tooManyAttempts('comments:'.Auth::id(), 10)) {
             $this->addError('replyContent', 'Too many replies. Please try again in a minute.');
 
@@ -95,10 +113,20 @@ class EventComments extends Component
 
     public function deleteComment($id): void
     {
+        if (!Auth::check()) {
+            $this->redirectRoute('login');
+
+            return;
+        }
+
         $comment = Comment::findOrFail($id);
 
         if ($comment->user_id === Auth::id() || Auth::user()->hasRole('super_admin')) {
             $comment->delete();
+
+            if ($this->editingCommentId === $comment->id) {
+                $this->cancelEditing();
+            }
         }
 
         $this->dispatch('comment-posted');
@@ -109,14 +137,74 @@ class EventComments extends Component
         $this->replyingTo = $id;
     }
 
+    public function startEditing(int $id): void
+    {
+        if (!Auth::check()) {
+            $this->redirectRoute('login');
+
+            return;
+        }
+
+        $comment = Comment::findOrFail($id);
+
+        if ($comment->user_id !== Auth::id() && !Auth::user()->hasRole('super_admin')) {
+            return;
+        }
+
+        $this->editingCommentId = $comment->id;
+        $this->editingContent = $comment->content;
+    }
+
+    public function cancelEditing(): void
+    {
+        $this->editingCommentId = null;
+        $this->editingContent = '';
+    }
+
+    public function saveEdit(): void
+    {
+        if (!Auth::check() || $this->editingCommentId === null) {
+            return;
+        }
+
+        $this->validate([
+            'editingContent' => 'required|min:3|max:1000',
+        ]);
+
+        $comment = Comment::findOrFail($this->editingCommentId);
+
+        if ($comment->user_id !== Auth::id() && !Auth::user()->hasRole('super_admin')) {
+            return;
+        }
+
+        $comment->update([
+            'content' => $this->editingContent,
+        ]);
+
+        $this->cancelEditing();
+        $this->dispatch('comment-posted');
+    }
+
+    public function loadMoreComments(): void
+    {
+        $this->commentsPerPage += 5;
+    }
+
     public function render()
     {
+        $topLevelCommentsQuery = $this->event->comments()->topLevel();
+        $totalTopLevelComments = (clone $topLevelCommentsQuery)->count();
+
+        $comments = $topLevelCommentsQuery
+            ->with(['user', 'replies.user'])
+            ->latest()
+            ->take($this->commentsPerPage)
+            ->get();
+
         return view('livewire.event-comments', [
-            'comments' => $this->event->comments()
-                ->whereNull('parent_id')
-                ->with(['user', 'replies.user'])
-                ->latest()
-                ->get(),
+            'comments' => $comments,
+            'totalCommentsCount' => $this->event->comments()->count(),
+            'hasMoreComments' => $totalTopLevelComments > $comments->count(),
         ]);
     }
 }

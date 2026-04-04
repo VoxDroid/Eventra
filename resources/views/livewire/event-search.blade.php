@@ -1,6 +1,6 @@
-<div class="flex flex-col lg:flex-row gap-8">
+<div class="flex flex-col md:flex-row gap-8">
     {{-- Sidebar Filters --}}
-    <aside class="w-full lg:w-72 flex-shrink-0">
+    <aside class="w-full md:w-72 flex-shrink-0">
         <div class="sticky top-24 bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-xl space-y-8">
             {{-- Search Input --}}
             <div>

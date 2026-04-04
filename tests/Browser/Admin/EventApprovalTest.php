@@ -70,4 +70,59 @@ class EventApprovalTest extends DuskTestCase
                 ->assertDontSee('Pending');
         });
     }
+
+    public function test_deny_action_sets_event_status_to_denied(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('super_admin');
+
+        $pending = Event::factory()->create(['title' => 'Deny Me', 'status' => 'pending']);
+
+        $this->browse(function (Browser $browser) use ($admin, $pending) {
+            $browser->loginAs($admin)
+                ->visit('/admin/events')
+                ->pause(1500)
+                ->waitForText($pending->title, 30)
+                ->assertSee($pending->title);
+
+            $denyClicked = $browser->script("(function(title){ const rows = Array.from(document.querySelectorAll('tr')); const row = rows.find(r => (r.innerText || '').includes(title)); if(!row) return false; const trigger = Array.from(row.querySelectorAll('button, a')).find(el => /deny/i.test((el.innerText || '') + ' ' + (el.getAttribute('aria-label') || ''))); if(!trigger) return false; trigger.click(); return true; })('".addslashes($pending->title)."');");
+            $this->assertTrue((bool) ($denyClicked[0] ?? false));
+
+            $browser->pause(700)
+                ->assertSee('Reason for denial');
+
+            $browser->script("(function(){ const textarea = document.querySelector('textarea'); if(!textarea) return; textarea.value = 'Schedule conflict'; textarea.dispatchEvent(new Event('input', { bubbles: true })); const submit = Array.from(document.querySelectorAll('button')).find(btn => /(submit|confirm|deny)/i.test(btn.innerText || '')); if(submit) submit.click(); })();");
+
+            $browser->pause(1200);
+
+            $this->assertSame('denied', $pending->fresh()->status);
+        });
+    }
+
+    public function test_view_action_shows_full_event_details(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('super_admin');
+
+        $event = Event::factory()->create([
+            'title' => 'View Details Event',
+            'content' => 'Detailed description for event view test',
+            'status' => 'pending',
+        ]);
+
+        $this->browse(function (Browser $browser) use ($admin, $event) {
+            $browser->loginAs($admin)
+                ->visit('/admin/events')
+                ->pause(1500)
+                ->waitForText($event->title, 30)
+                ->assertSee($event->title);
+
+            $viewTriggered = $browser->script("(function(title){ const rows = Array.from(document.querySelectorAll('tr')); const row = rows.find(r => (r.innerText || '').includes(title)); if(!row) return false; const trigger = Array.from(row.querySelectorAll('a, button')).find(el => /view/i.test((el.innerText || '') + ' ' + (el.getAttribute('aria-label') || '')) || /\\/edit$/.test(el.getAttribute('href') || '')); if(!trigger) return false; trigger.click(); return true; })('".addslashes($event->title)."');");
+            $this->assertTrue((bool) ($viewTriggered[0] ?? false));
+
+            $browser->pause(1200)
+                ->assertSee($event->content)
+                ->assertSee($event->venue->name);
+        });
+    }
 }

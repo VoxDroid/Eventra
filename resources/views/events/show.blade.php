@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="max-w-7xl mx-auto">
         {{-- Banner & Header --}}
-        <div class="relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+        <div dusk="event-banner" class="relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
             @if($event->hasMedia('banner'))
                 <img src="{{ $event->getFirstMediaUrl('banner') }}" alt="{{ $event->title }}" class="w-full h-full object-cover">
             @else
@@ -20,7 +20,7 @@
                         {{ $event->venue->name }}
                     </span>
                 </div>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-2xl">{{ $event->title }}</h1>
+                <h1 dusk="event-title" class="text-4xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-2xl">{{ $event->title }}</h1>
             </div>
         </div>
 
@@ -59,7 +59,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
                             </div>
-                            <div>
+                            <div dusk="event-date-time">
                                 <h3 class="text-sm font-black text-slate-500 uppercase tracking-widest">Date & Time</h3>
                                 <p class="text-white font-semibold">{{ $event->start_date->format('M d, Y') }}</p>
                                 <p class="text-slate-400 text-xs">{{ $event->start_date->format('h:ia') }} - {{ $event->end_date->format('h:ia') }}</p>
@@ -73,7 +73,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
                             </div>
-                            <div>
+                            <div dusk="event-venue">
                                 <h3 class="text-sm font-black text-slate-500 uppercase tracking-widest">Location</h3>
                                 <p class="text-white font-semibold">{{ $event->venue->name }}</p>
                                 <p class="text-slate-400 text-xs">{{ $event->venue->address }}</p>
@@ -101,7 +101,7 @@
                     <div class="pt-6 border-t border-slate-800">
                         <div class="flex items-center gap-4 mb-6">
                             <img src="{{ $event->organizer->getAvatarUrl() }}" class="w-12 h-12 rounded-2xl border border-slate-700 shadow-md" alt="">
-                            <div>
+                            <div dusk="event-organizer">
                                 <h3 class="text-sm font-black text-slate-500 uppercase tracking-widest leading-none mb-1">Organizer</h3>
                                 <p class="text-white font-bold">{{ $event->organizer->name }}</p>
                             </div>

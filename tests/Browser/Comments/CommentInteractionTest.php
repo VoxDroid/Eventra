@@ -92,4 +92,82 @@ class CommentInteractionTest extends DuskTestCase
                 ->assertDontSee('Comment to be deleted');
         });
     }
+
+    public function test_new_comment_has_fade_in_animation_class(): void
+    {
+        $event = Event::factory()->create(['status' => 'approved']);
+        $user = User::factory()->create();
+
+        $this->browse(function (Browser $browser) use ($event, $user) {
+            $browser->loginAs($user)
+                ->visit(route('events.show', $event))
+                ->waitFor('textarea')
+                ->script("(function(){ const ta = document.querySelector('textarea[placeholder=\"Leave a thoughtful comment...\"]') || document.querySelector('textarea'); if(!ta) return; ta.value = 'Fade in class comment'; ta.dispatchEvent(new Event('input', { bubbles: true })); const post = Array.from(document.querySelectorAll('button')).find(b => b.textContent && b.textContent.trim().includes('Post Discussion')); if(post) post.click(); })();");
+
+            $browser->pause(900)
+                ->waitForText('Fade in class comment', 5);
+
+            $result = $browser->script("(function(){ const node = Array.from(document.querySelectorAll('[id^=\"comment-\"]')).find(el => (el.innerText || '').includes('Fade in class comment')); return !!node && node.classList.contains('fade-in-up'); })();");
+
+            $this->assertTrue((bool) ($result[0] ?? false));
+        });
+    }
+
+    public function test_editing_own_comment_updates_text(): void
+    {
+        $event = Event::factory()->create(['status' => 'approved']);
+        $user = User::factory()->create();
+
+        $comment = Comment::factory()->create([
+            'event_id' => $event->id,
+            'user_id' => $user->id,
+            'content' => 'Comment to be edited',
+        ]);
+
+        $this->browse(function (Browser $browser) use ($event, $user, $comment) {
+            $browser->loginAs($user)
+                ->visit(route('events.show', $event))
+                ->waitFor("#comment-{$comment->id}")
+                ->waitFor("@edit-comment-{$comment->id}")
+                ->click("@edit-comment-{$comment->id}")
+                ->waitFor("@edit-comment-textarea-{$comment->id}");
+
+            $browser->script("(function(){ const ta = document.querySelector('[dusk=\\\"edit-comment-textarea-{$comment->id}\\\"]'); if(!ta) return; ta.value = 'Edited via browser test'; ta.dispatchEvent(new Event('input', { bubbles: true })); })();");
+
+            $browser->click("@save-comment-edit-{$comment->id}")
+                ->pause(800)
+                ->waitForText('Edited via browser test', 5)
+                ->assertSee('Edited via browser test');
+        });
+    }
+
+    public function test_load_more_comments_and_comment_count_are_visible(): void
+    {
+        $event = Event::factory()->create(['status' => 'approved']);
+        $user = User::factory()->create();
+        $author = User::factory()->create();
+
+        Comment::factory()->create([
+            'event_id' => $event->id,
+            'user_id' => $author->id,
+            'content' => 'Oldest pagination comment',
+        ]);
+
+        Comment::factory()->count(6)->create([
+            'event_id' => $event->id,
+            'user_id' => $author->id,
+        ]);
+
+        $this->browse(function (Browser $browser) use ($event, $user) {
+            $browser->loginAs($user)
+                ->visit(route('events.show', $event))
+                ->waitFor('@comment-count')
+                ->assertSeeIn('@comment-count', '7 comments')
+                ->assertDontSee('Oldest pagination comment')
+                ->waitFor('@load-more-comments')
+                ->click('@load-more-comments')
+                ->pause(700)
+                ->assertSee('Oldest pagination comment');
+        });
+    }
 }

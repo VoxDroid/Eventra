@@ -121,4 +121,45 @@ class EventDetailTest extends DuskTestCase
                 ->assertSee('Detail page comment');
         });
     }
+
+    public function test_event_detail_displays_core_metadata_and_share_feedback(): void
+    {
+        $event = Event::factory()->create([
+            'status' => 'approved',
+            'title' => 'Metadata Driven Event',
+        ]);
+
+        $this->browse(function (Browser $browser) use ($event) {
+            $browser->visit(route('events.show', $event))
+                ->waitFor('@event-title')
+                ->assertPresent('@event-banner')
+                ->assertSeeIn('@event-title', $event->title)
+                ->assertPresent('@event-date-time')
+                ->assertSeeIn('@event-venue', $event->venue->name)
+                ->assertSeeIn('@event-organizer', $event->organizer->name)
+                ->waitFor('@share-event-button')
+                ->click('@share-event-button')
+                ->waitFor('@share-feedback', 5)
+                ->assertSeeIn('@share-feedback', 'Link Copied');
+        });
+    }
+
+    public function test_love_reaction_button_updates_count(): void
+    {
+        $event = Event::factory()->create(['status' => 'approved']);
+        $user = User::factory()->create();
+
+        $this->browse(function (Browser $browser) use ($event, $user) {
+            $browser->loginAs($user)
+                ->visit(route('events.show', $event))
+                ->waitFor('@reaction-love')
+                ->scrollTo('@reaction-love')
+                ->pause(500)
+                ->script("document.querySelector('[dusk=\"reaction-love\"]').click();");
+
+            $browser->pause(1000)
+                ->waitFor('@reaction-count-love', 5)
+                ->assertSeeIn('@reaction-count-love', '1');
+        });
+    }
 }

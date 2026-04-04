@@ -54,7 +54,7 @@ open-source, gpl-v3, event-scheduling, approval-workflow
 
 The system is split into two distinct surfaces:
 
-- **Public Frontend** — Blade-rendered, custom-designed interface where authenticated users can browse events, submit new events, comment, like/dislike, and interact with the community in a forum-style environment.
+- **Public Frontend** — Blade-rendered, custom-designed interface where authenticated users can browse events, submit new events, comment, react (like/love/heart/fire/clap/celebrate), and interact with the community in a forum-style environment.
 - **Admin Panel** — Built entirely on **Filament v4**, this panel is accessible only to staff/administrators and handles all backend governance: approvals, denials, user bans, role/permission management, content moderation, and system-level database management.
 
 ---
@@ -63,7 +63,7 @@ The system is split into two distinct surfaces:
 
 - Provide a single, conflict-free queue for event and facility scheduling within an organization.
 - Allow regular users to propose events through a submission workflow that requires admin approval before going live.
-- Enable forum-like community interaction: threaded comments, likes/dislikes on events and comments.
+- Enable forum-like community interaction: threaded comments and polymorphic reactions on events/comments.
 - Enforce strict role-based access control (RBAC) via Filament Shield v4 and Spatie Laravel Permission v6.
 - Offer administrators a powerful, modern panel to govern users, events, roles, permissions, and system health.
 - Ensure the system is fully responsive across all devices and screen resolutions.
@@ -217,7 +217,7 @@ Laravel Router (routes/web.php  /  routes/admin.php)
 | `admin` | Panel access | Can manage events, users, comments. Cannot modify roles/permissions of other admins. |
 | `moderator` | Partial panel | Can moderate comments and manage event content. Limited to content management resources. |
 | `event_organizer` | Frontend | Authenticated user who can submit events. Events require approval before going live. |
-| `member` | Frontend | Standard authenticated user. Can browse events, comment, and react (like/dislike). |
+| `member` | Frontend | Standard authenticated user. Can browse events, comment, and react (like/love/heart/fire/clap/celebrate). |
 | `restricted` | Frontend | User whose submissions or interactions are limited by admin action. Cannot submit events. |
 | `banned` | None | User is blocked from all frontend interactions and cannot log in. |
 
@@ -275,16 +275,16 @@ id              bigint PK
 user_id         bigint FK → users.id
 category_id     bigint FK → categories.id
 venue_id        bigint FK → venues.id
+organization_id bigint FK → organizations.id NULL
 title           varchar(255)
 slug            varchar(255) UNIQUE
-description     longtext
-banner          varchar(500) NULL
-start_datetime  datetime
-end_datetime    datetime
+content         longtext NULL
+start_date      datetime
+end_date        datetime NULL
 status          enum('pending','approved','denied','cancelled') DEFAULT 'pending'
 is_featured     boolean DEFAULT false
-max_attendees   int NULL
-denial_reason   text NULL
+capacity        int DEFAULT 0
+reason          text NULL
 approved_by     bigint FK → users.id NULL
 approved_at     timestamp NULL
 created_at      timestamp
@@ -297,9 +297,9 @@ deleted_at      timestamp NULL (SoftDeletes)
 id              bigint PK
 name            varchar(100)
 slug            varchar(100) UNIQUE
+color_code      varchar(7) DEFAULT '#4338ca'
 description     text NULL
-color           varchar(7) NULL   -- hex color for category badge
-icon            varchar(50) NULL  -- Heroicon name
+icon            varchar(50) NULL
 created_at      timestamp
 updated_at      timestamp
 ```
@@ -308,10 +308,13 @@ updated_at      timestamp
 ```
 id              bigint PK
 name            varchar(255)
-location        varchar(500)
+slug            varchar(255) UNIQUE
+address         varchar(500)
 capacity        int
 description     text NULL
-is_available    boolean DEFAULT true
+contact_email   varchar(255) NULL
+contact_phone   varchar(255) NULL
+status          enum('active','inactive','maintenance') DEFAULT 'active'
 created_at      timestamp
 updated_at      timestamp
 ```
@@ -322,7 +325,7 @@ id              bigint PK
 event_id        bigint FK → events.id
 user_id         bigint FK → users.id
 parent_id       bigint FK → comments.id NULL  -- threaded / nested comments
-body            text
+content         text
 is_hidden       boolean DEFAULT false
 hidden_by       bigint FK → users.id NULL
 hidden_at       timestamp NULL
@@ -334,27 +337,27 @@ deleted_at      timestamp NULL (SoftDeletes)
 #### `reactions`
 ```
 id              bigint PK
-reactable_type  varchar(255)  -- polymorphic (Event or Comment)
-reactable_id    bigint
+target_type     varchar(255)  -- polymorphic (Event or Comment)
+target_id       bigint
 user_id         bigint FK → users.id
-type            enum('like','dislike')
+type            enum('like','love','heart','fire','celebrate','clap')
 created_at      timestamp
 updated_at      timestamp
 
-UNIQUE(reactable_type, reactable_id, user_id)
+UNIQUE(target_type, target_id, user_id)
 ```
 
-#### `event_attendees`
+#### `attendees`
 ```
 id              bigint PK
 event_id        bigint FK → events.id
 user_id         bigint FK → users.id
-status          enum('registered','attended','cancelled') DEFAULT 'registered'
-registered_at   timestamp
+status          enum('registered','attended','no_show') DEFAULT 'registered'
+reminder_sent_at timestamp NULL
 created_at      timestamp
 updated_at      timestamp
 
-UNIQUE(event_id, user_id)
+UNIQUE(user_id, event_id)
 ```
 
 #### `notifications` (Laravel default)
@@ -423,11 +426,11 @@ updated_at      timestamp
 #### Event Detail Page
 - Full event description with rich formatting
 - Event metadata: organizer, date/time, venue, category, status badge
-- Attendee register/unregister button (with max_attendees enforcement)
-- Like / Dislike reaction buttons with animated counters
+- Attendee register/unregister button (with `capacity` enforcement)
+- Reaction buttons with animated counters (`like`, `love`, `heart`, `fire`, `clap`, `celebrate`)
 - Comment section:
   - Threaded/nested comments (1 level deep)
-  - Like / Dislike on comments
+  - Polymorphic reactions on comments
   - Reply button
   - Markdown-lite formatting in comments
   - Pagination within comments (load more)
@@ -494,7 +497,7 @@ updated_at      timestamp
 - Inline status badge with color indicators
 - View event detail in slide-over panel before approving/denying
 - Approval action: single click with optional notification to user
-- Denial action: modal with required `denial_reason` field and email notification
+- Denial action: modal with required `reason` field and email notification
 - Manage event banners (via Spatie Media Library)
 - Edit any event detail regardless of original author
 - Force delete / soft delete / restore (with SoftDeletes)
@@ -609,7 +612,7 @@ Text Muted: #64748B  (Slate 500)    — Secondary text
 
 **Interaction Animations:**
 - Button press: subtle scale-down (`scale-95`) with `transition-transform duration-100`
-- Like/Dislike: heart/thumbs icon animates with a quick `scale-125` bounce via Alpine.js
+- Reactions: icon animates with a quick `scale-125` bounce via Alpine.js
 - Comment submission: new comment fades in from bottom
 - Form field focus: ring animation with `transition-shadow duration-200`
 - Toast notifications: slide-in from top-right with auto-dismiss
@@ -958,12 +961,12 @@ jobs:
 ```sql
 -- Essential indexes
 CREATE INDEX idx_events_status ON events(status);
-CREATE INDEX idx_events_start_datetime ON events(start_datetime);
+CREATE INDEX idx_events_start_date ON events(start_date);
 CREATE INDEX idx_events_user_id ON events(user_id);
 CREATE INDEX idx_events_venue_id ON events(venue_id);
 CREATE INDEX idx_events_category_id ON events(category_id);
 CREATE INDEX idx_comments_event_id ON comments(event_id);
-CREATE INDEX idx_reactions_reactable ON reactions(reactable_type, reactable_id);
+CREATE INDEX idx_reactions_target ON reactions(target_type, target_id);
 CREATE INDEX idx_activity_log_causer ON activity_log(causer_type, causer_id);
 ```
 
@@ -1389,7 +1392,7 @@ stdout_logfile=/var/log/eventra-worker.log
 
 ### Phase 4 — Interaction & Forum Features (Week 6)
 - [ ] Threaded comments with Livewire
-- [ ] Like / Dislike reactions (polymorphic)
+- [ ] Polymorphic reactions (like/love/heart/fire/clap/celebrate)
 - [ ] Comment moderation (hide, delete) in admin
 - [ ] Notification system (in-app + email)
 - [ ] Event attendee registration

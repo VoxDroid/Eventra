@@ -35,8 +35,15 @@
 
     {{-- Comments List --}}
     <div class="space-y-10">
+        <div class="flex items-center justify-between">
+            <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Community Discussion</h3>
+            <span dusk="comment-count" class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                {{ $totalCommentsCount }} {{ $totalCommentsCount === 1 ? 'comment' : 'comments' }}
+            </span>
+        </div>
+
         @forelse($comments as $comment)
-            <div class="group/comment flex gap-6 relative" id="comment-{{ $comment->id }}">
+            <div class="group/comment fade-in-up flex gap-6 relative" id="comment-{{ $comment->id }}">
                 <div class="flex-shrink-0 relative">
                     <a href="{{ route('profile.show', $comment->user->username) }}" class="block">
                         <img src="{{ $comment->user->getAvatarUrl() }}" class="w-12 h-12 rounded-2xl border-2 border-white/5 shadow-2xl group-hover/comment:border-indigo-500/50 transition-all duration-500" alt="">
@@ -60,15 +67,34 @@
                             </div>
 
                             @if ($comment->user_id === auth()->id() || auth()->user()?->hasRole('super_admin'))
-                                <button wire:click="deleteComment({{ $comment->id }})" wire:confirm="Remove this comment?"
-                                    class="opacity-0 group-hover/comment:opacity-100 p-2 text-slate-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-xl transition-all">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                </button>
+                                <div class="flex items-center gap-2 opacity-0 group-hover/comment:opacity-100 transition-all">
+                                    <button wire:click="startEditing({{ $comment->id }})" dusk="edit-comment-{{ $comment->id }}"
+                                        class="px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                                        Edit
+                                    </button>
+                                    <button wire:click="deleteComment({{ $comment->id }})" wire:confirm="Remove this comment?" dusk="delete-comment-{{ $comment->id }}"
+                                        class="p-2 text-slate-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-xl transition-all">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    </button>
+                                </div>
                             @endif
                         </div>
-                        <div class="text-slate-300 text-sm leading-relaxed font-medium">
-                            {{ $comment->content }}
-                        </div>
+
+                        @if($editingCommentId === $comment->id)
+                            <div class="space-y-3">
+                                <textarea wire:model="editingContent" dusk="edit-comment-textarea-{{ $comment->id }}"
+                                    class="w-full bg-slate-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-indigo-500 resize-none min-h-[120px]"></textarea>
+                                @error('editingContent') <span class="text-rose-500 text-[10px] font-bold block uppercase tracking-wider">{{ $message }}</span> @enderror
+                                <div class="flex justify-end gap-2">
+                                    <button wire:click="cancelEditing" class="px-4 py-2 text-[10px] font-black text-slate-500 hover:text-white uppercase tracking-[0.2em] transition-all">Cancel</button>
+                                    <button wire:click="saveEdit" dusk="save-comment-edit-{{ $comment->id }}" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black rounded-xl uppercase tracking-[0.2em] transition-all">Save</button>
+                                </div>
+                            </div>
+                        @else
+                            <div class="text-slate-300 text-sm leading-relaxed font-medium" dusk="comment-content-{{ $comment->id }}">
+                                {{ $comment->content }}
+                            </div>
+                        @endif
                     </div>
 
                     <div class="flex items-center gap-6 ml-2">
@@ -134,5 +160,14 @@
                 <p class="text-slate-600 italic text-xs max-w-xs mx-auto leading-relaxed">The stage is yours. Share your thoughts or ask a question to get things started.</p>
             </div>
         @endforelse
+
+        @if($hasMoreComments)
+            <div class="text-center pt-2">
+                <button wire:click="loadMoreComments" dusk="load-more-comments"
+                    class="px-6 py-3 rounded-xl border border-white/10 text-[10px] font-black text-slate-300 hover:text-white hover:border-indigo-500/40 hover:bg-indigo-500/10 transition-all uppercase tracking-[0.2em]">
+                    Load More Comments
+                </button>
+            </div>
+        @endif
     </div>
 </div>

@@ -576,14 +576,14 @@
 
 **File:** `tests/Browser/Events/EventDetailTest.php`
 
-- [ ] `DUSK` event detail page shows banner, title, dates, venue, organizer
+- [x] `DUSK` event detail page shows banner, title, dates, venue, organizer
 - [x] `DUSK` the "Like" button is clickable for authenticated users and the count updates without full page reload
-- [ ] `DUSK` the "Dislike" button is clickable and the count updates
+- [x] `DUSK` the "Love" button is clickable and the count updates
  - [x] `DUSK` clicking "Like" when already liked removes the reaction (count decrements)
 - [x] `DUSK` the "Register" button for an event changes to "Unregister" after clicking (Livewire update)
  - [x] `DUSK` the comment section loads comments
  - [x] `DUSK` clicking "Reply" on a comment opens an inline reply form
-- [ ] `DUSK` the "Share" button copies the event URL to clipboard (or shows a confirmation)
+- [x] `DUSK` the "Share" button copies the event URL to clipboard (or shows a confirmation)
 - [x] `DUSK` guest users see a "Login to comment" prompt instead of the comment form
 
 ---
@@ -616,14 +616,14 @@
 > Requires authenticated user.
 
  - [x] `DUSK` typing in the comment textarea and clicking "Post Comment" adds the comment to the list without page reload
- - [ ] `DUSK` the new comment appears with a smooth fade-in animation
+ - [x] `DUSK` the new comment appears with a smooth fade-in animation
  - [x] `DUSK` clicking "Reply" on an existing comment opens an inline reply form under that comment
  - [x] `DUSK` posting a reply adds it under the parent comment indented
- - [ ] `DUSK` clicking "Edit" on own comment replaces the comment text with an editable textarea
- - [ ] `DUSK` saving an edit updates the displayed comment text
+ - [x] `DUSK` clicking "Edit" on own comment replaces the comment text with an editable textarea
+ - [x] `DUSK` saving an edit updates the displayed comment text
  - [x] `DUSK` clicking "Delete" on own comment removes it from the list (with confirmation prompt)
- - [ ] `DUSK` clicking "Load More Comments" loads the next page of comments
- - [ ] `DUSK` posting a comment updates the comment count displayed on the page
+ - [x] `DUSK` clicking "Load More Comments" loads the next page of comments
+ - [x] `DUSK` posting a comment updates the comment count displayed on the page
 
 ---
 
@@ -648,14 +648,6 @@
 
 **File:** `tests/Browser/Profile/ProfileTest.php`
 
-- [ ] `DUSK` visiting a user's public profile at `/users/{username}` shows their avatar, name, and bio
-- [ ] `DUSK` the "Events" tab on the profile shows the user's approved events
-- [ ] `DUSK` clicking on an event from the profile tab navigates to the event detail page
-- [ ] `DUSK` navigating to `/profile/edit` shows the edit form (requires auth)
-- [ ] `DUSK` updating the name and bio on the edit form saves successfully with a success toast
-- [ ] `DUSK` uploading a new avatar shows a preview before submitting
-- [ ] `DUSK` after saving the avatar, the new image appears in the navigation header
-
 - [x] `DUSK` visiting a user's public profile at `/users/{username}` shows their avatar, name, and bio
 - [x] `DUSK` the "Events" tab on the profile shows the user's approved events
 - [x] `DUSK` clicking on an event from the profile tab navigates to the event detail page
@@ -671,24 +663,24 @@
 -**File:** `tests/Browser/Admin/DashboardTest.php`
 
 - [x] `DUSK` admin user navigating to `/admin` sees the Filament dashboard
-- [ ] `DUSK` the dashboard shows stats overview widgets (user count, event count, pending count)
+- [x] `DUSK` the dashboard shows stats overview widgets (user count, event count, pending count)
 - [x] `DUSK` the "Latest Pending Events" widget shows pending events with Approve/Deny buttons
-- [ ] `DUSK` clicking "Approve" in the pending events widget approves the event and removes it from the widget
-- [ ] `DUSK` clicking "Deny" opens a modal requiring a denial reason before confirming
+- [x] `DUSK` clicking "Approve" in the pending events widget approves the event and removes it from the widget
+- [x] `DUSK` clicking "Deny" opens a modal requiring a denial reason before confirming
 
 -**File:** `tests/Browser/Admin/EventApprovalTest.php`
 
 - [x] `DUSK` admin navigates to Events resource, sees all events with status badges
 - [x] `DUSK` filtering by "Pending" shows only pending events
 - [x] `DUSK` clicking "Approve" on a pending event shows confirmation and then changes status badge to Approved
-- [ ] `DUSK` clicking "Deny" opens a modal; entering a reason and confirming changes badge to Denied
-- [ ] `DUSK` the "View" slide-over shows full event details including description and venue
+- [x] `DUSK` clicking "Deny" opens a modal; entering a reason and confirming changes badge to Denied
+- [x] `DUSK` the "View" action shows full event details including description and venue
 
 -**File:** `tests/Browser/Admin/UserManagementTest.php`
 
 - [x] `DUSK` admin navigates to Users resource and sees the users list
 - [x] `DUSK` clicking "Ban" on a user shows a confirmation; confirming updates the user's status badge
-- [ ] `DUSK` after banning a user, if that user tries to log in, they see an error message
+- [x] `DUSK` after banning a user, if that user tries to log in, they see an error message
 - [x] `DUSK` admin can change a user's role using the role selector in the edit form
 
 ---
@@ -700,23 +692,23 @@
 **File:** `tests/Browser/Responsiveness/ResponsivenessTest.php`
 
 **At 375px (Mobile):**
-- [ ] `DUSK` navigation shows a hamburger icon; clicking it opens the mobile drawer
-- [ ] `DUSK` event listing shows 1 column of event cards
-- [ ] `DUSK` calendar shows list/agenda view
-- [ ] `DUSK` the multi-step form is full-width and all fields are accessible
-- [ ] `DUSK` the admin panel sidebar is collapsed by default; hamburger toggles it
+- [x] `DUSK` navigation shows a hamburger icon; clicking it opens the mobile drawer
+- [x] `DUSK` event listing shows 1 column of event cards
+- [x] `DUSK` calendar shows list/agenda view
+- [x] `DUSK` the multi-step form is full-width and all fields are accessible
+- [x] `DUSK` the admin panel sidebar is collapsed by default; hamburger toggles it
 
 **At 768px (Tablet):**
-- [ ] `DUSK` navigation shows top-bar links
-- [ ] `DUSK` event listing shows 2 columns of event cards
-- [ ] `DUSK` filter bar is visible inline (not collapsed into accordion)
-- [ ] `DUSK` admin panel sidebar is visible
+- [x] `DUSK` navigation shows top-bar links
+- [x] `DUSK` event listing shows 2 columns of event cards
+- [x] `DUSK` filter bar is visible inline (not collapsed into accordion)
+- [x] `DUSK` admin panel sidebar is visible
 
 **At 1280px (Desktop):**
-- [ ] `DUSK` event listing shows 3 columns of event cards
-- [ ] `DUSK` calendar shows month view
-- [ ] `DUSK` event detail page shows a two-column layout (content + sidebar)
-- [ ] `DUSK` no horizontal scroll is present at any of the above viewports (check `document.body.scrollWidth <= window.innerWidth`)
+- [x] `DUSK` event listing shows 3 columns of event cards
+- [x] `DUSK` calendar shows month view
+- [x] `DUSK` event detail page shows a two-column layout (content + sidebar)
+- [x] `DUSK` no horizontal scroll is present at any of the above viewports (check `document.body.scrollWidth <= window.innerWidth`)
 
 ---
 
@@ -734,8 +726,6 @@
 - [x] `DUSK` toasts/notifications appear and disappear (check for toast element in DOM then wait for its removal)
 - [x] `DUSK` loading spinner appears on the submit button during form submission
 - [x] `DUSK` navigating between pages does not trigger a full white flash (View Transitions API — check for smooth transition using `document.startViewTransition` availability)
- - [x] `DUSK` loading spinner appears on the submit button during form submission
- - [x] `DUSK` navigating between pages does not trigger a full white flash (View Transitions API — check for smooth transition using `document.startViewTransition` availability)
 
 ---
 
@@ -743,21 +733,13 @@
 
 **File:** `tests/Browser/Errors/ErrorPagesTest.php`
 
-- [ ] `DUSK` navigating to a non-existent URL shows the custom 404 page with the Eventra logo
-- [ ] `DUSK` the 404 page contains a "Back to Home" button that navigates to the home page
-- [ ] `DUSK` visiting a route without authorization shows the custom 403 page (not a plain Filament error)
-- [ ] `DUSK` the 403 page contains a "Back to Home" button
-- [ ] `DUSK` submitting a form with an expired/missing CSRF token shows the custom 419 page
-- [ ] `DUSK` all error pages display the HTTP status code in large text
-- [ ] `DUSK` no error page displays any stack trace or raw PHP error message
-
- - [x] `DUSK` navigating to a non-existent URL shows the custom 404 page with the Eventra logo
- - [x] `DUSK` the 404 page contains a "Back to Home" button that navigates to the home page
- - [x] `DUSK` visiting a route without authorization shows the custom 403 page (not a plain Filament error)
- - [x] `DUSK` the 403 page contains a "Back to Home" button
- - [x] `DUSK` submitting a form with an expired/missing CSRF token shows the custom 419 page
- - [ ] `DUSK` all error pages display the HTTP status code in large text
- - [x] `DUSK` no error page displays any stack trace or raw PHP error message
+- [x] `DUSK` navigating to a non-existent URL shows the custom 404 page with the Eventra logo
+- [x] `DUSK` the 404 page contains a "Back to Home" button that navigates to the home page
+- [x] `DUSK` visiting a route without authorization shows the custom 403 page (not a plain Filament error)
+- [x] `DUSK` the 403 page contains a "Back to Home" button
+- [x] `DUSK` submitting a form with an expired/missing CSRF token shows the custom 419 page
+- [x] `DUSK` all error pages display the HTTP status code in large text
+- [x] `DUSK` no error page displays any stack trace or raw PHP error message
 
 ---
 

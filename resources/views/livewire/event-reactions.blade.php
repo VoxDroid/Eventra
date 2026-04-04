@@ -57,4 +57,35 @@
         <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
         {{ array_sum($reactions) }} Total Interactions
     </div>
+
+    <button
+        type="button"
+        dusk="share-event-button"
+        x-data="{ copied: false }"
+        @click="
+            const url = window.location.href;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url);
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = url;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.focus();
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            }
+            copied = true;
+            setTimeout(() => copied = false, 2000);
+        "
+        class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 border-white/5 text-slate-500 bg-slate-950/40 hover:border-indigo-500/40 hover:text-white hover:bg-indigo-500/10 transition-all duration-300"
+    >
+        <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7.217 10.907a2.25 2.25 0 100-2.814m0 2.814l8.566 4.286m0 0a2.25 2.25 0 11-1.566 2.127m1.566-2.127a2.25 2.25 0 10-.686-4.378m-8.88 2.251a2.25 2.25 0 11.686-4.378" />
+        </svg>
+        <span x-show="!copied">Share</span>
+        <span x-show="copied" dusk="share-feedback">Link Copied</span>
+    </button>
 </div>

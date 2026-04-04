@@ -79,4 +79,24 @@ class UserManagementTest extends DuskTestCase
                 ->assertSee('moderator');
         });
     }
+
+    public function test_banned_user_sees_login_error_message(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'banned-user@example.com',
+            'password' => bcrypt('password'),
+            'status' => 'active',
+        ]);
+
+        $user->update(['status' => 'banned']);
+
+        $this->browse(function (Browser $browser) use ($user) {
+            $browser->visit('/login')
+                ->type('email', $user->email)
+                ->type('password', 'password')
+                ->press('Sign In')
+                ->waitForText('Your account has been banned', 10)
+                ->assertSee('Your account has been banned');
+        });
+    }
 }

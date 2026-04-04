@@ -71,3 +71,61 @@ test('it filters inappropriate content', function () {
         'content' => 'This contains ****.', // Match the 4 stars from CommentService
     ]);
 });
+
+test('it can edit an owned comment', function () {
+    $comment = Comment::factory()->create([
+        'event_id' => $this->event->id,
+        'user_id' => $this->user->id,
+        'content' => 'Original owned comment',
+    ]);
+
+    Livewire::actingAs($this->user)
+        ->test(EventComments::class, ['event' => $this->event])
+        ->call('startEditing', $comment->id)
+        ->set('editingContent', 'Updated owned comment')
+        ->call('saveEdit')
+        ->assertSet('editingCommentId', null)
+        ->assertSee('Updated owned comment');
+
+    $this->assertDatabaseHas('comments', [
+        'id' => $comment->id,
+        'content' => 'Updated owned comment',
+    ]);
+});
+
+test('it can load more top level comments', function () {
+    $oldestComment = Comment::factory()->create([
+        'event_id' => $this->event->id,
+        'user_id' => $this->user->id,
+        'content' => 'Oldest hidden comment',
+    ]);
+
+    $oldestComment->forceFill([
+        'created_at' => now()->subDay(),
+        'updated_at' => now()->subDay(),
+    ])->save();
+
+    Comment::factory()->count(6)->sequence(
+        ['event_id' => $this->event->id, 'user_id' => $this->user->id, 'content' => 'Visible comment 1'],
+        ['event_id' => $this->event->id, 'user_id' => $this->user->id, 'content' => 'Visible comment 2'],
+        ['event_id' => $this->event->id, 'user_id' => $this->user->id, 'content' => 'Visible comment 3'],
+        ['event_id' => $this->event->id, 'user_id' => $this->user->id, 'content' => 'Visible comment 4'],
+        ['event_id' => $this->event->id, 'user_id' => $this->user->id, 'content' => 'Visible comment 5'],
+        ['event_id' => $this->event->id, 'user_id' => $this->user->id, 'content' => 'Visible comment 6'],
+    )->create();
+
+    Livewire::actingAs($this->user)
+        ->test(EventComments::class, ['event' => $this->event])
+        ->assertDontSee('Oldest hidden comment')
+        ->call('loadMoreComments')
+        ->assertSee('Oldest hidden comment');
+});
+
+test('posting a comment updates the rendered comment count', function () {
+    Livewire::actingAs($this->user)
+        ->test(EventComments::class, ['event' => $this->event])
+        ->assertSee('0 comments')
+        ->set('content', 'Count this comment')
+        ->call('postComment')
+        ->assertSee('1 comment');
+});

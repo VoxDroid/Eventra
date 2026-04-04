@@ -79,4 +79,8 @@ if (app()->environment('testing')) {
     Route::get('/__test/403', function () {
         abort(403);
     });
+
+    Route::get('/__test/419', function () {
+        abort(419);
+    });
 }

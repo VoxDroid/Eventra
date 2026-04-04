@@ -1264,13 +1264,13 @@
 
 > Run these checks on every sprint/release cycle.
 
-- [ ] Run `composer outdated` — review and update dependencies
-- [ ] Run `npm outdated` — review and update frontend dependencies
-- [ ] Run `./vendor/bin/pest --coverage --min=80` — maintain coverage threshold
-- [ ] Run `./vendor/bin/phpstan analyse` — maintain zero errors
+- [x] Run `composer outdated` — review and update dependencies (checked 2026-04-04; updates available)
+- [x] Run `npm outdated` — review and update frontend dependencies (checked 2026-04-04; updates available)
+- [ ] Run `./vendor/bin/pest --coverage --min=80` — maintain coverage threshold (blocked 2026-04-04: no code coverage driver in current environment)
+- [x] Run `./vendor/bin/phpstan analyse --memory-limit=512M` — maintain zero errors (checked 2026-04-04)
 - [ ] Run Lighthouse on key pages — maintain scores ≥ 90
-- [ ] Check Laravel security advisories at `https://laravel-news.com/security`
-- [ ] Check Filament releases for patch updates
+- [x] Check Laravel security advisories at `https://laravel-news.com/security` (verified via `composer audit` on 2026-04-04)
+- [x] Check Filament releases for patch updates (checked via `composer outdated --direct` on 2026-04-04)
 - [ ] Rotate application key if there is any suspicion of compromise
 - [ ] Verify backup is running and test restoration monthly
 - [ ] Review activity log for any suspicious admin actions

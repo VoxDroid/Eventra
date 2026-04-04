@@ -13,6 +13,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class RolesAndPermissionsSeeder extends Seeder
 {
@@ -21,18 +22,53 @@ class RolesAndPermissionsSeeder extends Seeder
      */
     public function run(): void
     {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
         // Create basic roles
         $superAdmin = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
-
-        // Ensure ManageSettings permission exists
-        Permission::firstOrCreate(['name' => 'ManageSettings', 'guard_name' => 'web']);
-        $superAdmin->givePermissionTo('ManageSettings');
-        Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-        Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'web']);
+        $admin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $moderator = Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'web']);
         $organizer = Role::firstOrCreate(['name' => 'organizer', 'guard_name' => 'web']);
         $member = Role::firstOrCreate(['name' => 'member', 'guard_name' => 'web']);
         Role::firstOrCreate(['name' => 'restricted', 'guard_name' => 'web']);
         Role::firstOrCreate(['name' => 'banned', 'guard_name' => 'web']);
+
+        $customPermissions = [
+            'ApproveEvent',
+            'DenyEvent',
+            'BanUser',
+            'RestrictUser',
+            'ModerateComment',
+            'AccessDatabaseManager',
+            'ExportReports',
+            'ManageSettings',
+        ];
+
+        foreach ($customPermissions as $permissionName) {
+            Permission::firstOrCreate(['name' => $permissionName, 'guard_name' => 'web']);
+        }
+
+        // Keep role defaults predictable after reset.
+        $admin->syncPermissions([
+            'ApproveEvent',
+            'DenyEvent',
+            'ModerateComment',
+            'AccessDatabaseManager',
+            'ExportReports',
+            'ManageSettings',
+        ]);
+
+        $moderator->syncPermissions([
+            'ModerateComment',
+            'ApproveEvent',
+            'DenyEvent',
+        ]);
+
+        $organizer->syncPermissions([]);
+        $member->syncPermissions([]);
+
+        // Super admin should always start with every available permission selected.
+        $superAdmin->syncPermissions(Permission::query()->pluck('name')->all());
 
         // Create Super Admin User
         $adminUser = User::firstOrCreate(
@@ -46,7 +82,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
         );
 
-        $adminUser->assignRole($superAdmin);
+        $adminUser->syncRoles([$superAdmin]);
 
         // Create Test Organizer User
         $organizerUser = User::firstOrCreate(
@@ -60,7 +96,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
         );
 
-        $organizerUser->assignRole($organizer);
+        $organizerUser->syncRoles([$organizer]);
 
         // Create Test Attendee User
         $attendeeUser = User::firstOrCreate(
@@ -74,6 +110,8 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
         );
 
-        $attendeeUser->assignRole($member);
+        $attendeeUser->syncRoles([$member]);
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 }

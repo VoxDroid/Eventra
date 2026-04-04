@@ -12,6 +12,7 @@ use App\Models\Event;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -72,4 +73,51 @@ test('cannot manage event that user does not own', function () {
     $event = Event::factory()->create(['user_id' => $other->id]);
 
     actingAs($this->user)->get(route('events.manage', $event->slug))->assertStatus(404);
+});
+
+test('super admin can manage event they do not own', function () {
+    Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+
+    $owner = User::factory()->create();
+    $superAdmin = User::factory()->create();
+    $superAdmin->assignRole('super_admin');
+
+    $event = Event::factory()->create(['user_id' => $owner->id]);
+
+    actingAs($superAdmin)->get(route('events.manage', $event->slug))->assertStatus(200);
+});
+
+test('super admin can update event they do not own', function () {
+    Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+
+    $owner = User::factory()->create();
+    $superAdmin = User::factory()->create();
+    $superAdmin->assignRole('super_admin');
+
+    $event = Event::factory()->create(['user_id' => $owner->id]);
+
+    actingAs($superAdmin)->patch(route('events.update', $event->slug), [
+        'title' => 'SUPER ADMIN UPDATED TITLE',
+        'category_id' => $this->category->id,
+        'venue_id' => $this->venue->id,
+        'content' => 'Updated by super admin with enough content length.',
+        'start_date' => now()->addDays(4)->format('Y-m-d H:i:s'),
+        'end_date' => now()->addDays(4)->addHours(2)->format('Y-m-d H:i:s'),
+    ])->assertRedirect();
+
+    expect($event->fresh()->title)->toBe('SUPER ADMIN UPDATED TITLE');
+});
+
+test('super admin can cancel event they do not own', function () {
+    Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+
+    $owner = User::factory()->create();
+    $superAdmin = User::factory()->create();
+    $superAdmin->assignRole('super_admin');
+
+    $event = Event::factory()->create(['user_id' => $owner->id, 'status' => 'approved']);
+
+    actingAs($superAdmin)->delete(route('events.destroy', $event->slug))->assertRedirect();
+
+    expect($event->fresh()->status)->toBe('cancelled');
 });

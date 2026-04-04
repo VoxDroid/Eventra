@@ -74,9 +74,11 @@ class EventController extends Controller
      */
     public function manage($slug)
     {
-        $event = Event::where('slug', $slug)
-            ->where('user_id', auth()->id()) // Ensure only organizer can manage
-            ->firstOrFail();
+        $event = Event::where('slug', $slug)->firstOrFail();
+
+        if (auth()->id() !== $event->user_id && !auth()->user()->hasAnyRole(['admin', 'super_admin'])) {
+            abort(404);
+        }
 
         return view('events.manage', ['event' => $event]);
     }
@@ -86,7 +88,7 @@ class EventController extends Controller
      */
     public function update(Request $request, Event $event, EventService $eventService): RedirectResponse
     {
-        if (Auth::id() !== $event->user_id && !Auth::user()->hasRole('admin')) {
+        if (Auth::id() !== $event->user_id && !Auth::user()->hasAnyRole(['admin', 'super_admin'])) {
             abort(403);
         }
 
@@ -110,7 +112,7 @@ class EventController extends Controller
      */
     public function destroy(Event $event, EventService $eventService): RedirectResponse
     {
-        if (Auth::id() !== $event->user_id && !Auth::user()->hasRole('admin')) {
+        if (Auth::id() !== $event->user_id && !Auth::user()->hasAnyRole(['admin', 'super_admin'])) {
             abort(403);
         }
 

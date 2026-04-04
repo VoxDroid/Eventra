@@ -338,7 +338,7 @@
 - [x] >> `database/seeders/RolesAndPermissionsSeeder.php`
   - [x] Reset cached roles and permissions at top of seeder
   - [x] Create custom permissions: `ApproveEvent`, `DenyEvent`, `BanUser`, `RestrictUser`, `ModerateComment`, `AccessDatabaseManager`, `ExportReports`, `ManageSettings`
-  - [x] Create roles: `super_admin`, `admin`, `moderator`, `event_organizer`, `member`, `restricted`, `banned`
+  - [x] Create roles: `super_admin`, `admin`, `moderator`, `organizer`, `member`, `restricted`, `banned`
   - [x] Assign permissions to `admin` role: all event permissions + custom admin permissions
   - [x] Assign permissions to `moderator` role: `ModerateComment`, `ViewAny:EventResource`, `View:EventResource`, `Update:EventResource`
   - [x] `event_organizer` role: inherits member permissions + can create events
@@ -813,6 +813,7 @@
   GET  /users/{username}     → ProfileController::show()   [name: profile.show]
   ```
   - [x] Quick actions: "Submit Event" button, "Browse Events" button, "View Calendar" button (Implemented in Home/Dashboard)
+  - [x] Home page empty-state cards for featured events, categories, and upcoming events when datasets are empty
   - [x] "My Pending Events" table: shows title, submitted date, status badge, action links
   - [x] "Upcoming Events I'm Attending" list: shows event title, date, venue
   - [x] "Recent Activity" feed (from activity log scoped to the user)
@@ -859,7 +860,7 @@
 - [x] `php artisan make:controller CalendarController`
 - [x] >> `app/Http/Controllers/CalendarController.php`
   - [x] `index()` — returns the calendar view with categories list (for legend)
-  - [x] `events(Request $request)` — JSON endpoint for FullCalendar: fetches approved events within `?start=` and `?end=` range, returns RFC 5545 compatible JSON array with id, title, start, end, color (from category), url
+  - [x] `events(Request $request)` — JSON endpoint for FullCalendar: fetches approved events overlapping `?start=` and `?end=` range, returns RFC 5545 compatible JSON array with id, title, start, end, color (from category), url
   - [x] If authenticated: also include the user's own pending events (greyed out color)
 
 - [x] >> `resources/views/calendar/index.blade.php`
@@ -867,12 +868,12 @@
   - [x] View toggle: Month | Week | Day | List (Agenda)
   - [x] Category legend: colored dots + category names
   - [x] Mobile: defaults to List view automatically
-  - [x] Click on event: opens a Blade partial modal (Alpine.js) with event summary card and "View Full Event" link
+  - [x] Event click behavior by auth state: authenticated users open Alpine preview modal, guests navigate directly to event details
 
 - [x] >> `resources/js/calendar.js`
   - [x] Import FullCalendar core + dayGrid + timeGrid + list + interaction plugins
-  - [x] Configure `events` URL to `/calendar/events`
-  - [x] Set `eventClick` handler to open the Alpine.js modal and populate event data
+  - [x] Configure `events` URL from Blade data attribute (resolved to `/calendar/events`)
+  - [x] Set `eventClick` handler to modal preview for authenticated users and direct detail redirect for guests
   - [x] Set `windowResize` handler to switch to list view on screen width < 768px
   - [x] Set default color palette matching category colors
   - [x] Style the calendar container to fill available height with `calc(100vh - nav height)`
@@ -927,13 +928,14 @@
 - [x] `php artisan make:filament-page DatabaseManager`
 - [x] >> `app/Filament/Pages/DatabaseManager.php`
   - [x] Protected by `AccessDatabaseManager` permission
-  - [x] Section 1: Connection status card (green/red indicator, database name, host, version)
-  - [x] Section 2: Table list table — table name, row count, size on disk, index count. Refreshes via Livewire action
-  - [x] Section 3: Migration status table — migration filename, status (run/pending), ran_at
-  - [x] Section 4: Artisan Commands panel — buttons for: `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart`, `migrate` (with strong confirmation modal for migrate). Each button shows a loading spinner. Output shown in a log panel after running.
-  - [x] Section 5: Backup panel — "Run Backup Now" button (dispatches Spatie backup job), "View Backups" list showing backup files with download links
-  - [x] Section 6: Read-only SQL query panel — textarea for SELECT queries only. Submit button runs query (validates first word is SELECT, else rejects). Results shown in a table. Limited to 100 rows.
-  - [x] !! Hard-block any non-SELECT queries at the controller/page level
+  - [x] Section 1: Database Health card (connection state, driver/version, host/database)
+  - [x] Section 2: Overview metrics (table count, estimated rows, latest export)
+  - [x] Section 3: Guided export action (one-click SQL dump generation + latest export download)
+  - [x] Section 4: Guided import action (upload SQL file + optional reset-first confirmation)
+  - [x] Section 5: Safe reset action (`migrate:fresh --seed`) with typed `RESET` confirmation
+  - [x] Reset action reseeds default accounts/roles/custom permissions and re-syncs super_admin with all generated permissions
+  - [x] Section 6: Maintenance utility panel — buttons for `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart` with output log
+  - [x] Section 7: Read-only table snapshot (table name, rows, estimated size)
 
 ### 6.2 Reports Page (Filament)
 

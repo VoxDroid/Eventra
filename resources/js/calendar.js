@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (!calendarEl) return;
 
+    const eventsUrl = calendarEl.dataset.eventsUrl || '/calendar/events';
+    const previewMode = calendarEl.dataset.previewMode || 'modal';
+
     const calendar = new Calendar(calendarEl, {
         plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin],
         initialView: window.innerWidth < 768 ? 'listWeek' : 'dayGridMonth',
@@ -17,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,listWeek'
         },
-        events: '/api/calendar/events',
+        events: eventsUrl,
         eventTimeFormat: {
             hour: '2-digit',
             minute: '2-digit',
@@ -35,6 +38,14 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         eventClick: function(info) {
             info.jsEvent.preventDefault();
+
+            if (previewMode === 'redirect') {
+                if (info.event.url) {
+                    window.location.assign(info.event.url);
+                }
+
+                return;
+            }
 
             // Access the Alpine.js component data
             // Since we are using standard Blade, we can use a custom event
@@ -63,9 +74,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     calendar.render();
-
-    // Listen for the custom event in the Blade Alpine context
-    window.addEventListener('calendar-event-click', (e) => {
-        // Alpine component will pick this up via @calendar-event-click.window
-    });
 });

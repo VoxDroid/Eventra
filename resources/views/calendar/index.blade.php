@@ -7,8 +7,8 @@
     </x-slot>
 
     <div class="py-2"
-         x-data="{ selectedEvent: null }"
-         @calendar-event-click.window="selectedEvent = $event.detail">
+            x-data="{ selectedEvent: null, allowPreview: @js(auth()->check()) }"
+            @calendar-event-click.window="if (allowPreview) { selectedEvent = $event.detail }">
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <!-- Sidebar: Legend & Info -->
             <div class="lg:col-span-1 space-y-6 order-2 lg:order-1">
@@ -28,9 +28,15 @@
                     </div>
 
                     <div class="mt-8 pt-8 border-t border-white/5">
-                        <p class="text-xs text-slate-500 leading-relaxed italic">
-                            Click on any event in the calendar to view quick details and follow the link to the full event page.
-                        </p>
+                        @auth
+                            <p class="text-xs text-slate-500 leading-relaxed italic">
+                                Click on any event in the calendar to view quick details and follow the link to the full event page.
+                            </p>
+                        @else
+                            <p class="text-xs text-slate-500 leading-relaxed italic">
+                                As a guest, clicking an event opens its full details page directly.
+                            </p>
+                        @endauth
                     </div>
                 </div>
             </div>
@@ -38,13 +44,19 @@
             <!-- Main Calendar -->
             <div class="lg:col-span-3 order-1 lg:order-2">
                 <div class="bg-slate-900/50 rounded-3xl p-6 border border-white/5 backdrop-blur-sm shadow-xl min-h-[700px]">
-                    <div id="calendar" class="calendar-container"></div>
+                    <div
+                        id="calendar"
+                        class="calendar-container"
+                        data-events-url="{{ route('calendar.events') }}"
+                        data-preview-mode="{{ auth()->check() ? 'modal' : 'redirect' }}"
+                    ></div>
                 </div>
             </div>
         </div>
 
         <!-- Event Preview Modal (Alpine.js) -->
-        <div x-show="selectedEvent"
+        @auth
+        <div x-show="allowPreview && selectedEvent"
              class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0"
@@ -98,6 +110,7 @@
                 </div>
             </div>
         </div>
+        @endauth
     </div>
 
     @push('scripts')

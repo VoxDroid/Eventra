@@ -122,3 +122,36 @@ test('calendar events have correct hex color based on category', function () {
         'color' => '#FF5733',
     ]);
 });
+
+test('calendar includes events that overlap the requested date window', function () {
+    $windowStart = now()->addDays(5)->startOfDay();
+    $windowEnd = now()->addDays(6)->endOfDay();
+
+    Event::factory()->approved()->create([
+        'title' => 'Overlapping Multi-day Event',
+        'start_date' => $windowStart->copy()->subDay(),
+        'end_date' => $windowEnd->copy()->addDay(),
+    ]);
+
+    $response = $this->getJson("/calendar/events?start={$windowStart->toDateString()}&end={$windowEnd->toDateString()}");
+
+    $response->assertJsonFragment(['title' => 'Overlapping Multi-day Event']);
+});
+
+test('calendar view uses public event endpoint and guest redirect preview mode', function () {
+    $response = $this->get('/calendar');
+
+    $response->assertOk()
+        ->assertSee('data-events-url="'.route('calendar.events').'"', false)
+        ->assertSee('data-preview-mode="redirect"', false);
+});
+
+test('calendar view uses modal preview mode for authenticated users', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->get('/calendar');
+
+    $response->assertOk()
+        ->assertSee('data-preview-mode="modal"', false)
+        ->assertSee('Event Preview Modal', false);
+});

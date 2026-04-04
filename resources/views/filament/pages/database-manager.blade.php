@@ -1,152 +1,134 @@
 <x-filament-panels::page>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {{-- Connection Status --}}
+    @php
+        $conn = $this->getConnectionStatus();
+        $overview = $this->getDatabaseOverview();
+    @endphp
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <x-filament::section>
-            <x-slot name="heading">Connection Status</x-slot>
-            @php $conn = $this->getConnectionStatus(); @endphp
-            @if($conn['status'] == 'connected')
-                <div class="flex items-center gap-4 text-sm">
-                    <div class="p-2 rounded-full bg-success-500/10 text-success-500">
-                        <x-heroicon-o-check-circle class="w-6 h-6" />
-                    </div>
-                    <div>
-                        <p class="font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wider text-xs">Status: Online</p>
-                        <p class="text-gray-500 dark:text-gray-400">Driver: {{ $conn['connection'] }} | Version: {{ $conn['version'] }}</p>
-                        <p class="text-gray-500 dark:text-gray-400">Host: {{ $conn['host'] }} | DB: {{ $conn['database'] }}</p>
+            <x-slot name="heading">Database Health</x-slot>
+            <x-slot name="description">
+                Live system status and quick totals to help with safe maintenance decisions.
+            </x-slot>
+
+            @if($conn['status'] === 'connected')
+                <div class="rounded-xl border border-success-200 bg-success-50 p-4 dark:border-success-700/40 dark:bg-success-500/10">
+                    <div class="flex items-start gap-3">
+                        <x-heroicon-o-check-circle class="h-4 w-4 mt-0.5 text-success-600 dark:text-success-400" />
+                        <div class="space-y-1 text-sm">
+                            <p class="font-semibold text-success-700 dark:text-success-300">Database is online</p>
+                            <p class="text-gray-700 dark:text-gray-300">Driver: {{ $conn['connection'] }} | Version: {{ $conn['version'] }}</p>
+                            <p class="text-gray-700 dark:text-gray-300">Host: {{ $conn['host'] }} | DB: {{ $conn['database'] }}</p>
+                        </div>
                     </div>
                 </div>
             @else
-                <div class="flex items-center gap-4 text-sm">
-                    <div class="p-2 rounded-full bg-danger-500/10 text-danger-500">
-                        <x-heroicon-o-x-circle class="w-6 h-6" />
+                <div class="rounded-xl border border-danger-200 bg-danger-50 p-4 dark:border-danger-700/40 dark:bg-danger-500/10">
+                    <div class="flex items-start gap-3">
+                        <x-heroicon-o-x-circle class="h-4 w-4 mt-0.5 text-danger-600 dark:text-danger-400" />
+                        <div class="space-y-1 text-sm">
+                            <p class="font-semibold text-danger-700 dark:text-danger-300">Database is unreachable</p>
+                            <p class="text-danger-700 dark:text-danger-300">{{ $conn['error'] }}</p>
+                        </div>
                     </div>
-                    <div>
-                        <p class="font-bold text-red-600 uppercase tracking-wider text-xs">Status: Offline</p>
-                        <p class="text-red-500">{{ $conn['error'] }}</p>
-                    </div>
+                </div>
+            @endif
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="rounded-xl border border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
+                    <p class="text-xs uppercase tracking-wide text-gray-500">Tables</p>
+                    <p class="mt-1 text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($overview['table_count']) }}</p>
+                </div>
+                <div class="rounded-xl border border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
+                    <p class="text-xs uppercase tracking-wide text-gray-500">Estimated Rows</p>
+                    <p class="mt-1 text-2xl font-semibold text-gray-900 dark:text-white">{{ number_format($overview['estimated_rows']) }}</p>
+                </div>
+                <div class="rounded-xl border border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
+                    <p class="text-xs uppercase tracking-wide text-gray-500">Latest Export</p>
+                    <p class="mt-1 truncate text-sm font-semibold text-gray-900 dark:text-white">{{ $overview['latest_export'] ?? 'No export yet' }}</p>
+                </div>
+            </div>
+        </x-filament::section>
+
+        <x-filament::section>
+            <x-slot name="heading">Safe Operations</x-slot>
+            <x-slot name="description">
+                Use the header actions above to export, import, or reset data with built-in confirmations.
+            </x-slot>
+
+            <div class="space-y-3 text-sm">
+                <div class="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-white/10 dark:bg-white/5">
+                    <p class="font-semibold text-gray-900 dark:text-white">1. Export Database</p>
+                    <p class="text-gray-600 dark:text-gray-300">Creates a full SQL backup file that you can download immediately.</p>
+                </div>
+                <div class="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-white/10 dark:bg-white/5">
+                    <p class="font-semibold text-gray-900 dark:text-white">2. Import Database</p>
+                    <p class="text-gray-600 dark:text-gray-300">Upload a trusted SQL file. Optional reset is available for full restores.</p>
+                </div>
+                <div class="rounded-xl border border-danger-200 bg-danger-50 p-3 dark:border-danger-700/40 dark:bg-danger-500/10">
+                    <p class="font-semibold text-danger-700 dark:text-danger-300">3. Reset Database (Danger Zone)</p>
+                    <p class="text-danger-700 dark:text-danger-300">Rebuilds the database from migrations and reseeds baseline data.</p>
+                </div>
+            </div>
+        </x-filament::section>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+        <x-filament::section>
+            <x-slot name="heading">Maintenance Utilities</x-slot>
+            <x-slot name="description">
+                Clears stale cache/config/view artifacts without touching your actual event data.
+            </x-slot>
+
+            <div class="flex flex-wrap gap-2">
+                @foreach (['cache:clear', 'config:clear', 'view:clear', 'route:clear', 'queue:restart'] as $cmd)
+                    <x-filament::button
+                        size="sm"
+                        color="gray"
+                        icon="heroicon-o-wrench-screwdriver"
+                        wire:click="runMaintenanceCommand('{{ $cmd }}')"
+                    >
+                        {{ $cmd }}
+                    </x-filament::button>
+                @endforeach
+            </div>
+
+            @if ($artisanOutput)
+                <div class="mt-4 rounded-xl border border-white/10 bg-gray-900 p-4 overflow-x-auto">
+                    <pre class="text-xs text-emerald-300"><code>{{ $artisanOutput }}</code></pre>
                 </div>
             @endif
         </x-filament::section>
 
-        {{-- Artisan Commands --}}
         <x-filament::section>
-            <x-slot name="heading">Artisan Commands</x-slot>
-            <div class="flex flex-wrap gap-2">
-                @foreach (['cache:clear', 'config:clear', 'view:clear', 'route:clear', 'queue:restart', 'migrate:status'] as $cmd)
-                <x-filament::button
-                    wire:click="runArtisanCommand('{{ $cmd }}')"
-                    size="sm"
-                    color="gray"
-                    class="font-mono text-[10px]"
-                    icon="heroicon-o-command-line">
-                    {{ $cmd }}
-                </x-filament::button>
-                @endforeach
-            </div>
-            @if ($artisanOutput)
-            <div class="mt-4 p-4 bg-gray-950 rounded-xl overflow-x-auto border border-white/5">
-                <pre class="text-xs font-mono text-emerald-400"><code>{{ $artisanOutput }}</code></pre>
-            </div>
-            @endif
-        </x-filament::section>
-    </div>
+            <x-slot name="heading">Table Snapshot</x-slot>
+            <x-slot name="description">
+                Read-only table overview for estimating database size before export/import operations.
+            </x-slot>
 
-    {{-- SQL Query Panel --}}
-    <x-filament::section collapsible class="mt-6">
-        <x-slot name="heading">SQL Query Preview (SELECT Only)</x-slot>
-        <div class="space-y-4">
-            <x-filament::input.wrapper :error="$sqlError">
-                <x-filament::input.textarea
-                    wire:model.defer="sqlQuery"
-                    placeholder="SELECT * FROM users LIMIT 10;"
-                    class="font-mono text-sm h-32"
-                />
-            </x-filament::input.wrapper>
-
-            <div class="flex items-center justify-between">
-                <x-filament::button wire:click="executeSql" icon="heroicon-o-play">
-                    Run Query
-                </x-filament::button>
-                <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Limited to 100 results</p>
-            </div>
-
-            @if ($sqlError)
-            <p class="text-danger-500 text-sm font-mono mt-2">{{ $sqlError }}</p>
-            @endif
-
-            @if (count($sqlResults))
-            <div class="mt-4 overflow-x-auto border border-white/10 rounded-xl">
-                <table class="w-full text-left text-xs font-mono">
-                    <thead class="bg-gray-800 text-gray-300">
+            <div class="mt-4 max-h-[420px] overflow-y-auto rounded-xl border border-gray-200 dark:border-white/10">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-100 dark:bg-white/5 sticky top-0">
                         <tr>
-                            @foreach (array_keys($sqlResults[0]) as $column)
-                            <th class="px-4 py-2 border-b border-white/10 uppercase tracking-wider">{{ $column }}</th>
-                            @endforeach
+                            <th class="px-3 py-2 font-semibold text-gray-700 dark:text-gray-200">Table</th>
+                            <th class="px-3 py-2 text-right font-semibold text-gray-700 dark:text-gray-200">Rows</th>
+                            <th class="px-3 py-2 text-right font-semibold text-gray-700 dark:text-gray-200">Size</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-white/5">
-                        @foreach ($sqlResults as $row)
-                        <tr class="hover:bg-white/5 transition-colors">
-                            @foreach ($row as $value)
-                            <td class="px-4 py-2 text-gray-400 whitespace-nowrap">{{ is_null($value) ? 'NULL' : $value }}</td>
-                            @endforeach
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-            @endif
-        </div>
-    </x-filament::section>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-        {{-- Tables List --}}
-        <x-filament::section collapsible>
-            <x-slot name="heading">Database Tables</x-slot>
-            <div class="max-h-[500px] overflow-y-auto border border-white/10 rounded-xl">
-                <table class="w-full text-left text-xs font-mono">
-                    <thead class="bg-gray-800 text-gray-300 sticky top-0 z-10">
-                        <tr>
-                            <th class="px-4 py-3 border-b border-white/10">Table Name</th>
-                            <th class="px-4 py-3 border-b border-white/10 text-right">Rows</th>
-                            <th class="px-4 py-3 border-b border-white/10 text-right">Total Size</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-white/5">
-                        @foreach ($this->getTableData() as $table)
-                        <tr class="hover:bg-white/5 transition-colors">
-                            <td class="px-4 py-2 font-bold text-gray-100">{{ $table->name }}</td>
-                            <td class="px-4 py-2 text-right text-gray-400">{{ number_format($table->rows) }}</td>
-                            <td class="px-4 py-2 text-right text-gray-400">{{ ($table->data_size + $table->index_size) }} MB</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </x-filament::section>
-
-        {{-- Migrations List --}}
-        <x-filament::section collapsible>
-            <x-slot name="heading">Recent Migrations</x-slot>
-            <div class="max-h-[500px] overflow-y-auto border border-white/10 rounded-xl">
-                <table class="w-full text-left text-xs font-mono">
-                    <thead class="bg-gray-800 text-gray-300 sticky top-0 z-10">
-                        <tr>
-                            <th class="px-4 py-3 border-b border-white/10">Migration</th>
-                            <th class="px-4 py-3 border-b border-white/10 text-right">Batch</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-white/5">
-                        @foreach ($this->getMigrationData() as $m)
-                        <tr class="hover:bg-white/5 transition-colors">
-                            <td class="px-4 py-2 text-gray-100 truncate max-w-[300px]" title="{{ $m->migration }}">{{ $m->migration }}</td>
-                            <td class="px-4 py-2 text-right">
-                                <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 font-bold border border-indigo-500/20">
-                                    #{{ $m->batch }}
-                                </span>
-                            </td>
-                        </tr>
-                        @endforeach
+                    <tbody>
+                        @forelse ($this->getTableData() as $table)
+                            <tr class="border-t border-gray-100 dark:border-white/5">
+                                <td class="px-3 py-2 text-gray-900 dark:text-white">{{ $table->name }}</td>
+                                <td class="px-3 py-2 text-right text-gray-600 dark:text-gray-300">{{ number_format($table->row_count) }}</td>
+                                <td class="px-3 py-2 text-right text-gray-600 dark:text-gray-300">{{ number_format(($table->data_size + $table->index_size), 2) }} MB</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="px-3 py-6 text-center text-gray-500 dark:text-gray-400">
+                                    No table statistics available for this database driver.
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

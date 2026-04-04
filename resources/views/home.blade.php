@@ -65,7 +65,6 @@
     </div>
 
     <!-- Featured Events Section -->
-    @if($featuredEvents->count() > 0)
     <div class="py-24 sm:py-32 overflow-hidden">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="mx-auto max-w-2xl lg:mx-0">
@@ -73,62 +72,82 @@
                 <p class="mt-2 text-lg leading-8 text-slate-400">Hand-picked experiences you shouldn't miss.</p>
             </div>
 
-            <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-                @foreach($featuredEvents as $event)
-                <article class="flex flex-col items-start group relative">
-                    <div class="relative w-full aspect-[16/9] overflow-hidden rounded-2xl bg-slate-800">
-                        <img src="{{ $event->getBannerUrl() }}" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent"></div>
+            @if($featuredEvents->isNotEmpty())
+                <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+                    @foreach($featuredEvents as $event)
+                    <article class="flex flex-col items-start group relative">
+                        <div class="relative w-full aspect-[16/9] overflow-hidden rounded-2xl bg-slate-800">
+                            <img src="{{ $event->getBannerUrl() }}" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent"></div>
 
-                        <div class="absolute top-4 left-4">
-                            <span class="inline-flex items-center rounded-md bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 ring-1 ring-inset ring-indigo-500/30 backdrop-blur-md">
-                                {{ $event->category->name }}
-                            </span>
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center rounded-md bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 ring-1 ring-inset ring-indigo-500/30 backdrop-blur-md">
+                                    {{ $event->category->name }}
+                                </span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="max-w-xl mt-6">
-                        <div class="flex items-center gap-x-4 text-xs">
-                            <time datetime="{{ $event->start_date }}" class="text-slate-500 font-semibold">{{ $event->start_date->format('M d, Y') }}</time>
-                            <span class="text-slate-600">•</span>
-                            <span class="text-slate-400 font-medium">{{ $event->venue->name }}</span>
+                        <div class="max-w-xl mt-6">
+                            <div class="flex items-center gap-x-4 text-xs">
+                                <time datetime="{{ $event->start_date }}" class="text-slate-500 font-semibold">{{ $event->start_date->format('M d, Y') }}</time>
+                                <span class="text-slate-600">•</span>
+                                <span class="text-slate-400 font-medium">{{ $event->venue->name }}</span>
+                            </div>
+                            <div class="group relative">
+                                <h3 class="mt-3 text-xl font-bold leading-6 text-white group-hover:text-indigo-400 transition-colors tracking-tight">
+                                    <a href="{{ route('events.show', $event->slug) }}">
+                                        <span class="absolute inset-0"></span>
+                                        {{ $event->title }}
+                                    </a>
+                                </h3>
+                                <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-400">
+                                    {{ Str::limit(strip_tags($event->content), 120) }}
+                                </p>
+                            </div>
                         </div>
-                        <div class="group relative">
-                            <h3 class="mt-3 text-xl font-bold leading-6 text-white group-hover:text-indigo-400 transition-colors tracking-tight">
-                                <a href="{{ route('events.show', $event->slug) }}">
-                                    <span class="absolute inset-0"></span>
-                                    {{ $event->title }}
-                                </a>
-                            </h3>
-                            <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-400">
-                                {{ Str::limit(strip_tags($event->content), 120) }}
-                            </p>
-                        </div>
+                    </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="mt-16 rounded-3xl border border-white/10 bg-slate-900/50 p-10 text-center">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Editor's Picks</p>
+                    <h3 class="mt-3 text-2xl font-bold text-white">No featured events yet</h3>
+                    <p class="mt-3 text-slate-400">Once organizers publish highlighted events, they will appear here.</p>
+                    <div class="mt-6 flex items-center justify-center gap-4">
+                        <a href="{{ route('events.index') }}" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors">
+                            Browse all events
+                        </a>
+                        <a href="{{ route('events.create') }}" class="text-sm font-semibold text-slate-200 hover:text-indigo-300 transition-colors">
+                            Submit the first featured event
+                        </a>
                     </div>
-                </article>
-                @endforeach
-            </div>
+                </div>
+            @endif
         </div>
     </div>
-    @endif
 
     <!-- Categories Section -->
     <div class="bg-slate-950 py-24 sm:py-32">
         <div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
             <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl font-display mb-12">Search by Category</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                @foreach($categories as $category)
-                <a href="{{ route('events.index', ['category' => $category->id]) }}"
-                   class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 border border-white/5 hover:border-indigo-500/50 hover:bg-slate-800/50 transition-all group">
-                    <div class="p-3 rounded-xl bg-slate-800 mb-4 group-hover:bg-indigo-500/20 transition-colors">
-                        <svg class="h-6 w-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                        </svg>
+                @forelse($categories as $category)
+                    <a href="{{ route('events.index', ['category' => $category->id]) }}"
+                       class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 border border-white/5 hover:border-indigo-500/50 hover:bg-slate-800/50 transition-all group">
+                        <div class="p-3 rounded-xl bg-slate-800 mb-4 group-hover:bg-indigo-500/20 transition-colors">
+                            <svg class="h-6 w-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                            </svg>
+                        </div>
+                        <span class="text-sm font-bold text-white tracking-tight">{{ $category->name }}</span>
+                        <span class="text-xs text-slate-500 mt-1">{{ $category->events_count }} Events</span>
+                    </a>
+                @empty
+                    <div class="col-span-full rounded-3xl border border-white/10 bg-slate-900/60 p-8 text-center">
+                        <h3 class="text-xl font-bold text-white">No categories available yet</h3>
+                        <p class="mt-2 text-slate-400">Categories will appear here after setup or first content seeding.</p>
                     </div>
-                    <span class="text-sm font-bold text-white tracking-tight">{{ $category->name }}</span>
-                    <span class="text-xs text-slate-500 mt-1">{{ $category->events_count }} Events</span>
-                </a>
-                @endforeach
+                @endforelse
             </div>
         </div>
     </div>
@@ -145,49 +164,60 @@
             </div>
 
             <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach($upcomingEvents as $event)
-                <div class="group relative bg-slate-900/40 rounded-3xl p-4 border border-white/5 hover:bg-slate-900 transition-all hover:scale-[1.02] duration-300">
-                    <div class="aspect-[4/3] w-full relative rounded-2xl overflow-hidden mb-6">
-                        <img src="{{ $event->getBannerUrl('thumb') }}" alt="" class="h-full w-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                            <span class="text-xs font-bold text-white px-2 py-1 rounded bg-slate-950/60 backdrop-blur-md border border-white/10 uppercase tracking-widest">
-                                {{ $event->category->name }}
-                            </span>
-                            <div class="flex -space-x-2">
-                                @foreach($event->attendees->take(3) as $attendee)
-                                    <img class="h-6 w-6 rounded-full border-2 border-slate-900 bg-slate-800" src="{{ $attendee->user->getAvatarUrl() }}" alt="">
-                                @endforeach
+                @forelse($upcomingEvents as $event)
+                    <div class="group relative bg-slate-900/40 rounded-3xl p-4 border border-white/5 hover:bg-slate-900 transition-all hover:scale-[1.02] duration-300">
+                        <div class="aspect-[4/3] w-full relative rounded-2xl overflow-hidden mb-6">
+                            <img src="{{ $event->getBannerUrl('thumb') }}" alt="" class="h-full w-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                                <span class="text-xs font-bold text-white px-2 py-1 rounded bg-slate-950/60 backdrop-blur-md border border-white/10 uppercase tracking-widest">
+                                    {{ $event->category->name }}
+                                </span>
+                                <div class="flex -space-x-2">
+                                    @foreach($event->attendees->take(3) as $attendee)
+                                        <img class="h-6 w-6 rounded-full border-2 border-slate-900 bg-slate-800" src="{{ $attendee->user->getAvatarUrl() }}" alt="">
+                                    @endforeach
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="px-2">
-                        <div class="flex items-center gap-2 mb-3">
-                            <svg class="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <span class="text-xs font-semibold text-slate-400">{{ $event->start_date->format('l, F d • H:i') }}</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white tracking-tight mb-2 group-hover:text-indigo-400 transition-colors">
-                            <a href="{{ route('events.show', $event->slug) }}">
-                                <span class="absolute inset-0"></span>
-                                {{ $event->title }}
-                            </a>
-                        </h4>
-                        <div class="flex items-center justify-between mt-6">
-                            <div class="flex items-center gap-2 text-xs text-slate-500">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <div class="px-2">
+                            <div class="flex items-center gap-2 mb-3">
+                                <svg class="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
-                                {{ $event->venue->name }}
+                                <span class="text-xs font-semibold text-slate-400">{{ $event->start_date->format('l, F d • H:i') }}</span>
                             </div>
-                            <span class="text-xs font-bold text-slate-300">{{ $event->attendees->count() }} registered</span>
+                            <h4 class="text-lg font-bold text-white tracking-tight mb-2 group-hover:text-indigo-400 transition-colors">
+                                <a href="{{ route('events.show', $event->slug) }}">
+                                    <span class="absolute inset-0"></span>
+                                    {{ $event->title }}
+                                </a>
+                            </h4>
+                            <div class="flex items-center justify-between mt-6">
+                                <div class="flex items-center gap-2 text-xs text-slate-500">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    {{ $event->venue->name }}
+                                </div>
+                                <span class="text-xs font-bold text-slate-300">{{ $event->attendees->count() }} registered</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-                @endforeach
+                @empty
+                    <div class="col-span-full rounded-3xl border border-white/10 bg-slate-900/60 p-10 text-center">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Upcoming Nearby</p>
+                        <h3 class="mt-3 text-2xl font-bold text-white">No upcoming events scheduled</h3>
+                        <p class="mt-3 text-slate-400">Be the first to publish an event and bring this section to life.</p>
+                        <div class="mt-6">
+                            <a href="{{ route('events.create') }}" class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors">
+                                Create an event
+                            </a>
+                        </div>
+                    </div>
+                @endforelse
             </div>
         </div>
     </div>

@@ -29,7 +29,7 @@ class HomeController extends Controller
         $upcomingEvents = Event::approved()
             ->where('start_date', '>=', now())
             ->where('is_featured', false) // Avoid duplicates with featured section
-            ->with(['category', 'venue'])
+            ->with(['category', 'venue', 'attendees.user'])
             ->orderBy('start_date', 'asc')
             ->take(6)
             ->get();

@@ -37,10 +37,16 @@ class CalendarController extends Controller
             'end' => 'required|date',
         ]);
 
-        $query = Event::with('category')
-            ->where(function ($query) use ($request) {
-                $query->whereBetween('start_date', [$request->start, $request->end])
-                    ->orWhereBetween('end_date', [$request->start, $request->end]);
+        $start = $request->date('start')->startOfDay();
+        $end = $request->date('end')->endOfDay();
+
+        $query = Event::with(['category', 'venue', 'organizer'])
+            ->where(function ($query) use ($start, $end) {
+                $query->where('start_date', '<=', $end)
+                    ->where(function ($subQuery) use ($start) {
+                        $subQuery->whereNull('end_date')
+                            ->orWhere('end_date', '>=', $start);
+                    });
             });
 
         // Public users only see approved events
@@ -58,12 +64,13 @@ class CalendarController extends Controller
 
         $events = $query->get()->map(function (Event $event) {
             $isPending = $event->status === 'pending';
+            $endDate = $event->end_date ?? $event->start_date;
 
             return [
                 'id' => $event->id,
                 'title' => ($isPending ? '[PENDING] ' : '').$event->title,
                 'start' => $event->start_date->toIso8601String(),
-                'end' => $event->end_date->toIso8601String(),
+                'end' => $endDate->toIso8601String(),
                 'url' => route('events.show', $event->slug),
                 'color' => $isPending ? '#94a3b8' : ($event->category->color_code ?? '#6366f1'),
                 'allDay' => false,

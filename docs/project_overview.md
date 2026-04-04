@@ -216,7 +216,7 @@ Laravel Router (routes/web.php  /  routes/admin.php)
 | `super_admin` | Full system | Unrestricted access to all panels, resources, pages, and widgets. Assigned to the system owner/handler. |
 | `admin` | Panel access | Can manage events, users, comments. Cannot modify roles/permissions of other admins. |
 | `moderator` | Partial panel | Can moderate comments and manage event content. Limited to content management resources. |
-| `event_organizer` | Frontend | Authenticated user who can submit events. Events require approval before going live. |
+| `organizer` | Frontend | Authenticated user who can submit events. Events require approval before going live. |
 | `member` | Frontend | Standard authenticated user. Can browse events, comment, and react (like/love/heart/fire/clap/celebrate). |
 | `restricted` | Frontend | User whose submissions or interactions are limited by admin action. Cannot submit events. |
 | `banned` | None | User is blocked from all frontend interactions and cannot log in. |
@@ -245,6 +245,7 @@ Custom permissions:
 - `AccessDatabaseManager` — Allow access to the DB management page
 - `ExportReports` — Allow generating and downloading reports
 - `ManageSettings` — Allow modifying system settings
+- Seeder behavior: default accounts/roles/custom permissions are reseeded after database reset, and `super_admin` is synced to all existing permissions by default.
 
 ---
 
@@ -422,6 +423,7 @@ updated_at      timestamp
 - Sort by: newest, oldest, most liked, upcoming
 - Featured events section at the top
 - Event card shows: banner, title, date, venue, category badge, like count, comment count
+- Home page fallback UX: explicit empty-state cards for featured events, categories, and upcoming events when there is no data
 
 #### Event Detail Page
 - Full event description with rich formatting
@@ -453,7 +455,7 @@ updated_at      timestamp
 - View modes: Month, Week, Day, Agenda/List
 - Only shows **approved** events publicly
 - Color-coded by category
-- Click event opens a slide-over/modal with event summary and link to full detail
+- Click event behavior: authenticated users get preview modal; guests are redirected directly to full event details
 - Mini legend for category colors
 - Authenticated users see their own pending events (greyed out / different style)
 
@@ -550,12 +552,13 @@ updated_at      timestamp
 
 #### Database Management Page
 - Custom Filament Page (protected by `AccessDatabaseManager` permission)
-- View all tables with row counts
-- Run read-only raw SQL queries (SELECT only — write operations blocked by policy)
-- View migration status (which migrations have run)
-- Trigger artisan commands via UI: `migrate`, `cache:clear`, `config:clear`, `queue:restart`
-- Manual backup trigger (using `spatie/laravel-backup`)
-- Database health indicators: connection status, table size, index usage
+- Database health snapshot: connection status, table count, estimated rows, latest export indicator
+- One-click SQL export generation with downloadable file output
+- Guided SQL import flow with optional reset-first mode (requires explicit confirmation)
+- Safe reset operation (`migrate:fresh --seed`) with typed confirmation guard
+- Reset workflow also re-generates Shield permissions and re-seeds role defaults so super_admin starts with all permissions selected
+- Maintenance utilities via UI: `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart`
+- Read-only table size/row snapshot to estimate backup or restore impact
 
 #### Reports Page
 - Export event reports as CSV/Excel (by date range, category, status)
@@ -1325,13 +1328,13 @@ php artisan icons:cache       # if using Blade icons package
 # 4. Run migrations
 php artisan migrate --force
 
-# 5. Seed roles and permissions (first deploy only)
-php artisan db:seed --class=RolesAndPermissionsSeeder
-
-# 6. Set up Filament Shield
+# 5. Set up Filament Shield
 php artisan shield:setup --fresh
 
-# 7. Create super admin
+# 6. Seed roles, default accounts, and sync super_admin permissions
+php artisan db:seed --class=RolesAndPermissionsSeeder
+
+# 7. Create super admin (optional helper command)
 php artisan shield:super-admin --user=1
 
 # 8. Link storage

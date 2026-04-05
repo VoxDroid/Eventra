@@ -29,6 +29,8 @@ class EventSubmissionWizard extends Component
 {
     use WithFileUploads;
 
+    private bool $syncingDateTimeFields = false;
+
     public int $currentStep = 1;
 
     public function mount(): void
@@ -36,6 +38,8 @@ class EventSubmissionWizard extends Component
         if (Auth::user()->status === 'restricted') {
             abort(403, 'Your account is restricted from submitting events.');
         }
+
+        $this->hydrateDateTimePartsFromCombinedValues();
     }
 
     // Step 1: Basic Info
@@ -55,6 +59,14 @@ class EventSubmissionWizard extends Component
     public ?string $start_date = null;
 
     public ?string $end_date = null;
+
+    public ?string $start_date_date = null;
+
+    public ?string $start_date_time = null;
+
+    public ?string $end_date_date = null;
+
+    public ?string $end_date_time = null;
 
     public ?int $venue_id = null;
 
@@ -79,12 +91,40 @@ class EventSubmissionWizard extends Component
 
     public function updatedStartDate(): void
     {
+        if (!$this->syncingDateTimeFields) {
+            $this->hydrateStartDatePartsFromCombinedValue();
+        }
+
         $this->checkConflicts();
     }
 
     public function updatedEndDate(): void
     {
+        if (!$this->syncingDateTimeFields) {
+            $this->hydrateEndDatePartsFromCombinedValue();
+        }
+
         $this->checkConflicts();
+    }
+
+    public function updatedStartDateDate(): void
+    {
+        $this->syncStartDateFromCustomInputs();
+    }
+
+    public function updatedStartDateTime(): void
+    {
+        $this->syncStartDateFromCustomInputs();
+    }
+
+    public function updatedEndDateDate(): void
+    {
+        $this->syncEndDateFromCustomInputs();
+    }
+
+    public function updatedEndDateTime(): void
+    {
+        $this->syncEndDateFromCustomInputs();
     }
 
     protected function checkConflicts(): void
@@ -127,6 +167,93 @@ class EventSubmissionWizard extends Component
         } else {
             $this->hasConflict = false;
         }
+    }
+
+    private function syncStartDateFromCustomInputs(): void
+    {
+        $this->syncingDateTimeFields = true;
+        $this->start_date = $this->composeDateTimeValue($this->start_date_date, $this->start_date_time);
+        $this->syncingDateTimeFields = false;
+
+        $this->checkConflicts();
+    }
+
+    private function syncEndDateFromCustomInputs(): void
+    {
+        $this->syncingDateTimeFields = true;
+        $this->end_date = $this->composeDateTimeValue($this->end_date_date, $this->end_date_time);
+        $this->syncingDateTimeFields = false;
+
+        $this->checkConflicts();
+    }
+
+    private function composeDateTimeValue(?string $date, ?string $time): ?string
+    {
+        if (blank($date) || blank($time)) {
+            return null;
+        }
+
+        return $date.'T'.$time;
+    }
+
+    private function hydrateDateTimePartsFromCombinedValues(): void
+    {
+        $this->hydrateStartDatePartsFromCombinedValue();
+        $this->hydrateEndDatePartsFromCombinedValue();
+    }
+
+    private function hydrateStartDatePartsFromCombinedValue(): void
+    {
+        [$date, $time] = $this->extractDateAndTime($this->start_date);
+
+        $this->start_date_date = $date;
+        $this->start_date_time = $time;
+    }
+
+    private function hydrateEndDatePartsFromCombinedValue(): void
+    {
+        [$date, $time] = $this->extractDateAndTime($this->end_date);
+
+        $this->end_date_date = $date;
+        $this->end_date_time = $time;
+    }
+
+    /**
+     * @return array{0: ?string, 1: ?string}
+     */
+    private function extractDateAndTime(?string $value): array
+    {
+        if (blank($value)) {
+            return [null, null];
+        }
+
+        try {
+            $dateTime = Carbon::parse($value);
+
+            return [
+                $dateTime->format('Y-m-d'),
+                $dateTime->format('H:i'),
+            ];
+        } catch (\Throwable $e) {
+            return [null, null];
+        }
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function getTimeOptions(): array
+    {
+        $options = [];
+
+        for ($hour = 0; $hour < 24; $hour++) {
+            foreach ([0, 15, 30, 45] as $minute) {
+                $value = sprintf('%02d:%02d', $hour, $minute);
+                $options[$value] = Carbon::createFromTime($hour, $minute)->format('h:i A');
+            }
+        }
+
+        return $options;
     }
 
     public function nextStep(): void
@@ -221,6 +348,7 @@ class EventSubmissionWizard extends Component
         return view('livewire.event-submission-wizard', [
             'categories' => Category::all(),
             'venues' => Venue::active()->get(),
+            'timeOptions' => $this->getTimeOptions(),
         ]);
     }
 }

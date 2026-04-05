@@ -61,28 +61,14 @@ class EventDetailTest extends DuskTestCase
             $browser->waitFor('@reaction-count-love', 5)
                 ->assertSeeIn('@reaction-count-love', '1');
 
-            // 3. Registration
-            $browser->scrollTo('@register-button')
-                ->pause(500)
-                ->script("document.querySelector('[dusk=\"register-button\"]').click()");
-
-            $browser->pause(1000)
-                ->waitForText('REGISTRATION CONFIRMED')
-                ->assertSee('REGISTRATION CONFIRMED')
-                ->script("document.querySelector('[dusk=\"cancel-button\"]').click()");
-
-            $browser->pause(1000)
-                ->acceptDialog()
-                ->pause(1500)
-                ->waitForText('CLAIM MY SPOT')
-                ->assertSee('CLAIM MY SPOT');
+            // 3. Attendance Messaging
+            $browser->assertSee('Attendance is coordinated by event organizers.');
 
             // 4. Guest Experience
             $browser->logout()
                 ->visit(route('events.show', $event))
-                ->scrollTo('@guest-login-to-register')
                 ->pause(1000)
-                ->assertSee('SIGN IN TO REGISTER');
+                ->assertSee('Self-registration is no longer available on this page.');
         });
     }
 

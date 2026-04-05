@@ -140,14 +140,14 @@
   ])
   ```
 - [x] Register all Resources: EventResource, UserResource, CommentResource, CategoryResource, VenueResource, ActivityLogResource
-- [x] Register all Pages: Dashboard, DatabaseManager, Reports, Settings
+- [x] Register all Pages: Dashboard, DatabaseManagement, Reports, Settings
 - [x] Register all Widgets: StatsOverviewWidget, LatestPendingEventsWidget, UserRegistrationsWidget, EventTrendChartWidget
 - [x] Add Shield plugin: `->plugin(FilamentShieldPlugin::make())`
 - [x] Add impersonate plugin integration
 - [x] Set navigation groups:
   - `Content Management` — Events, Comments, Categories, Venues
   - `User Management` — Users, Roles, Permissions
-  - `System` — Activity Log, Database Manager, Reports, Settings
+  - `System` — Activity Log, Database Management, Reports, Settings
 - [x] !! Test that `/admin/login` loads without errors
 
 ---
@@ -337,7 +337,7 @@
 
 - [x] >> `database/seeders/RolesAndPermissionsSeeder.php`
   - [x] Reset cached roles and permissions at top of seeder
-  - [x] Create custom permissions: `ApproveEvent`, `DenyEvent`, `BanUser`, `RestrictUser`, `ModerateComment`, `AccessDatabaseManager`, `ExportReports`, `ManageSettings`
+  - [x] Create custom permissions: `ApproveEvent`, `DenyEvent`, `BanUser`, `RestrictUser`, `ModerateComment`, `AccessDatabaseManager`, `ManageOrganizationMembers`, `ExportReports`, `ManageSettings`
   - [x] Create roles: `super_admin`, `admin`, `moderator`, `organizer`, `member`, `restricted`, `banned`
   - [x] Assign permissions to `admin` role: all event permissions + custom admin permissions
   - [x] Assign permissions to `moderator` role: `ModerateComment`, `ViewAny:EventResource`, `View:EventResource`, `Update:EventResource`
@@ -925,17 +925,16 @@
 
 ### 6.1 Database Management Page (Filament)
 
-- [x] `php artisan make:filament-page DatabaseManager`
-- [x] >> `app/Filament/Pages/DatabaseManager.php`
+- [x] `php artisan make:filament-page DatabaseManagement`
+- [x] >> `app/Filament/Pages/DatabaseManagement.php`
   - [x] Protected by `AccessDatabaseManager` permission
-  - [x] Section 1: Database Health card (connection state, driver/version, host/database)
-  - [x] Section 2: Overview metrics (table count, estimated rows, latest export)
-  - [x] Section 3: Guided export action (one-click SQL dump generation + latest export download)
-  - [x] Section 4: Guided import action (upload SQL file + optional reset-first confirmation)
-  - [x] Section 5: Safe reset action (`migrate:fresh --seed`) with typed `RESET` confirmation
+  - [x] Brand-new operations deck interface (telemetry rail, runbook controls, utilities grid, recovery playbook)
+  - [x] Guided export action (one-click SQL dump generation + latest export download)
+  - [x] Guided import action (upload SQL file + optional reset-first confirmation)
+  - [x] Safe reset action (`migrate:fresh --seed`) with typed `RESET` confirmation
   - [x] Reset action reseeds default accounts/roles/custom permissions and re-syncs super_admin with all generated permissions
-  - [x] Section 6: Maintenance utility panel — buttons for `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart` with output log
-  - [x] Section 7: Read-only table snapshot (table name, rows, estimated size)
+  - [x] Maintenance utility panel — buttons for `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart` with output log
+  - [x] Starter account reminders are visible after reset for quicker post-reset sign-in
 
 ### 6.2 Reports Page (Filament)
 
@@ -961,7 +960,7 @@
     - [x] Allow Event Submissions (toggle) — if off, submission form shows "Submissions are currently closed"
     - [x] Require Email Verification (toggle)
     - [x] Max Event Duration in Hours (number)
-    - [x] Maintenance Mode (toggle) — calls `php artisan down`/`up` via Artisan facade
+    - [x] Maintenance Mode (toggle) — calls `php artisan down`/`up` while keeping `/admin/*` and `/livewire/*` accessible for operator recovery
     - [x] Mail Driver Display (read-only — shows current `MAIL_MAILER` from env)
   - [x] Save action with success notification
 
@@ -1144,7 +1143,12 @@
 - [x] Expanded Filament admin panel content width and converted key resource forms (events, venues, categories, comments) to responsive schemas to prevent halved/deformed create/edit layouts
 - [x] Added organization request workflow for authenticated users (`/organizations/request`) with pending status, unique slug generation, and owner membership linkage
 - [x] Added Filament Organization management resource (list/create/edit) so admins can manage organizations directly in the panel
-- [x] Redesigned the Database Manager page with consistent spacing, clearer status hierarchy, maintenance command output clarity, and responsive table snapshot cards
+- [x] Added permission-gated organization membership assignment from the Filament organization edit page (`ManageOrganizationMembers`)
+- [x] Rebuilt the Database Management page with a fresh operations-deck UX and distinct visual language (backup/import/export/reset/maintenance + telemetry + recovery playbook)
+- [x] Updated maintenance behavior so admin panel and Livewire endpoints remain accessible while public routes show the maintenance screen
+- [x] Added a padded settings action footer so the save button no longer touches upper containers
+- [x] Removed public self-registration controls from event detail pages and replaced with organizer-managed attendance messaging
+- [x] Upgraded Event Submission step 2 with custom date and time picker controls and brighter white date-picker icon treatment
 
 ### 7.10 Pagination Components
 

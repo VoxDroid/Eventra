@@ -243,6 +243,7 @@ Custom permissions:
 - `RestrictUser` — Allow restricting a user's submission rights
 - `ModerateComment` — Allow deleting or hiding comments
 - `AccessDatabaseManager` — Allow access to the DB management page
+- `ManageOrganizationMembers` — Allow adding/updating organization membership in admin
 - `ExportReports` — Allow generating and downloading reports
 - `ManageSettings` — Allow modifying system settings
 - Seeder behavior: default accounts/roles/custom permissions are reseeded after database reset, and `super_admin` is synced to all existing permissions by default.
@@ -428,7 +429,7 @@ updated_at      timestamp
 #### Event Detail Page
 - Full event description with rich formatting
 - Event metadata: organizer, date/time, venue, category, status badge
-- Attendee register/unregister button (with `capacity` enforcement)
+- Organizer-managed attendance notice on event detail (public self-registration controls removed)
 - Reaction buttons with animated counters (`like`, `love`, `heart`, `fire`, `clap`, `celebrate`)
 - Comment section:
   - Threaded/nested comments (1 level deep)
@@ -443,7 +444,7 @@ updated_at      timestamp
 #### Event Submission (Authenticated, non-banned/restricted users)
 - Multi-step form:
   - Step 1: Basic Info (title, category, description)
-  - Step 2: Schedule (custom-styled start/end datetime controls, venue selection with conflict detection)
+  - Step 2: Schedule (custom date + time picker controls, bright white picker indicators, venue selection with conflict detection)
   - Step 3: Details (max attendees, banner image upload, additional notes)
   - Step 4: Review & Submit
 - Progress timeline connector is aligned to step indicators for a consistent guided-flow layout on mobile and desktop
@@ -547,6 +548,7 @@ updated_at      timestamp
 - Full CRUD for organizations in the Filament admin panel
 - Status-aware organization handling (`pending` / active lifecycle)
 - Manage contact metadata, descriptions, and ownership/membership relationships
+- Permission-gated "Add Member" action on organization edit (`ManageOrganizationMembers`)
 
 #### Roles & Permissions (Shield v4 UI)
 - Shield-generated RoleResource: create/edit/delete roles
@@ -564,14 +566,15 @@ updated_at      timestamp
 
 #### Database Management Page
 - Custom Filament Page (protected by `AccessDatabaseManager` permission)
-- Database health snapshot: connection status, table count, estimated rows, latest export indicator
-- Visual status blocks and top-table summaries for quicker capacity checks before export/import operations
+- Newly rebuilt operations-deck interface with a distinct look and structure
+- Dashboard-style telemetry rail (connection signal, table/row counts, latest export visibility)
+- Runbook control cards for backup/import/export/reset flows
 - One-click SQL export generation with downloadable file output
 - Guided SQL import flow with optional reset-first mode (requires explicit confirmation)
 - Safe reset operation (`migrate:fresh --seed`) with typed confirmation guard
 - Reset workflow also re-generates Shield permissions and re-seeds role defaults so super_admin starts with all permissions selected
-- Maintenance utilities via UI: `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart`
-- Read-only table size/row snapshot to estimate backup or restore impact
+- Maintenance utilities panel: `cache:clear`, `config:clear`, `view:clear`, `route:clear`, `queue:restart` with command output window
+- Recovery playbook + starter login account reminders shown after reset for faster recovery flow
 
 #### Reports Page
 - Export event reports as CSV/Excel (by date range, category, status)
@@ -585,8 +588,10 @@ updated_at      timestamp
 - Event submission toggle (enable/disable submissions globally)
 - Require email verification toggle
 - Max event duration setting
-- Maintenance mode toggle
+- Maintenance mode toggle (`down` / `up`) with admin recovery-safe behavior
+- During maintenance mode, public routes show 503 while `/admin/*` and `/livewire/*` remain accessible for operators
 - Mail driver settings display (read-only — modified via `.env`)
+- Save action footer uses dedicated padding/separation so controls do not collide with upper settings containers
 - Social login configuration (optional)
 
 ---
@@ -1128,7 +1133,7 @@ eventra/
 │   ├── Filament/                   -- Filament v4 panel classes
 │   │   ├── Pages/
 │   │   │   ├── Dashboard.php
-│   │   │   ├── DatabaseManager.php
+│   │   │   ├── DatabaseManagement.php
 │   │   │   ├── Reports.php
 │   │   │   └── Settings.php
 │   │   ├── Resources/

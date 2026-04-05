@@ -43,7 +43,7 @@
                 <button wire:click="register" dusk="register-button"
                     class="relative w-full group overflow-hidden bg-indigo-600 hover:bg-indigo-500 text-white font-black py-5 px-8 rounded-3xl shadow-[0_20px_40px_rgba(79,70,229,0.3)] hover:shadow-[0_25px_50px_rgba(79,70,229,0.5)] transition-all hover:-translate-y-1 active:scale-[0.98] uppercase tracking-[0.3em] text-sm">
                     <div class="relative z-10 flex items-center justify-center gap-3">
-                        Claim My Spot
+                        Register for Event
                         <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                         </svg>

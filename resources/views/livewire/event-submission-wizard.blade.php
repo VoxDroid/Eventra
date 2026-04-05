@@ -98,29 +98,77 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="space-y-2">
-                            <label for="start_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Start Date & Time</label>
-                            <div class="relative">
-                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
-                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                                    </svg>
-                                </span>
-                                <input type="datetime-local" id="start_date" wire:model.blur="start_date"
-                                    class="wizard-date-input w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider">Start Date & Time</label>
+
+                            <input type="hidden" id="start_date" wire:model.live="start_date">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                                        </svg>
+                                    </span>
+                                    <input type="date" id="start_date_picker" wire:model.live="start_date_date"
+                                        class="wizard-date-input w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                                </div>
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <select id="start_time_picker" wire:model.live="start_date_time"
+                                        class="wizard-time-input w-full appearance-none bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-10 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                                        <option value="">Select time</option>
+                                        @foreach($timeOptions as $timeValue => $timeLabel)
+                                            <option value="{{ $timeValue }}">{{ $timeLabel }}</option>
+                                        @endforeach
+                                    </select>
+                                    <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/90">
+                                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </span>
+                                </div>
                             </div>
                             @error('start_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="space-y-2">
-                            <label for="end_date" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">End Date & Time</label>
-                            <div class="relative">
-                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
-                                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                </span>
-                                <input type="datetime-local" id="end_date" wire:model.blur="end_date"
-                                    class="wizard-date-input w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                            <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider">End Date & Time</label>
+
+                            <input type="hidden" id="end_date" wire:model.live="end_date">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                                        </svg>
+                                    </span>
+                                    <input type="date" id="end_date_picker" wire:model.live="end_date_date"
+                                        class="wizard-date-input w-full bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                                </div>
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/90">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <select id="end_time_picker" wire:model.live="end_date_time"
+                                        class="wizard-time-input w-full appearance-none bg-slate-950/50 border-white/10 rounded-2xl pl-12 pr-10 py-4 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all border-2">
+                                        <option value="">Select time</option>
+                                        @foreach($timeOptions as $timeValue => $timeLabel)
+                                            <option value="{{ $timeValue }}">{{ $timeLabel }}</option>
+                                        @endforeach
+                                    </select>
+                                    <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/90">
+                                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </span>
+                                </div>
                             </div>
                             @error('end_date') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
@@ -316,12 +364,17 @@
             color-scheme: dark;
         }
 
+        #event-submission-wizard .wizard-time-input {
+            color-scheme: dark;
+        }
+
         #event-submission-wizard .wizard-date-input::-webkit-calendar-picker-indicator {
-            filter: invert(1) brightness(1.2);
-            opacity: 0.9;
+            filter: invert(1) brightness(2.4) contrast(1.2);
+            opacity: 1;
             cursor: pointer;
         }
 
+        #event-submission-wizard .wizard-date-input::-webkit-date-and-time-value,
         #event-submission-wizard .wizard-date-input::-webkit-datetime-edit,
         #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-text,
         #event-submission-wizard .wizard-date-input::-webkit-datetime-edit-month-field,

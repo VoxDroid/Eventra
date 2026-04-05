@@ -27,6 +27,7 @@ it('seeds default accounts and core permissions', function () {
     }
 
     expect(Permission::where('name', 'AccessDatabaseManager')->exists())->toBeTrue()
+        ->and(Permission::where('name', 'ManageOrganizationMembers')->exists())->toBeTrue()
         ->and(Permission::where('name', 'ManageSettings')->exists())->toBeTrue()
         ->and(Permission::where('name', 'ExportReports')->exists())->toBeTrue();
 
@@ -67,4 +68,14 @@ it('assigns all existing permissions to super admin by default', function () {
     expect($superAdmin)->not->toBeNull();
     /** @var Role $superAdmin */
     expect($superAdmin->hasPermissionTo('CustomAuditPermission'))->toBeTrue();
+});
+
+it('assigns organization member management permission to admin role', function () {
+    $this->seed(RolesAndPermissionsSeeder::class);
+
+    $adminRole = Role::where('name', 'admin')->first();
+
+    expect($adminRole)->not->toBeNull();
+    /** @var Role $adminRole */
+    expect($adminRole->hasPermissionTo('ManageOrganizationMembers'))->toBeTrue();
 });

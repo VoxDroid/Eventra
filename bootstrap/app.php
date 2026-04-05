@@ -24,6 +24,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'not.banned' => EnsureUserIsNotBanned::class,
             'not.restricted' => EnsureUserIsNotRestricted::class,
         ]);
+
+        // Keep the admin panel reachable during maintenance so operators can bring the app back up.
+        $middleware->preventRequestsDuringMaintenance([
+            'admin',
+            'admin/*',
+            'livewire/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

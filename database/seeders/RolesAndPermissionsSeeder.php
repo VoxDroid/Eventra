@@ -48,6 +48,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'RestrictUser',
             'ModerateComment',
             'AccessDatabaseManager',
+            'ManageOrganizationMembers',
             'ExportReports',
             'ManageSettings',
         ];
@@ -62,6 +63,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'DenyEvent',
             'ModerateComment',
             'AccessDatabaseManager',
+            'ManageOrganizationMembers',
             'ExportReports',
             'ManageSettings',
         ]);

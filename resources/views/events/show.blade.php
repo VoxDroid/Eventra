@@ -107,13 +107,11 @@
                             </div>
                         </div>
 
-                        @auth
-                            <livewire:event-registration :event="$event" />
-                        @else
-                            <a href="{{ route('login') }}" dusk="guest-login-to-register" class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-500/20 transition-all uppercase tracking-widest text-sm">
-                                Sign In to Register
-                            </a>
-                        @endauth
+                        <div class="rounded-2xl border border-indigo-500/20 bg-indigo-500/10 p-5 text-center">
+                            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-indigo-300">Attendance</p>
+                            <p class="mt-2 text-sm font-semibold text-white">Attendance is coordinated by event organizers.</p>
+                            <p class="mt-1 text-xs text-slate-300">Self-registration is no longer available on this page.</p>
+                        </div>
                     </div>
                 </div>
             </aside>

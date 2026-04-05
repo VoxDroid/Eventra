@@ -3,11 +3,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div class="col-span-1 md:col-span-1">
                 <a href="/" class="flex items-center gap-2 mb-6 group">
-                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                    </div>
+                    <img class="h-9 w-9 rounded-lg object-cover shadow-glow group-hover:scale-110 transition-transform" src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}">
                     <span class="text-xl font-extrabold tracking-tighter text-white font-display">EVENTRA</span>
                 </a>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">

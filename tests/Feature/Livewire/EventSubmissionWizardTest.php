@@ -9,6 +9,7 @@
 
 use App\Livewire\EventSubmissionWizard;
 use App\Models\Category;
+use App\Models\Organization;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -74,5 +75,30 @@ test('it can submit the event', function () {
         'title' => 'Final Event',
         'user_id' => $this->user->id,
         'status' => 'pending',
+    ]);
+});
+
+test('it assigns submitted event to the user organization', function () {
+    $organization = Organization::factory()->create(['status' => 'active']);
+    $organization->members()->attach($this->user->id, ['role' => 'owner']);
+
+    Livewire::actingAs($this->user)
+        ->test(EventSubmissionWizard::class)
+        ->set('title', 'Organization Event')
+        ->set('category_id', $this->category->id)
+        ->set('description', 'This is a long enough description for organization event attribution checks.')
+        ->call('nextStep')
+        ->set('venue_id', $this->venue->id)
+        ->set('start_date', now()->addDays(1)->format('Y-m-d H:i:s'))
+        ->set('end_date', now()->addDays(1)->addHours(2)->format('Y-m-d H:i:s'))
+        ->call('nextStep')
+        ->set('max_attendees', 40)
+        ->call('submit')
+        ->assertRedirect(route('events.success'));
+
+    $this->assertDatabaseHas('events', [
+        'title' => 'Organization Event',
+        'user_id' => $this->user->id,
+        'organization_id' => $organization->id,
     ]);
 });

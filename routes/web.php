@@ -28,7 +28,6 @@ Route::get('/venues', [VenueController::class, 'index'])->name('venues.index');
 Route::get('/venues/{venue:slug}', [VenueController::class, 'show'])->name('venues.show');
 
 Route::get('/organizations', [OrganizationController::class, 'index'])->name('organizations.index');
-Route::get('/organizations/{organization:slug}', [OrganizationController::class, 'show'])->name('organizations.show');
 
 // Calendar
 Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
@@ -75,6 +74,7 @@ Route::middleware(['auth', 'verified', 'not.banned'])->group(function () {
 
 // Public Show (moved here to avoid shadowing /events/create)
 Route::get('/events/{event:slug}', [EventController::class, 'show'])->name('events.show');
+Route::get('/organizations/{organization:slug}', [OrganizationController::class, 'show'])->name('organizations.show');
 
 Route::impersonate();
 

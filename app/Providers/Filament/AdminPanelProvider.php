@@ -40,9 +40,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Eventra')
-            ->brandLogo(asset('images/logo.png'))
+            ->brandLogo(asset('logo.png'))
             ->brandLogoHeight('3rem')
-            ->favicon(asset('images/logo.png'))
+            ->favicon(asset('logo.png'))
             ->darkMode(true)
             ->maxContentWidth(Width::Full)
             ->colors([

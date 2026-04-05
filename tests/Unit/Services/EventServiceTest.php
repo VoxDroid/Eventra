@@ -10,6 +10,7 @@
 use App\Helpers\SlugGenerator;
 use App\Models\Category;
 use App\Models\Event;
+use App\Models\Organization;
 use App\Models\User;
 use App\Models\Venue;
 use App\Notifications\EventApprovedNotification;
@@ -57,6 +58,31 @@ it('submit() creates an event with status = pending', function () {
 
     Notification::assertSentTo($this->user, EventSubmittedNotification::class);
     Notification::assertSentTo($admin, EventSubmittedNotification::class);
+});
+
+it('submit() assigns organization_id from organizer membership', function () {
+    Notification::fake();
+
+    Role::create(['name' => 'admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole('admin');
+
+    $organization = Organization::factory()->create(['status' => 'active']);
+    $organization->members()->attach($this->user->id, ['role' => 'owner']);
+
+    $data = [
+        'title' => 'Org Owned Event',
+        'content' => 'Event should be attributed to the organizer organization.',
+        'category_id' => $this->category->id,
+        'venue_id' => $this->venue->id,
+        'start_date' => now()->addDays(1),
+        'end_date' => now()->addDays(1)->addHours(2),
+        'capacity' => 100,
+    ];
+
+    $event = $this->service->submit($data, $this->user);
+
+    expect($event->organization_id)->toBe($organization->id);
 });
 
 it('approve() sets status = approved and records admin details', function () {

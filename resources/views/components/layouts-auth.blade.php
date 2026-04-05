@@ -27,7 +27,7 @@
         <div class="sm:mx-auto sm:w-full sm:max-w-md auth-card-entrance">
             <div class="flex justify-center mb-8">
                 <a href="/" class="flex items-center gap-3 group">
-                    <img class="h-16 w-auto transition-transform group-hover:scale-105 duration-500" src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}">
+                    <img class="h-16 w-auto transition-transform group-hover:scale-105 duration-500" src="{{ asset('logo.png') }}" alt="{{ config('app.name') }}">
                 </a>
             </div>
 

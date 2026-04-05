@@ -1150,6 +1150,12 @@
 - [x] Removed public self-registration controls from event detail pages and replaced with organizer-managed attendance messaging
 - [x] Upgraded Event Submission step 2 with custom date and time picker controls and brighter white date-picker icon treatment
 
+### 7.9.2 Organization Attribution & Branding Pass (April 2026)
+
+- [x] Implemented seamless organization-event attribution, auto-linking new events to the active organizer.s organization
+- [x] Standardized application branding to use public/logo.png for all components, icons, and Filament dashboard
+- [x] Added rigorous Pest test coverage for organization request logic and event attribution
+
 ### 7.10 Pagination Components
 
 - [x] >> `resources/views/components/pagination.blade.php` — custom pagination component:

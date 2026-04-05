@@ -16,6 +16,7 @@ use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -105,6 +106,32 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);
+    }
+
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(Organization::class)
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    public function resolveOrganizationIdForEventSubmission(): ?int
+    {
+        $orderedOrganizations = $this->organizations()
+            ->orderByRaw("case organization_user.role when 'owner' then 0 when 'admin' then 1 else 2 end")
+            ->orderBy('organizations.id');
+
+        $activeOrganizationId = (clone $orderedOrganizations)
+            ->where('organizations.status', 'active')
+            ->value('organizations.id');
+
+        if ($activeOrganizationId !== null) {
+            return (int) $activeOrganizationId;
+        }
+
+        $organizationId = $orderedOrganizations->value('organizations.id');
+
+        return $organizationId === null ? null : (int) $organizationId;
     }
 
     public function comments(): HasMany

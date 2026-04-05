@@ -11,6 +11,7 @@ use App\Models\Attendee;
 use App\Models\Category;
 use App\Models\Comment;
 use App\Models\Event;
+use App\Models\Organization;
 use App\Models\Reaction;
 use App\Models\User;
 use App\Models\Venue;
@@ -184,6 +185,20 @@ it('belongsTo relationship to Category resolves correctly', function () {
 
     expect($event->category->id)->toBe($category->id)
         ->and($event->category)->toBeInstanceOf(Category::class);
+});
+
+it('auto-assigns organization_id from organizer membership on create', function () {
+    $organization = Organization::factory()->create(['status' => 'active']);
+    $user = User::factory()->create();
+    $organization->members()->attach($user->id, ['role' => 'owner']);
+
+    $event = Event::factory()->create([
+        'user_id' => $user->id,
+        'organization_id' => null,
+    ]);
+
+    expect($event->organization_id)->toBe($organization->id)
+        ->and($event->organization)->toBeInstanceOf(Organization::class);
 });
 
 it('belongsTo relationship to Venue resolves correctly', function () {

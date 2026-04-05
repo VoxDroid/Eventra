@@ -27,7 +27,7 @@
                     <div class="flex items-center">
                         <div class="flex-shrink-0">
                             <a href="/" class="flex items-center gap-2 group">
-                                <img class="h-8 w-auto transition-transform group-hover:scale-105" src="{{ asset('images/logo.png') }}" alt="Eventra">
+                                <img class="h-8 w-auto transition-transform group-hover:scale-105" src="{{ asset('logo.png') }}" alt="Eventra">
                                 <span class="text-xl font-bold tracking-tight text-white font-display">Eventra</span>
                             </a>
                         </div>

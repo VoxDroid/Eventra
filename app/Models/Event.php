@@ -31,6 +31,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property string $content
  * @property int $category_id
  * @property int $venue_id
+ * @property int|null $organization_id
  * @property Carbon $start_date
  * @property Carbon $end_date
  * @property int|null $capacity
@@ -51,6 +52,7 @@ class Event extends Model implements HasMedia
         'content',
         'category_id',
         'venue_id',
+        'organization_id',
         'start_date',
         'end_date',
         'capacity',
@@ -82,6 +84,12 @@ class Event extends Model implements HasMedia
                 }
                 $event->slug = $slug;
             }
+
+            if (blank($event->organization_id) && filled($event->user_id)) {
+                $event->organization_id = User::query()
+                    ->find($event->user_id)
+                    ?->resolveOrganizationIdForEventSubmission();
+            }
         });
     }
 
@@ -101,6 +109,12 @@ class Event extends Model implements HasMedia
     public function organizer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /** @return BelongsTo<Organization, $this> */
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 
     /** @return HasMany<Comment, $this> */

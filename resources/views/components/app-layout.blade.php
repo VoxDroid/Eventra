@@ -19,12 +19,8 @@
     <!-- Splash Screen -->
     <div id="splash-overlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950">
         <div id="splash-logo" class="opacity-0 scale-50">
-            <div class="flex items-center gap-4">
-                <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-glow">
-                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                </div>
+            <div class="flex flex-col items-center gap-4">
+                <img src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}" class="h-24 w-24 rounded-3xl object-cover shadow-2xl shadow-indigo-500/30">
                 <span class="text-4xl font-black tracking-tighter text-white font-display">EVENTRA</span>
             </div>
         </div>

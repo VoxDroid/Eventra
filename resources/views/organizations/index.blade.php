@@ -26,7 +26,7 @@
             </div>
         @endif
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(280px,360px))] justify-center gap-8">
             @forelse($organizations as $org)
                 <div class="group bg-slate-900/50 backdrop-blur-md border border-white/5 rounded-3xl overflow-hidden hover:border-indigo-500/50 transition-all duration-500 shadow-xl">
                     <div class="aspect-[16/9] bg-slate-800 relative overflow-hidden">

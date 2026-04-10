@@ -48,7 +48,7 @@
                     </div>
                 </div>
 
-                <div class="mt-8 flex">
+                <div class="mt-8 mb-12 flex items-center">
                     <button type="submit" class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                         Save Profile
                     </button>

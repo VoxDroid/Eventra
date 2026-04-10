@@ -21,7 +21,7 @@
                 <a href="/" class="btn-press group relative px-10 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-bold transition-all shadow-glow flex items-center gap-2">
                     Back to Home
                 </a>
-                <a href="mailto:support@eventra.com" class="btn-press px-10 py-4 rounded-2xl font-bold text-slate-400 border border-white/10 hover:bg-white/5 hover:text-white transition-all">
+                <a href="mailto:izeno.contact@gmail.com" class="btn-press px-10 py-4 rounded-2xl font-bold text-slate-400 border border-white/10 hover:bg-white/5 hover:text-white transition-all">
                     Contact Support
                 </a>
             </div>

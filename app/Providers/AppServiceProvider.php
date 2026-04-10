@@ -11,12 +11,12 @@ namespace App\Providers;
 
 use App\Models\Comment;
 use App\Models\Event;
-use App\Services\DatabaseProvisioner;
 use App\Observers\CommentObserver;
 use App\Observers\EventObserver;
+use App\Services\DatabaseProvisioner;
 use Artesaos\SEOTools\Facades\SEOTools;
-use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -51,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->app['events']->listen(CommandStarting::class, function (CommandStarting $event): void {
-                if (! str_starts_with($event->command, 'migrate')) {
+                if (!str_starts_with($event->command, 'migrate')) {
                     return;
                 }
 

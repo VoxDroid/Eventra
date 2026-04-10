@@ -49,7 +49,7 @@
                             type="url"
                             value="{{ old('website') }}"
                             class="block w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
-                            placeholder="https://example.org"
+                            placeholder="https://voxdroid.vercel.app"
                         >
                         @error('website')
                             <p class="mt-2 text-sm text-rose-400">{{ $message }}</p>
@@ -64,7 +64,7 @@
                             type="email"
                             value="{{ old('email') }}"
                             class="block w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
-                            placeholder="organization@example.org"
+                            placeholder="izeno.contact@gmail.com"
                         >
                         @error('email')
                             <p class="mt-2 text-sm text-rose-400">{{ $message }}</p>

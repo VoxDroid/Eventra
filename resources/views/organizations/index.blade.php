@@ -46,7 +46,7 @@
                         <div class="flex items-center justify-between mt-auto pt-6 border-t border-white/5">
                             <div class="flex items-center gap-2 text-slate-500 text-xs text-xs font-bold uppercase tracking-widest">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
-                                <span>{{ $org->website ?? 'eventra.com' }}</span>
+                                <span>{{ $org->website ?? 'voxdroid.vercel.app' }}</span>
                             </div>
                             <a href="{{ route('organizations.show', $org->slug) }}" class="text-indigo-400 font-bold text-xs uppercase tracking-widest hover:text-indigo-300 transition-colors">Profile →</a>
                         </div>

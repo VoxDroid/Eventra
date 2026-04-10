@@ -31,13 +31,13 @@ class DatabaseProvisioner
 
         $defaultConnection = config('database.default');
 
-        if (! is_string($defaultConnection) || $defaultConnection === '') {
+        if (!is_string($defaultConnection) || $defaultConnection === '') {
             return;
         }
 
         $connection = config("database.connections.{$defaultConnection}");
 
-        if (! is_array($connection)) {
+        if (!is_array($connection)) {
             return;
         }
 
@@ -64,17 +64,17 @@ class DatabaseProvisioner
             return;
         }
 
-        if (! str_starts_with($database, '/')) {
+        if (!str_starts_with($database, '/')) {
             $database = base_path($database);
         }
 
         $directory = dirname($database);
 
-        if (! File::isDirectory($directory)) {
+        if (!File::isDirectory($directory)) {
             File::ensureDirectoryExists($directory);
         }
 
-        if (! File::exists($database)) {
+        if (!File::exists($database)) {
             File::put($database, '');
         }
     }

@@ -35,7 +35,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-12">
                         <div class="bg-indigo-600/5 rounded-3xl p-8 border border-indigo-500/10 hover:bg-indigo-600/10 transition-colors">
                             <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-widest mb-4">Contact Information</h4>
-                            <p class="text-slate-200 font-medium mb-1">{{ $venue->contact_email ?? 'venue@eventra.com' }}</p>
+                            <p class="text-slate-200 font-medium mb-1">{{ $venue->contact_email ?? 'izeno.contact@gmail.com' }}</p>
                             <p class="text-slate-200 font-medium">{{ $venue->contact_phone ?? '+1 (555) 000-0000' }}</p>
                         </div>
                     </div>

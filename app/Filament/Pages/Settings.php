@@ -75,7 +75,7 @@ class Settings extends Page implements HasActions, HasSchemas
     {
         $this->data = [
             'system_name' => Setting::get('system_name', 'Eventra'),
-            'contact_email' => Setting::get('contact_email', 'admin@eventra.local'),
+            'contact_email' => Setting::get('contact_email', 'izeno.contact@gmail.com'),
             'allow_submissions' => (bool) Setting::get('allow_submissions', true),
             'require_email_verification' => (bool) Setting::get('require_email_verification', true),
             'max_event_duration' => (int) Setting::get('max_event_duration', 48),

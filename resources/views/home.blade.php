@@ -73,7 +73,7 @@
             </div>
 
             @if($featuredEvents->isNotEmpty())
-                <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+                <div class="mx-auto mt-16 grid w-full max-w-6xl grid-cols-[repeat(auto-fit,minmax(280px,360px))] justify-center gap-x-8 gap-y-20">
                     @foreach($featuredEvents as $event)
                     <article class="flex flex-col items-start group relative">
                         <div class="relative w-full aspect-[16/9] overflow-hidden rounded-2xl bg-slate-800">
@@ -130,7 +130,7 @@
     <div class="bg-slate-950 py-24 sm:py-32">
         <div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
             <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl font-display mb-12">Search by Category</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(170px,210px))] justify-center gap-4">
                 @forelse($categories as $category)
                     <a href="{{ route('events.index', ['category' => $category->id]) }}"
                        class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-900 border border-white/5 hover:border-indigo-500/50 hover:bg-slate-800/50 transition-all group">
@@ -163,7 +163,7 @@
                 <a href="{{ route('events.index') }}" class="text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">View all events &rarr;</a>
             </div>
 
-            <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(280px,360px))] justify-center gap-x-8 gap-y-12">
                 @forelse($upcomingEvents as $event)
                     <div class="group relative bg-slate-900/40 rounded-3xl p-4 border border-white/5 hover:bg-slate-900 transition-all hover:scale-[1.02] duration-300">
                         <div class="aspect-[4/3] w-full relative rounded-2xl overflow-hidden mb-6">

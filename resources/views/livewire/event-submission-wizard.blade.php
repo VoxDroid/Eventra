@@ -71,7 +71,7 @@
                             <div class="space-y-2">
                                 <label for="slug" class="block text-sm font-bold text-slate-300 uppercase tracking-wider">URL Slug</label>
                                 <div class="flex items-center bg-slate-950/30 border-white/5 rounded-2xl px-5 py-4 text-slate-500 border-2 italic text-sm">
-                                    <span>eventra.com/events/</span>
+                                    <span>voxdroid.vercel.app/events/</span>
                                     <span class="text-indigo-400 font-semibold">{{ $slug ?: '...' }}</span>
                                 </div>
                             </div>

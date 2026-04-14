@@ -15,9 +15,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
 
 class ReactionController extends Controller
 {
+    private const ALLOWED_REACTIONS = ['like', 'love', 'heart', 'fire', 'celebrate', 'clap'];
+
     /**
      * Toggle a reaction on an event.
      */
@@ -30,7 +33,7 @@ class ReactionController extends Controller
         RateLimiter::hit('reactions:'.Auth::id());
 
         $validated = $request->validate([
-            'type' => ['required', 'string', 'max:20'],
+            'type' => ['required', 'string', Rule::in(self::ALLOWED_REACTIONS)],
         ]);
 
         $existing = Reaction::where('target_type', Event::class)

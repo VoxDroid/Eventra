@@ -449,6 +449,7 @@ updated_at      timestamp
   - Step 4: Review & Submit
 - Progress timeline connector is aligned to step indicators for a consistent guided-flow layout on mobile and desktop
 - Venue conflict checker: shows warning if venue is already booked for the requested time slot
+- Submission availability is centrally controlled by the `allow_submissions` setting (disabled state returns 403)
 - Submission creates event with `status = pending` and sends notification to admin
 - User receives email confirmation that their submission is under review
 
@@ -462,10 +463,9 @@ updated_at      timestamp
 - Authenticated users see their own pending events (greyed out / different style)
 
 #### User Profile Page
-- Public profile: avatar, username, bio, events submitted, events attended
-- Private profile edit: update info, change avatar, change password
-- My Events tab: list of submitted events with statuses
-- My Registered Events tab
+- Public profile: avatar, username, bio, and approved submitted events
+- Private profile edit: update core profile fields, avatar, email (with re-verification), and password
+- Dashboard surfaces personal submission counts, recent pending items, and unread notifications
 
 #### Organization Directory & Requests
 - Public organization listing and profile pages

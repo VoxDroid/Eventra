@@ -68,6 +68,25 @@ test('POST /events/{slug}/comments with parent_id creates a reply', function () 
     Notification::assertSentTo($parentComment->user, CommentReplyNotification::class);
 });
 
+test('POST /events/{slug}/comments rejects parent_id from another event', function () {
+    $otherEvent = Event::factory()->create(['status' => 'approved']);
+    $otherEventComment = Comment::factory()->create([
+        'event_id' => $otherEvent->id,
+    ]);
+
+    $response = actingAs($this->user)->post(route('events.comments.store', $this->event->slug), [
+        'content' => 'Attempting cross-event reply.',
+        'parent_id' => $otherEventComment->id,
+    ]);
+
+    $response->assertSessionHasErrors('parent_id');
+    $this->assertDatabaseMissing('comments', [
+        'event_id' => $this->event->id,
+        'parent_id' => $otherEventComment->id,
+        'content' => 'Attempting cross-event reply.',
+    ]);
+});
+
 test('DELETE /comments/{id} soft-deletes comment for owner', function () {
     $comment = Comment::factory()->create(['user_id' => $this->user->id]);
 

@@ -8,8 +8,11 @@
  */
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
@@ -32,14 +35,14 @@ test('user can update profile information', function () {
     $user = User::factory()->create([
         'name' => 'Old Name',
         'username' => 'oldusername',
-        'email' => 'old@example.com',
+        'phone_number' => null,
         'bio' => 'Old bio.',
     ]);
 
     $response = $this->actingAs($user)->patch('/profile/update', [
         'name' => 'New Name',
         'username' => 'newusername',
-        'email' => 'new@example.com',
+        'phone_number' => '+15550001111',
         'bio' => 'New bio.',
     ]);
 
@@ -49,7 +52,7 @@ test('user can update profile information', function () {
     $user->refresh();
     expect($user->name)->toBe('New Name')
         ->and($user->username)->toBe('newusername')
-        ->and($user->email)->toBe('new@example.com')
+        ->and($user->phone_number)->toBe('+15550001111')
         ->and($user->bio)->toBe('New bio.');
 });
 
@@ -60,7 +63,6 @@ test('username must be unique except for the current user', function () {
     $response = $this->actingAs($user)->patch('/profile/update', [
         'name' => 'Some Name',
         'username' => 'taken',
-        'email' => $user->email,
     ]);
 
     $response->assertSessionHasErrors('username');
@@ -69,10 +71,62 @@ test('username must be unique except for the current user', function () {
     $response = $this->actingAs($user)->patch('/profile/update', [
         'name' => 'Some Name',
         'username' => 'myusername',
-        'email' => $user->email,
     ]);
 
     $response->assertSessionHasNoErrors();
+});
+
+test('user can update email and verification is reset', function () {
+    Notification::fake();
+
+    $user = User::factory()->create([
+        'email' => 'old@example.com',
+        'email_verified_at' => now(),
+    ]);
+
+    $response = $this->actingAs($user)->patch('/profile/email', [
+        'email' => 'new@example.com',
+    ]);
+
+    $response->assertSessionHas('status', 'email-updated');
+    $response->assertRedirect('/profile/edit');
+
+    $user->refresh();
+    expect($user->email)->toBe('new@example.com')
+        ->and($user->email_verified_at)->toBeNull();
+
+    Notification::assertSentTo($user, VerifyEmail::class);
+});
+
+test('user can update password with correct current password', function () {
+    $user = User::factory()->create([
+        'password' => Hash::make('old-password'),
+    ]);
+
+    $response = $this->actingAs($user)->patch('/profile/password', [
+        'current_password' => 'old-password',
+        'password' => 'new-strong-password',
+        'password_confirmation' => 'new-strong-password',
+    ]);
+
+    $response->assertSessionHas('status', 'password-updated');
+    $response->assertRedirect('/profile/edit');
+
+    expect(Hash::check('new-strong-password', $user->fresh()->password))->toBeTrue();
+});
+
+test('password update requires correct current password', function () {
+    $user = User::factory()->create([
+        'password' => Hash::make('old-password'),
+    ]);
+
+    $response = $this->actingAs($user)->patch('/profile/password', [
+        'current_password' => 'wrong-password',
+        'password' => 'new-strong-password',
+        'password_confirmation' => 'new-strong-password',
+    ]);
+
+    $response->assertSessionHasErrors('current_password');
 });
 
 test('user can update avatar', function () {

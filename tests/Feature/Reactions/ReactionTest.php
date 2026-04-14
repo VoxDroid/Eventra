@@ -62,6 +62,15 @@ test('POST /events/{slug}/reactions handles different types', function () {
     ]);
 });
 
+test('POST /events/{slug}/reactions rejects unsupported types', function () {
+    $response = actingAs($this->user)->postJson(route('events.reactions.toggle', $this->event->slug), [
+        'type' => 'invalid-reaction',
+    ]);
+
+    $response->assertStatus(422);
+    $response->assertJsonValidationErrors(['type']);
+});
+
 test('POST /events/{slug}/reactions is rate limited', function () {
     RateLimiter::clear('reactions:'.$this->user->id);
 

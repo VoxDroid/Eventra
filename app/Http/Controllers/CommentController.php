@@ -15,6 +15,7 @@ use App\Services\CommentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CommentController extends Controller
 {
@@ -27,11 +28,14 @@ class CommentController extends Controller
     {
         $validated = $request->validate([
             'content' => ['required', 'string', 'min:3', 'max:1000'],
-            'parent_id' => ['nullable', 'exists:comments,id'],
+            'parent_id' => [
+                'nullable',
+                Rule::exists('comments', 'id')->where(fn ($query) => $query->where('event_id', $event->id)),
+            ],
         ]);
 
         if (isset($validated['parent_id'])) {
-            $parent = Comment::findOrFail($validated['parent_id']);
+            $parent = Comment::where('event_id', $event->id)->findOrFail($validated['parent_id']);
             $this->commentService->reply($parent, Auth::user(), $validated['content']);
         } else {
             $this->commentService->post($event, Auth::user(), $validated['content']);
@@ -61,7 +65,7 @@ class CommentController extends Controller
     public function hide(Comment $comment): RedirectResponse
     {
         // Check if user is moderator/admin
-        if (!Auth::user()->hasRole(['super_admin', 'moderator'])) {
+        if (!Auth::user()->hasAnyRole(['super_admin', 'moderator'])) {
             abort(403);
         }
 

@@ -257,7 +257,7 @@
                                     placeholder="e.g., 100">
                                 <div class="absolute right-5 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase text-slate-600 tracking-widest">People</div>
                             </div>
-                            <p class="text-xs text-slate-500 italic mt-1">Leave empty for no limit.</p>
+                            <p class="text-xs text-slate-500 italic mt-1">Use 0 for no limit.</p>
                             @error('max_attendees') <span class="text-rose-500 text-xs font-semibold mt-1 block">{{ $message }}</span> @enderror
                         </div>
                     </div>

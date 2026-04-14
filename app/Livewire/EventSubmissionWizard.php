@@ -11,6 +11,7 @@ namespace App\Livewire;
 
 use App\Models\Category;
 use App\Models\Event;
+use App\Models\Setting;
 use App\Models\Venue;
 use App\Services\EventService;
 use Illuminate\Support\Carbon;
@@ -35,6 +36,10 @@ class EventSubmissionWizard extends Component
 
     public function mount(): void
     {
+        if (!Setting::get('allow_submissions', true)) {
+            abort(403, 'Event submissions are currently disabled.');
+        }
+
         if (Auth::user()->status === 'restricted') {
             abort(403, 'Your account is restricted from submitting events.');
         }

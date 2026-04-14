@@ -10,6 +10,7 @@
 use App\Livewire\EventSubmissionWizard;
 use App\Models\Category;
 use App\Models\Organization;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -101,4 +102,12 @@ test('it assigns submitted event to the user organization', function () {
         'user_id' => $this->user->id,
         'organization_id' => $organization->id,
     ]);
+});
+
+test('it blocks submission wizard when submissions are disabled', function () {
+    Setting::set('allow_submissions', false, 'boolean');
+
+    $this->actingAs($this->user)
+        ->get(route('events.create'))
+        ->assertForbidden();
 });

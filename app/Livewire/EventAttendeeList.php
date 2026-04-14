@@ -42,10 +42,10 @@ class EventAttendeeList extends Component
         $this->dispatch('attendee-updated');
     }
 
-    public function markAsCancelled($id): void
+    public function markAsNoShow($id): void
     {
         $attendee = Attendee::where('event_id', $this->event->id)->findOrFail($id);
-        $attendee->update(['status' => 'cancelled']);
+        $attendee->update(['status' => 'no_show']);
 
         $this->dispatch('attendee-updated');
     }

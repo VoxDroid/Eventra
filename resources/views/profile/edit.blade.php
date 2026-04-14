@@ -9,14 +9,12 @@
         <div class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
             <div>
                 <h2 class="text-base font-semibold leading-7 text-white font-display">Profile Information</h2>
-                <p class="mt-1 text-sm leading-6 text-slate-400">Update your account's profile information and email address.</p>
+                <p class="mt-1 text-sm leading-6 text-slate-400">Update your account details shown to other members.</p>
             </div>
 
             <form action="{{ route('profile.update') }}" method="POST" class="md:col-span-2">
                 @csrf
                 @method('PATCH')
-
-                <input type="hidden" name="email" value="{{ old('email', $user->email) }}">
 
                 <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
                     <div class="sm:col-span-3">
@@ -37,6 +35,16 @@
                         @error('username') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
                     </div>
 
+                    <div class="sm:col-span-3">
+                        <label for="phone_number" class="block text-sm font-medium leading-6 text-slate-300">Phone Number</label>
+                        <div class="mt-2">
+                            <input type="text" name="phone_number" id="phone_number" value="{{ old('phone_number', $user->phone_number) }}"
+                                class="block w-full rounded-lg border-0 bg-white/5 px-4 py-2.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all"
+                                placeholder="Optional">
+                        </div>
+                        @error('phone_number') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                    </div>
+
                     <div class="col-span-full">
                         <label for="bio" class="block text-sm font-medium leading-6 text-slate-300">Bio</label>
                         <div class="mt-2">
@@ -55,6 +63,98 @@
                     @if (session('status') === 'profile-updated')
                         <p class="ml-4 flex items-center text-sm font-medium text-emerald-400 animate-pulse">Saved.</p>
                     @endif
+                </div>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 md:grid-cols-3">
+            <div>
+                <h2 class="text-base font-semibold leading-7 text-white font-display">Email Address</h2>
+                <p class="mt-1 text-sm leading-6 text-slate-400">Update your login email. Changing it requires re-verification.</p>
+            </div>
+
+            <form action="{{ route('profile.email') }}" method="POST" class="md:col-span-2">
+                @csrf
+                @method('PATCH')
+
+                <div class="space-y-6">
+                    <div class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+                        @if ($user->hasVerifiedEmail())
+                            <span class="font-medium text-emerald-400">Email verified.</span>
+                        @else
+                            <span class="font-medium text-amber-400">Email not verified.</span>
+                            <span class="text-slate-400">Check your inbox after saving to verify this address.</span>
+                        @endif
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium leading-6 text-slate-300">Email</label>
+                        <div class="mt-2">
+                            <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" required
+                                class="block w-full rounded-lg border-0 bg-white/5 px-4 py-2.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all">
+                        </div>
+                        @error('email') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="flex items-center">
+                        <button type="submit" class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            Update Email
+                        </button>
+                        @if (session('status') === 'email-updated')
+                            <p class="ml-4 flex items-center text-sm font-medium text-emerald-400 animate-pulse">Email updated.</p>
+                        @endif
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 md:grid-cols-3">
+            <div>
+                <h2 class="text-base font-semibold leading-7 text-white font-display">Password</h2>
+                <p class="mt-1 text-sm leading-6 text-slate-400">Use a strong password that you do not use elsewhere.</p>
+            </div>
+
+            <form action="{{ route('profile.password') }}" method="POST" class="md:col-span-2">
+                @csrf
+                @method('PATCH')
+
+                <div class="grid grid-cols-1 gap-6">
+                    <div>
+                        <label for="current_password" class="block text-sm font-medium leading-6 text-slate-300">Current Password</label>
+                        <div class="mt-2">
+                            <input type="password" name="current_password" id="current_password" autocomplete="current-password" required
+                                class="block w-full rounded-lg border-0 bg-white/5 px-4 py-2.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all">
+                        </div>
+                        @error('current_password') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <div>
+                            <label for="password" class="block text-sm font-medium leading-6 text-slate-300">New Password</label>
+                            <div class="mt-2">
+                                <input type="password" name="password" id="password" autocomplete="new-password" required
+                                    class="block w-full rounded-lg border-0 bg-white/5 px-4 py-2.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all">
+                            </div>
+                            @error('password') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="password_confirmation" class="block text-sm font-medium leading-6 text-slate-300">Confirm Password</label>
+                            <div class="mt-2">
+                                <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password" required
+                                    class="block w-full rounded-lg border-0 bg-white/5 px-4 py-2.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6 transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center">
+                        <button type="submit" class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            Update Password
+                        </button>
+                        @if (session('status') === 'password-updated')
+                            <p class="ml-4 flex items-center text-sm font-medium text-emerald-400 animate-pulse">Password updated.</p>
+                        @endif
+                    </div>
                 </div>
             </form>
         </div>
@@ -93,11 +193,15 @@
     </div>
 
     <script>
-        document.getElementById('avatar-input').onchange = function(evt) {
-            const [file] = this.files;
-            if (file) {
-                document.getElementById('avatar-preview').src = URL.createObjectURL(file);
-            }
+        const avatarInput = document.getElementById('avatar-input');
+
+        if (avatarInput) {
+            avatarInput.onchange = function () {
+                const [file] = this.files;
+                if (file) {
+                    document.getElementById('avatar-preview').src = URL.createObjectURL(file);
+                }
+            };
         }
     </script>
 </x-app-layout>

@@ -13,15 +13,27 @@
                 'color' => 'rose',
                 'shadow' => 'shadow-[0_0_20px_rgba(var(--rose-500-rgb),0.1)]'
             ],
+            'heart' => [
+                'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12.001 4.529c2.349-2.109 5.979-1.962 8.152.343 2.266 2.406 2.2 6.214-.2 8.54l-7.952 7.652-7.952-7.652c-2.4-2.326-2.466-6.134-.2-8.54 2.173-2.305 5.803-2.452 8.152-.343z"></path></svg>',
+                'label' => 'Heart',
+                'color' => 'pink',
+                'shadow' => 'shadow-[0_0_20px_rgba(var(--pink-500-rgb),0.1)]'
+            ],
             'fire' => [
                 'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.99 7.99 0 0120 13a7.99 7.99 0 01-2.343 5.657z"></path></svg>',
                 'label' => 'Fire',
                 'color' => 'amber',
                 'shadow' => 'shadow-[0_0_20px_rgba(var(--amber-500-rgb),0.1)]'
             ],
+            'celebrate' => [
+                'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.5 19.5h15M7.5 16.5V19.5m9-3v3M8.25 9l1.5-1.5M15.75 9l-1.5-1.5M12 8.25V5.25M6.75 13.5h10.5l-1.5-3.75h-7.5l-1.5 3.75z"></path></svg>',
+                'label' => 'Celebrate',
+                'color' => 'sky',
+                'shadow' => 'shadow-[0_0_20px_rgba(var(--sky-500-rgb),0.1)]'
+            ],
             'clap' => [
                 'icon' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
-                'label' => 'Wow',
+                'label' => 'Clap',
                 'color' => 'emerald',
                 'shadow' => 'shadow-[0_0_20px_rgba(var(--emerald-500-rgb),0.1)]'
             ],

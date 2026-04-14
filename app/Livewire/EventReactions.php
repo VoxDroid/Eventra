@@ -17,6 +17,8 @@ use Livewire\Component;
 
 class EventReactions extends Component
 {
+    private const ALLOWED_REACTIONS = ['like', 'love', 'heart', 'fire', 'celebrate', 'clap'];
+
     public Event $event;
 
     public $reactions = [];
@@ -34,6 +36,10 @@ class EventReactions extends Component
     {
         if (!Auth::check()) {
             return $this->redirect('/login');
+        }
+
+        if (!is_string($type) || !in_array($type, self::ALLOWED_REACTIONS, true)) {
+            return;
         }
 
         if (RateLimiter::tooManyAttempts('reactions:'.Auth::id(), 30)) {

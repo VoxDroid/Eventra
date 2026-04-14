@@ -14,7 +14,7 @@
                 <option value="">All Statuses</option>
                 <option value="registered">Registered</option>
                 <option value="attended">Attended</option>
-                <option value="cancelled">Cancelled</option>
+                <option value="no_show">No Show</option>
             </select>
         </div>
     </div>
@@ -55,11 +55,11 @@
                                     $statusClasses = [
                                         'registered' => 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
                                         'attended' => 'bg-green-500/10 text-green-400 border-green-500/20',
-                                        'cancelled' => 'bg-red-500/10 text-red-400 border-red-500/20',
+                                        'no_show' => 'bg-red-500/10 text-red-400 border-red-500/20',
                                     ];
                                 @endphp
                                 <span class="px-2.5 py-1 rounded-lg border text-[9px] font-black uppercase tracking-widest {{ $statusClasses[$attendee->status] ?? 'bg-slate-800 text-slate-400' }}">
-                                    {{ $attendee->status }}
+                                    {{ $attendee->status === 'no_show' ? 'No Show' : $attendee->status }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right space-x-2">
@@ -72,12 +72,12 @@
                                     </button>
                                 @endif
 
-                                @if($attendee->status !== 'cancelled')
-                                    <button wire:click="markAsCancelled({{ $attendee->id }})" class="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg transition-all active:scale-95 group relative">
+                                @if($attendee->status !== 'no_show')
+                                    <button wire:click="markAsNoShow({{ $attendee->id }})" class="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg transition-all active:scale-95 group relative">
                                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
-                                         <span class="absolute bottom-full right-0 mb-2 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-[9px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap uppercase font-bold">Cancel</span>
+                                         <span class="absolute bottom-full right-0 mb-2 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-[9px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap uppercase font-bold">No Show</span>
                                     </button>
                                 @endif
                             </td>

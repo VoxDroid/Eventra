@@ -29,7 +29,7 @@
             <div class="lg:col-span-2 space-y-12">
                 <section class="prose prose-invert prose-indigo max-w-none">
                     <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-indigo-500 pl-4">About the Event</h2>
-                    {!! Str::markdown($event->content) !!}
+                    {!! Str::markdown($event->content ?? '', ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
                 </section>
 
                 {{-- Livewire Components Placeholders --}}

@@ -192,18 +192,21 @@ class EventComments extends Component
 
     public function render()
     {
-        $topLevelCommentsQuery = $this->event->comments()->topLevel();
+        $topLevelCommentsQuery = $this->event->comments()->visible()->topLevel();
         $totalTopLevelComments = (clone $topLevelCommentsQuery)->count();
 
         $comments = $topLevelCommentsQuery
-            ->with(['user', 'replies.user'])
+            ->with([
+                'user',
+                'replies' => fn ($query) => $query->visible()->with('user')->latest(),
+            ])
             ->latest()
             ->take($this->commentsPerPage)
             ->get();
 
         return view('livewire.event-comments', [
             'comments' => $comments,
-            'totalCommentsCount' => $this->event->comments()->count(),
+            'totalCommentsCount' => $this->event->comments()->visible()->count(),
             'hasMoreComments' => $totalTopLevelComments > $comments->count(),
         ]);
     }

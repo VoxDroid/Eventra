@@ -38,6 +38,8 @@ class EventReactions extends Component
             return $this->redirect('/login');
         }
 
+        abort_unless(Auth::user()->isActive(), 403);
+
         if (!\is_string($type) || !\in_array($type, self::ALLOWED_REACTIONS, true)) {
             return;
         }

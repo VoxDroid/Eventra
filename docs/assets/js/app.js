@@ -1,15 +1,15 @@
 (function () {
-  const STORAGE_KEY = "eventra-docs-theme";
+  const STORAGE_KEY = "eventra-theme";
   const root = document.documentElement;
-  const toggleBtn = document.getElementById("theme-toggle");
+  const toggleBtns = Array.from(document.querySelectorAll("[data-theme-toggle], #theme-toggle"));
 
   function applyTheme(mode) {
     const isDark = mode === "dark";
     root.classList.toggle("dark", isDark);
-    if (toggleBtn) {
-      toggleBtn.textContent = isDark ? "LIGHT" : "DARK";
-      toggleBtn.setAttribute("aria-pressed", String(isDark));
-    }
+    toggleBtns.forEach((btn) => {
+      btn.textContent = isDark ? "LIGHT" : "DARK";
+      btn.setAttribute("aria-pressed", String(isDark));
+    });
   }
 
   let saved = null;
@@ -19,15 +19,15 @@
   const initial = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   applyTheme(initial);
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener("click", function () {
       const next = root.classList.contains("dark") ? "light" : "dark";
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch (e) {}
       applyTheme(next);
     });
-  }
+  });
 
   // Active section scrollspy
   const links = Array.from(document.querySelectorAll(".sidebar-nav a"));

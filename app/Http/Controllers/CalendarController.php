@@ -16,6 +16,7 @@ use App\Services\IcsExportService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
 
 class CalendarController extends Controller
@@ -36,12 +37,18 @@ class CalendarController extends Controller
      */
     public function events(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+        $validator = Validator::make($request->all(), [
             'start' => ['required', 'date'],
             'end' => ['required', 'date', 'after_or_equal:start'],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'venue_id' => ['nullable', 'integer', 'exists:venues,id'],
         ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $validated = $validator->validated();
 
         $start = $request->date('start', null, (string) config('app.timezone'))->startOfDay();
         $end = $request->date('end', null, (string) config('app.timezone'))->endOfDay();

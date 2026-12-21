@@ -40,7 +40,6 @@ class VenuesTable
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'active' => 'success',
-                        'inactive' => 'gray',
                         'maintenance' => 'warning',
                         default => 'gray',
                     })

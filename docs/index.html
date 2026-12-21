@@ -19,7 +19,7 @@
   <script>
     (function () {
       try {
-        var s = localStorage.getItem("eventra-docs-theme");
+        var s = localStorage.getItem("eventra-theme");
         if (s === "dark" || (!s && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
         }
@@ -38,7 +38,7 @@
         <span>EVENTRA // DOCS</span>
       </a>
       <div class="header-actions">
-        <button id="theme-toggle" type="button" class="btn" aria-label="Toggle color theme" aria-pressed="false">DARK</button>
+        <button id="theme-toggle" data-theme-toggle type="button" class="btn" aria-label="Toggle color theme" aria-pressed="false">DARK</button>
         <a href="https://github.com/VoxDroid/Eventra" class="btn btn-primary" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>
@@ -101,7 +101,7 @@
               <div class="ledger-title">Verified System Ledger</div>
               <div class="ledger-row"><span>Framework</span><span class="ledger-val">Laravel 13.48</span></div>
               <div class="ledger-row"><span>Admin Panel</span><span class="ledger-val">Filament 5.12 + Shield 4.3</span></div>
-              <div class="ledger-row"><span>Runtime</span><span class="ledger-val">PHP 8.4 / Node 24</span></div>
+              <div class="ledger-row"><span>Runtime</span><span class="ledger-val">PHP 8.3+ (8.4 recommended) / Node 24</span></div>
               <div class="ledger-row"><span>Frontend</span><span class="ledger-val">Tailwind 4 + Vite 8</span></div>
               <div class="ledger-row"><span>Coverage Gate</span><span class="ledger-val">100.00% L / B / P / R / F / C</span></div>
             </div>
@@ -118,29 +118,49 @@
         <h2>Core Capabilities</h2>
         <div class="grid-3">
           <article class="card">
+            <img src="assets/icons/submit.png" width="40" height="40" alt="" class="card-icon-3d" loading="lazy">
             <h3 class="card-title">Multi-Step Event Wizard</h3>
             <p>Livewire <code>EventSubmissionWizard</code> validates event metadata, banner media uploads, organization ownership, and future date ranges before entering the moderation queue.</p>
           </article>
           <article class="card">
+            <img src="assets/icons/venues.png" width="40" height="40" alt="" class="card-icon-3d" loading="lazy">
             <h3 class="card-title">Venue Conflict Detection</h3>
             <p><code>VenueConflictService</code> prevents overlapping bookings for approved and pending events across shared venues, including open-ended schedules and edit exclusions.</p>
           </article>
           <article class="card">
+            <img src="assets/icons/approval.png" width="40" height="40" alt="" class="card-icon-3d" loading="lazy">
             <h3 class="card-title">Approval &amp; Audit Pipeline</h3>
             <p><code>EventService</code> governs submit, approve, deny-with-reason, and cancel transitions, dispatching email and database notifications alongside Spatie activity logs.</p>
           </article>
           <article class="card">
+            <img src="assets/icons/calendar.png" width="40" height="40" alt="" class="card-icon-3d" loading="lazy">
             <h3 class="card-title">Interactive FullCalendar 6</h3>
             <p>Month, week, and list views backed by <code>/calendar/events</code> JSON API, <code>/calendar/feed.ics</code> &amp; per-event <code>.ics</code> RFC 5545 exports, CSV attendee export, category color badges, organizer pending previews, and authenticated modal inspection.</p>
           </article>
           <article class="card">
+            <img src="assets/icons/attendees.png" width="40" height="40" alt="" class="card-icon-3d" loading="lazy">
             <h3 class="card-title">Registrations &amp; Engagement</h3>
             <p>Capacity-aware attendee sign-ups (<code>EventRegistration</code>), organizer check-in rosters (<code>EventAttendeeList</code>), threaded moderated comments, and rate-limited reactions.</p>
           </article>
           <article class="card">
+            <img src="assets/icons/export.png" width="40" height="40" alt="" class="card-icon-3d" loading="lazy">
             <h3 class="card-title">Database &amp; Operations Console</h3>
             <p>Super-admin Settings page supports driver-aware SQLite/MySQL SQL exports, confirmation-gated imports and resets, maintenance mode toggles, and whitelisted Artisan maintenance actions.</p>
           </article>
+        </div>
+        <h3 style="margin-top:2rem;margin-bottom:0.5rem;">Headless Blender 3D In-App Icon Suite</h3>
+        <p>All 10 in-app UI icons are procedurally modeled and rendered in headless Blender 3.4.1 (Cycles CPU, studio 3-point lighting, transparent RGBA PNGs) to pair tactile depth with crisp hairline-canvas typography.</p>
+        <div class="icon-suite-grid">
+          <div class="icon-tile"><img src="assets/icons/calendar.png" width="48" height="48" alt="Calendar 3D icon" loading="lazy"><span>Calendar</span></div>
+          <div class="icon-tile"><img src="assets/icons/events.png" width="48" height="48" alt="Events 3D icon" loading="lazy"><span>Events</span></div>
+          <div class="icon-tile"><img src="assets/icons/venues.png" width="48" height="48" alt="Venues 3D icon" loading="lazy"><span>Venues</span></div>
+          <div class="icon-tile"><img src="assets/icons/organizations.png" width="48" height="48" alt="Organizations 3D icon" loading="lazy"><span>Organizations</span></div>
+          <div class="icon-tile"><img src="assets/icons/submit.png" width="48" height="48" alt="Submit 3D icon" loading="lazy"><span>Submit</span></div>
+          <div class="icon-tile"><img src="assets/icons/bell.png" width="48" height="48" alt="Notifications 3D icon" loading="lazy"><span>Bell</span></div>
+          <div class="icon-tile"><img src="assets/icons/attendees.png" width="48" height="48" alt="Attendees 3D icon" loading="lazy"><span>Attendees</span></div>
+          <div class="icon-tile"><img src="assets/icons/approval.png" width="48" height="48" alt="Approval 3D icon" loading="lazy"><span>Approval</span></div>
+          <div class="icon-tile"><img src="assets/icons/pending.png" width="48" height="48" alt="Pending 3D icon" loading="lazy"><span>Pending</span></div>
+          <div class="icon-tile"><img src="assets/icons/export.png" width="48" height="48" alt="Export 3D icon" loading="lazy"><span>Export</span></div>
         </div>
       </section>
 
@@ -200,7 +220,7 @@
               <tr><td>Reactive UI</td><td>Livewire + Alpine.js</td><td>4.x + 3.x</td><td>Event wizard, search filters, comments, reactions, notification bell</td></tr>
               <tr><td>Styling &amp; Build</td><td>Tailwind CSS + Vite</td><td>4.3.5 + 8.4.4</td><td>Hairline-canvas design tokens, self-hosted typography, asset bundling</td></tr>
               <tr><td>Calendar Engine</td><td>FullCalendar</td><td>6.1.22</td><td>Interactive month, week, and list schedule views</td></tr>
-              <tr><td>Permissions &amp; Media</td><td>Spatie Packages</td><td>Latest</td><td><code>laravel-permission</code>, <code>laravel-medialibrary</code>, <code>laravel-activitylog</code>, <code>laravel-backup</code></td></tr>
+              <tr><td>Permissions &amp; Media</td><td>Spatie Packages</td><td>7.4 / 11.25 / 4.12 / 10.5</td><td><code>laravel-permission 7.4.2</code>, <code>laravel-medialibrary 11.25.1</code>, <code>laravel-activitylog 4.12.3</code>, <code>laravel-backup 10.5.6</code></td></tr>
               <tr><td>Testing &amp; QA</td><td>Pest + PHPStan + Pint</td><td>4.x / 3.16 / 1.33</td><td>315+ automated tests, Level 5 static analysis, Laravel Pint formatting</td></tr>
             </tbody>
           </table>
@@ -302,11 +322,14 @@
             <tbody>
               <tr><td><code>GET</code></td><td><code>/</code></td><td><code>web</code></td><td>Home ledger with live counts, featured events, categories, and upcoming schedule</td></tr>
               <tr><td><code>GET</code></td><td><code>/events</code></td><td><code>web</code></td><td>Public approved event directory with Livewire search, category, and venue filtering</td></tr>
-              <tr><td><code>GET</code></td><td><code>/events/create</code></td><td><code>auth</code>, <code>verified</code>, <code>not.banned</code>, <code>not.restricted</code></td><td>Multi-step Livewire event submission wizard</td></tr>
+              <tr><td><code>GET</code></td><td><code>/events/create</code></td><td><code>auth</code>, <code>verified</code>, <code>not.banned</code>, <code>throttle:submissions</code></td><td>Multi-step Livewire event submission wizard</td></tr>
               <tr><td><code>GET</code></td><td><code>/events/{slug}</code></td><td><code>web</code></td><td>Event detail page (approved public; pending/denied visible to owner and moderators)</td></tr>
               <tr><td><code>GET / PATCH / DELETE</code></td><td><code>/events/{slug}/manage</code>, <code>/events/{slug}</code></td><td><code>auth</code>, <code>verified</code>, <code>not.banned</code></td><td>Organizer/admin management, update, and cancellation</td></tr>
               <tr><td><code>GET</code></td><td><code>/calendar</code></td><td><code>web</code></td><td>Interactive FullCalendar 6 interface</td></tr>
-              <tr><td><code>GET</code></td><td><code>/calendar/events</code></td><td><code>web</code></td><td>JSON feed requiring <code>start</code> and <code>end</code> ISO dates; includes organizer's own pending events</td></tr>
+              <tr><td><code>GET</code></td><td><code>/calendar/feed.ics</code></td><td><code>web</code></td><td>Public RFC 5545 iCalendar feed of approved events</td></tr>
+              <tr><td><code>GET</code></td><td><code>/events/{event:slug}/calendar.ics</code></td><td><code>web</code></td><td>Single event RFC 5545 .ICS download</td></tr>
+              <tr><td><code>GET</code></td><td><code>/events/{event:slug}/attendees/export</code></td><td><code>auth</code>, <code>verified</code>, <code>not.banned</code></td><td>Formula-neutralized attendee CSV export for organizers and admins</td></tr>
+              <tr><td><code>GET</code></td><td><code>/calendar/events</code></td><td><code>web</code></td><td>JSON feed requiring <code>start</code> and <code>end</code> ISO dates (422 JSON on invalid params)</td></tr>
               <tr><td><code>GET</code></td><td><code>/venues</code>, <code>/organizations</code></td><td><code>web</code></td><td>Public venue and organization directories</td></tr>
               <tr><td><code>POST</code></td><td><code>/events/{slug}/comments</code>, <code>/events/{slug}/reactions</code></td><td><code>auth</code>, <code>verified</code>, <code>throttle</code></td><td>Rate-limited commenting (10/min) and reaction toggling (30/min)</td></tr>
               <tr><td><code>GET</code></td><td><code>/admin</code></td><td>Filament auth + <code>canAccessPanel</code></td><td>Filament 5 Admin Panel (Resources, Widgets, Reports, Settings)</td></tr>
@@ -320,7 +343,7 @@
         <h2>Installation &amp; Local Development</h2>
         <h3>Prerequisites</h3>
         <ul>
-          <li>PHP 8.4+ with <code>pdo_sqlite</code> (or <code>pdo_mysql</code>/<code>pdo_pgsql</code>), <code>mbstring</code>, <code>xml</code>, <code>bcmath</code>, <code>intl</code>, <code>gd</code>, <code>curl</code>, <code>zip</code></li>
+          <li>PHP 8.3+ (8.4 recommended) with <code>pdo_sqlite</code> (or <code>pdo_mysql</code>/<code>pdo_pgsql</code>), <code>mbstring</code>, <code>xml</code>, <code>bcmath</code>, <code>intl</code>, <code>gd</code>, <code>curl</code>, <code>zip</code></li>
           <li>Composer 2.8+ and Node.js 24+ with npm</li>
         </ul>
         <h3>Quick Start</h3>

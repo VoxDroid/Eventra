@@ -25,11 +25,14 @@ class Reports extends Page
 
     protected string $view = 'filament.pages.reports';
 
-    public function mount()
+    public static function canAccess(): bool
     {
-        if (!auth()->user()->can('ExportReports')) {
-            abort(403);
-        }
+        return auth()->user()?->can('ExportReports') ?? false;
+    }
+
+    public function mount(): void
+    {
+        abort_unless(auth()->user()?->can('ExportReports'), 403);
     }
 
     protected function getHeaderWidgets(): array
@@ -60,8 +63,11 @@ class Reports extends Page
 
     public function exportEvents()
     {
+        abort_unless(auth()->user()?->can('ExportReports'), 403);
+
         $headers = [
             'Content-type' => 'text/csv',
+            'X-Content-Type-Options' => 'nosniff',
             'Content-Disposition' => 'attachment; filename=events_report_'.now()->format('Ymd').'.csv',
             'Pragma' => 'no-cache',
             'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
@@ -95,8 +101,11 @@ class Reports extends Page
 
     public function exportUsers()
     {
+        abort_unless(auth()->user()?->can('ExportReports'), 403);
+
         $headers = [
             'Content-type' => 'text/csv',
+            'X-Content-Type-Options' => 'nosniff',
             'Content-Disposition' => 'attachment; filename=users_report_'.now()->format('Ymd').'.csv',
             'Pragma' => 'no-cache',
             'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
@@ -114,7 +123,7 @@ class Reports extends Page
                     $user->id,
                     $this->sanitizeCsvCell((string) $user->name),
                     $this->sanitizeCsvCell((string) $user->email),
-                    $user->getRoleNames()->implode(', '),
+                    $this->sanitizeCsvCell((string) $user->getRoleNames()->implode(', ')),
                     $user->status,
                     $user->created_at,
                 ]);

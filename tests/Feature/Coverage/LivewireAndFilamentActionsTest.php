@@ -39,6 +39,8 @@ it('covers EventAttendeeList search, status filter, markAsAttended, and markAsNo
     $a1 = Attendee::factory()->create(['event_id' => $event->id, 'user_id' => $u1->id, 'status' => 'registered']);
     $a2 = Attendee::factory()->create(['event_id' => $event->id, 'user_id' => $u2->id, 'status' => 'registered']);
 
+    $this->actingAs($event->organizer);
+
     Livewire::test(EventAttendeeList::class, ['event' => $event])
         ->set('search', 'Alice')
         ->assertSee('Alice Attendee')

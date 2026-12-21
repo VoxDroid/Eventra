@@ -45,6 +45,8 @@ class EventComments extends Component
             return;
         }
 
+        abort_unless(Auth::user()->isActive(), 403);
+
         if (RateLimiter::tooManyAttempts('comments:'.Auth::id(), 10)) {
             $this->addError('content', 'Too many comments. Please try again in a minute.');
 
@@ -78,6 +80,8 @@ class EventComments extends Component
 
             return;
         }
+
+        abort_unless(Auth::user()->isActive(), 403);
 
         if (RateLimiter::tooManyAttempts('comments:'.Auth::id(), 10)) {
             $this->addError('replyContent', 'Too many replies. Please try again in a minute.');
@@ -119,6 +123,8 @@ class EventComments extends Component
             return;
         }
 
+        abort_unless(Auth::user()->isActive(), 403);
+
         $comment = $this->event->comments()->findOrFail($id);
 
         if ($comment->user_id === Auth::id() || Auth::user()->hasRole('super_admin')) {
@@ -145,6 +151,8 @@ class EventComments extends Component
             return;
         }
 
+        abort_unless(Auth::user()->isActive(), 403);
+
         $comment = $this->event->comments()->findOrFail($id);
 
         if ($comment->user_id !== Auth::id() && !Auth::user()->hasRole('super_admin')) {
@@ -166,6 +174,8 @@ class EventComments extends Component
         if (!Auth::check() || $this->editingCommentId === null) {
             return;
         }
+
+        abort_unless(Auth::user()->isActive(), 403);
 
         $this->validate([
             'editingContent' => 'required|min:3|max:1000',

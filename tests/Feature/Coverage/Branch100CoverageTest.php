@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 
@@ -222,12 +223,17 @@ it('covers DatabaseProvisioner remaining SQLite, MySQL, and Postgres branches', 
 });
 
 it('covers Settings exportDatabase mysql driver and importDatabase false storeAs branches', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     Storage::fake('local');
     $page = new Settings;
 
     // storeAs returning false (not string)
     $falseUpload = Mockery::mock(TemporaryUploadedFile::class);
     $falseUpload->shouldReceive('getClientOriginalExtension')->andReturn('sql');
+    $falseUpload->shouldReceive('getSize')->andReturn(1024);
     $falseUpload->shouldReceive('storeAs')->andReturn(false);
     $page->importUpload = $falseUpload;
     $page->importDatabase();
@@ -248,6 +254,10 @@ it('covers User resolveOrganizationIdForEventSubmission with pending-only organi
 });
 
 it('covers Settings exportDatabase mysql foreign key syntax branch', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     Storage::fake('local');
     $page = new Settings;
 

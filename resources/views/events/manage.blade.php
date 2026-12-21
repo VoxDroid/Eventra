@@ -6,13 +6,13 @@
                     <nav class="flex mb-2" aria-label="Breadcrumb">
                         <ol class="flex items-center space-x-2">
                             <li>
-                                <a href="{{ route('events.index') }}" class="text-[10px] font-black text-[var(--ev-ink-faint)] hover:text-[var(--ev-accent)] uppercase tracking-widest transition-colors">Events</a>
+                                <a href="{{ route('events.index') }}" class="text-[11px] font-black text-[var(--ev-ink-faint)] hover:text-[var(--ev-accent)] uppercase tracking-widest transition-colors">Events</a>
                             </li>
                             <li class="flex items-center space-x-2">
                                 <svg class="h-3 w-3 text-[var(--ev-ink-faint)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
                                 </svg>
-                                <a href="{{ route('events.show', $event->slug) }}" class="text-[10px] font-black text-[var(--ev-ink-faint)] hover:text-[var(--ev-accent)] uppercase tracking-widest transition-colors">Details</a>
+                                <a href="{{ route('events.show', $event->slug) }}" class="text-[11px] font-black text-[var(--ev-ink-faint)] hover:text-[var(--ev-accent)] uppercase tracking-widest transition-colors">Details</a>
                             </li>
                         </ol>
                     </nav>
@@ -20,13 +20,13 @@
                         Manage Event: {{ $event->title }}
                         @php
                             $statusClasses = [
-                                'pending' => 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+                                'pending' => 'bg-amber-500/10 text-[var(--ev-warning)] dark:text-amber-400 border-amber-500/30',
                                 'approved' => 'bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/30',
                                 'denied' => 'bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30',
                                 'cancelled' => 'bg-[var(--ev-surface-subtle)] text-[var(--ev-ink-muted)] border-[var(--ev-border)]',
                             ];
                         @endphp
-                        <span class="px-3 py-1 rounded-sm border text-[10px] uppercase font-black tracking-widest leading-none {{ $statusClasses[$event->status] ?? '' }}">
+                        <span class="px-3 py-1 rounded-sm border text-[11px] uppercase font-black tracking-widest leading-none {{ $statusClasses[$event->status] ?? '' }}">
                             {{ $event->status }}
                         </span>
                     </h1>
@@ -66,7 +66,7 @@
             {{-- Stats Overview --}}
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div class="bg-[var(--ev-surface)] p-6 rounded-sm border border-[var(--ev-border)]">
-                    <span class="text-[10px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Total Attendees</span>
+                    <span class="text-[11px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Total Attendees</span>
                     <span class="text-3xl font-bold text-[var(--ev-ink)]">{{ $event->attendees()->count() }}</span>
                     <div class="mt-2 text-xs font-medium text-[var(--ev-ink-muted)]">
                         @if(($event->capacity ?? 0) > 0)
@@ -78,7 +78,7 @@
                 </div>
 
                 <div class="bg-[var(--ev-surface)] p-6 rounded-sm border border-[var(--ev-border)]">
-                    <span class="text-[10px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Status</span>
+                    <span class="text-[11px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Status</span>
                     <span class="text-3xl font-bold text-[var(--ev-ink)] uppercase">{{ $event->status }}</span>
                     <div class="mt-2 text-xs font-medium text-[var(--ev-ink-muted)]">
                         Awaiting check-ins
@@ -86,7 +86,7 @@
                 </div>
 
                 <div class="bg-[var(--ev-surface)] p-6 rounded-sm border border-[var(--ev-border)]">
-                    <span class="text-[10px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Interactions</span>
+                    <span class="text-[11px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Interactions</span>
                     <span class="text-3xl font-bold text-[var(--ev-ink)]">{{ $event->reactions()->count() }}</span>
                     <div class="mt-2 text-xs font-medium text-[var(--ev-ink-muted)]">
                         Reactions received
@@ -94,7 +94,7 @@
                 </div>
 
                 <div class="bg-[var(--ev-surface)] p-6 rounded-sm border border-[var(--ev-border)]">
-                    <span class="text-[10px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Days Remaining</span>
+                    <span class="text-[11px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest mb-1 block">Days Remaining</span>
                     @php
                         $diff = $event->start_date ? (int) now()->diffInDays($event->start_date, false) : 0;
                     @endphp

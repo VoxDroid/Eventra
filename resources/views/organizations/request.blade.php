@@ -5,7 +5,7 @@
     </x-slot>
 
     <div class="mx-auto max-w-3xl py-10">
-        <div class="rounded-sm border border-[var(--ev-border)] bg-[var(--ev-surface)] p-8 shadow-2xl ">
+        <div class="rounded-sm border border-[var(--ev-border)] bg-[var(--ev-surface)] p-8 shadow-none ">
             <form action="{{ route('organizations.request.store') }}" method="POST" class="space-y-6">
                 @csrf
 
@@ -17,11 +17,11 @@
                         type="text"
                         value="{{ old('name') }}"
                         required
-                        class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--ev-accent)]/30"
+                        class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus-visible:outline-2 focus-visible:outline-[var(--ev-accent)] focus:ring-2 focus:ring-[var(--ev-accent)]/30"
                         placeholder="e.g., Computer Science Society"
-                    >
+                     @error('name') aria-invalid="true" aria-describedby="error-name" @enderror>
                     @error('name')
-                        <p class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
+                        <p id="error-name" role="alert" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -32,11 +32,11 @@
                         name="description"
                         rows="6"
                         required
-                        class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--ev-accent)]/30"
+                        class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus-visible:outline-2 focus-visible:outline-[var(--ev-accent)] focus:ring-2 focus:ring-[var(--ev-accent)]/30"
                         placeholder="Describe the organization, mission, and activities."
-                    >{{ old('description') }}</textarea>
+                     @error('description') aria-invalid="true" aria-describedby="error-description" @enderror>{{ old('description') }}</textarea>
                     @error('description')
-                        <p class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
+                        <p id="error-description" role="alert" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -48,11 +48,11 @@
                             name="website"
                             type="url"
                             value="{{ old('website') }}"
-                            class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--ev-accent)]/30"
+                            class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus-visible:outline-2 focus-visible:outline-[var(--ev-accent)] focus:ring-2 focus:ring-[var(--ev-accent)]/30"
                             placeholder="https://example.org"
-                        >
+                         @error('website') aria-invalid="true" aria-describedby="error-website" @enderror>
                         @error('website')
-                            <p class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
+                            <p id="error-website" role="alert" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -63,11 +63,11 @@
                             name="email"
                             type="email"
                             value="{{ old('email') }}"
-                            class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--ev-accent)]/30"
+                            class="block w-full rounded-sm border border-[var(--ev-border)] bg-[var(--ev-bg)] px-4 py-3 text-[var(--ev-ink)] placeholder:text-[var(--ev-ink-faint)] focus:border-[var(--ev-accent)] focus-visible:outline-2 focus-visible:outline-[var(--ev-accent)] focus:ring-2 focus:ring-[var(--ev-accent)]/30"
                             placeholder="contact@example.org"
-                        >
+                         @error('email') aria-invalid="true" aria-describedby="error-email" @enderror>
                         @error('email')
-                            <p class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
+                            <p id="error-email" role="alert" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                     <a href="{{ route('organizations.index') }}" class="rounded-sm border border-[var(--ev-border)] px-5 py-2.5 text-sm font-semibold text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] transition-colors">
                         Cancel
                     </a>
-                    <button type="submit" class="rounded-sm bg-[var(--ev-accent)] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[var(--ev-accent-hover)] transition-colors">
+                    <button type="submit" class="rounded-sm bg-[var(--ev-accent-btn)] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[var(--ev-accent-hover)] transition-colors">
                         Submit Request
                     </button>
                 </div>

@@ -17,6 +17,7 @@ Eventra is structured as a modular Laravel 13 monolith combining server-rendered
 
 ### 2. Services (`app/Services/`)
 - **`EventService`**: Orchestrates `submit()`, `approve()`, `deny()`, `cancel()`, and unique `generateSlug()`. Dispatches `EventApproved` and `EventDenied` domain events and notifies organizers.
+- **`IcsExportService`**: Builds RFC 5545 `.ics` feeds with CRLF injection protection.
 - **`VenueConflictService`**: Evaluates overlapping `[start_date, end_date]` windows against `approved` and `pending` events at the same venue, handling open-ended events and optional `$excludeEventId` on updates.
 - **`CommentService`**: Handles top-level comments, threaded replies, profanity filtering, moderator hiding, and soft deletion with targeted notifications.
 - **`DatabaseProvisioner`**: Automatically invoked on `migrate*` console commands via `AppServiceProvider` to create missing SQLite files or provision MySQL/PostgreSQL databases safely.
@@ -34,7 +35,7 @@ Eventra is structured as a modular Laravel 13 monolith combining server-rendered
 - `NotificationBell`: Real-time unread notification counter and read-state management.
 
 ### 5. Filament 5 Admin Panel (`app/Filament/`)
-- **6 Resources**: Events, Organizations (with `Add Member` header action), Venues, Categories, Comments, Users, plus Filament Shield Roles and Spatie Activity Log.
+- **7 Resources**: Events, Organizations (with `Add Member` header action), Venues, Categories, Comments, Users, plus Filament Shield Roles and Spatie Activity Log.
 - **7 Widgets**: `StatsOverviewWidget`, `EventsSummaryChart`, `EventTrendChartWidget`, `UserActivityChart` (database-agnostic), `UserRegistrationsWidget`, `VenueUsageChart`, and `LatestPendingEventsWidget`.
 - **Custom Pages**: `Reports` (`ViewReports` streaming CSV exports) and `Settings` (`ManageSettings` general settings, maintenance mode, whitelisted Artisan maintenance commands, SQLite/MySQL SQL export/download, and confirmation-gated import/reset).
 
@@ -42,3 +43,9 @@ Eventra is structured as a modular Laravel 13 monolith combining server-rendered
 - **Tailwind CSS 4 + Vite 8**: Compiled via `@tailwindcss/vite` into `public/build/`.
 - **Design System**: Architectural Hairline-Canvas using semantic `--ev-*` CSS custom properties in `resources/css/app.css` with synchronized Light/Dark switching (`localStorage` + `prefers-color-scheme`) and self-hosted `JetBrainsMono Nerd Font` `.woff2` files.
 - **Calendar**: FullCalendar 6 (`daygrid`, `timegrid`, `list`, `interaction`) consuming `/calendar/events`.
+
+## Services & Filament Resources
+
+- **Core Services**: `EventService`, `VenueConflictService`, `IcsExportService` (RFC 5545 `.ics` export with CRLF injection protection), `DatabaseProvisioner`.
+- **Filament 5 Admin Resources (7)**: `ActivityLogResource`, `AttendeeResource`, `CategoryResource`, `CommentResource`, `EventResource`, `OrganizationResource`, `VenueResource` (plus `UserResource` and custom `Reports`/`Settings` pages).
+- **In-App 3D Icon Suite**: 10 headless Blender 3.4.1 Cycles-rendered 128x128 RGBA PNG icons (`approval`, `attendees`, `bell`, `calendar`, `events`, `export`, `organizations`, `pending`, `submit`, `venues`) rendered via `<x-blender-icon />`.

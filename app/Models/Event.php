@@ -233,6 +233,6 @@ class Event extends Model implements HasMedia
     public function getBannerUrl(string $conversion = 'large'): string
     {
         return $this->getFirstMediaUrl('banner', $conversion)
-            ?: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            ?: asset('images/icons/events.png');
     }
 }

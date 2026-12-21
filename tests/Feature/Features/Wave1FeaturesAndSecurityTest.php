@@ -216,6 +216,10 @@ it('handles multi-word UTF-8 avatar initials and calendar filters', function () 
 
 it('covers remaining Wave 1 branches across reports, calendar, reactions, notifications, security headers, and user helpers', function () {
     // 1. Reports CSV formula neutralization branch
+    $superAdminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $reportAdmin = User::factory()->create();
+    $reportAdmin->assignRole($superAdminRole);
+    $this->actingAs($reportAdmin);
     $superAdmin = User::factory()->create(['name' => '=CMD', 'email_verified_at' => now()]);
     $superAdmin->assignRole('super_admin');
     $reports = new Reports;

@@ -56,4 +56,32 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => window.toggleEventraTheme());
     });
+
+    const mobileToggle = document.querySelector('[data-mobile-menu-toggle]');
+    const mobilePanel = document.getElementById('mobile-nav-panel');
+    if (mobileToggle && mobilePanel) {
+        const iconOpen = mobileToggle.querySelector('[data-mobile-icon="open"]');
+        const iconClose = mobileToggle.querySelector('[data-mobile-icon="close"]');
+
+        const setMobileMenu = (expanded) => {
+            mobileToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            mobilePanel.classList.toggle('hidden', !expanded);
+            if (iconOpen && iconClose) {
+                iconOpen.classList.toggle('hidden', expanded);
+                iconClose.classList.toggle('hidden', !expanded);
+            }
+        };
+
+        mobileToggle.addEventListener('click', () => {
+            const next = mobileToggle.getAttribute('aria-expanded') !== 'true';
+            setMobileMenu(next);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobileToggle.getAttribute('aria-expanded') === 'true') {
+                setMobileMenu(false);
+                mobileToggle.focus();
+            }
+        });
+    }
 });

@@ -43,17 +43,21 @@ $testedClasses = $report->numberOfTestedClassesAndTraits();
 // Regions = unique Xdebug CFG basic-block opcode ranges across app/
 $totalRegions = 0;
 $hitRegions = 0;
+$uncoveredRegions = [];
 $fnCov = $coverage->getData()->functionCoverage();
-foreach ($fnCov as $functions) {
+foreach ($fnCov as $file => $functions) {
     foreach ($functions as $fnName => $fnData) {
-        if (str_starts_with($fnName, '{closure:')) {
-            continue;
-        }
+        $unhit = 0;
         foreach ($fnData->branches as $branch) {
             $totalRegions++;
             if (!empty($branch->hit)) {
                 $hitRegions++;
+            } else {
+                $unhit++;
             }
+        }
+        if ($unhit > 0) {
+            $uncoveredRegions[] = sprintf('  - %s :: %s (%d unhit regions)', basename((string) $file), $fnName, $unhit);
         }
     }
 }
@@ -118,6 +122,10 @@ if ($appRoot !== false) {
 
 if (!empty($uncovered)) {
     echo "\nUncovered files:\n".implode("\n", $uncovered)."\n";
+}
+
+if (!empty($uncoveredRegions)) {
+    echo "\nUncovered regions:\n".implode("\n", $uncoveredRegions)."\n";
 }
 
 if (!empty($missingFiles)) {

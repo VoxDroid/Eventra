@@ -35,6 +35,8 @@ class EventRegistration extends Component
             return $this->redirect('/login');
         }
 
+        abort_unless(Auth::user()->isActive(), 403);
+
         if ($this->event->status !== 'approved') {
             abort(403, 'This event is not available for registration.');
         }
@@ -68,6 +70,10 @@ class EventRegistration extends Component
 
     public function cancel(): void
     {
+        if (!Auth::check()) {
+            return;
+        }
+
         Attendee::where('event_id', $this->event->id)
             ->where('user_id', Auth::id())
             ->delete();

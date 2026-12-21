@@ -57,7 +57,7 @@ class EventSubmissionWizard extends Component
     #[Rule('required|exists:categories,id')]
     public ?int $category_id = null;
 
-    #[Rule('required|min:50')]
+    #[Rule('required|min:50|max:50000')]
     public string $description = '';
 
     // Step 2: Date & Venue
@@ -81,7 +81,7 @@ class EventSubmissionWizard extends Component
     #[Rule('required|integer|min:0')]
     public int $max_attendees = 0;
 
-    #[Rule('nullable|image|max:10240')] // 10MB
+    #[Rule('nullable|image|mimes:jpeg,jpg,png,webp,gif|max:5120')] // 5MB
     public $banner;
 
     public function updatedTitle($value): void
@@ -316,6 +316,9 @@ class EventSubmissionWizard extends Component
 
     public function submit(EventService $eventService)
     {
+        $user = Auth::user();
+        abort_unless($user !== null && $user->isActive() && Setting::get('allow_submissions', true), 403);
+
         if (!app()->environment('testing', 'dusk') && RateLimiter::tooManyAttempts('submissions:'.Auth::id(), 20)) {
             $seconds = RateLimiter::availableIn('submissions:'.Auth::id());
             $this->addError('title', 'Too many event submissions. Please try again in '.\ceil($seconds / 60).' minutes.');

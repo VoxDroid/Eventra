@@ -27,7 +27,7 @@ class EventsSummaryChart extends ChartWidget
                 [
                     'label' => 'Events',
                     'data' => $data->pluck('events_count')->toArray(),
-                    'backgroundColor' => $data->pluck('color')->toArray(),
+                    'backgroundColor' => $data->pluck('color_code')->map(fn (?string $c): string => $c ?: '#C2410C')->toArray(),
                 ],
             ],
             'labels' => $data->pluck('name')->toArray(),

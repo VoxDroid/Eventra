@@ -44,9 +44,9 @@ class CommentsTable
                     ->color('primary'),
                 TextColumn::make('parent_id')
                     ->label('Type')
-                    ->formatStateUsing(fn ($state) => $state ? 'Reply' : 'Comment')
+                    ->state(fn ($record): string => $record->parent_id ? 'Reply' : 'Comment')
                     ->badge()
-                    ->color(fn ($state) => $state ? 'gray' : 'success'),
+                    ->color(fn (string $state): string => $state === 'Reply' ? 'gray' : 'success'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

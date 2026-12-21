@@ -54,8 +54,7 @@ class UserInfolist
                                     ->color(fn (string $state): string => match ($state) {
                                         'active' => 'success',
                                         'restricted' => 'warning',
-                                        'banned' => 'danger',
-                                        default => 'gray',
+                                        default => 'danger',
                                     }),
                                 TextEntry::make('roles.name')
                                     ->badge()

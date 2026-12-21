@@ -21,6 +21,7 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'default_admin_password' => env('EVENTRA_DEFAULT_ADMIN_PASSWORD'),
 
     /*
     |--------------------------------------------------------------------------

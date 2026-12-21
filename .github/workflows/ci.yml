@@ -61,6 +61,9 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
+      - name: Run Composer security audit
+        run: composer audit --no-interaction
+
       - name: Run Laravel Pint code style check
         run: ./vendor/bin/pint --test
 
@@ -98,6 +101,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Run NPM production security audit
+        run: npm audit --omit=dev
 
       - name: Run ESLint
         run: npm run lint

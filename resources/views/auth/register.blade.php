@@ -69,7 +69,7 @@
 
             <div>
                 <button type="submit"
-                    class="flex w-full justify-center rounded-lg bg-[var(--ev-accent-btn)] text-white px-3 py-3 text-sm font-semibold leading-6 shadow-sm hover:bg-[var(--ev-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)] transition-all duration-300 transform active:scale-95  hover:shadow-lg">
+                    class="flex w-full justify-center rounded-lg bg-[var(--ev-accent-btn)] text-white px-3 py-3 text-sm font-semibold leading-6 shadow-sm hover:bg-[var(--ev-accent-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)] transition-all duration-300 transform active:scale-95  hover:shadow-lg">
                     Create Account
                 </button>
             </div>

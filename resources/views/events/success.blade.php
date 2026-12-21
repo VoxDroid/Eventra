@@ -15,7 +15,7 @@
         </p>
 
         <div class="space-y-4">
-            <a href="{{ route('events.index') }}" class="block w-full bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-hover)] font-bold py-4 rounded-sm shadow-none  transition-all hover:-translate-y-1 active:translate-y-0 uppercase tracking-widest text-sm">
+            <a href="{{ route('events.index') }}" class="block w-full bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-btn-hover)] font-bold py-4 rounded-sm shadow-none  transition-all hover:-translate-y-1 active:translate-y-0 uppercase tracking-widest text-sm">
                 Return to Events
             </a>
             <a href="/" class="block w-full text-[var(--ev-ink-faint)] hover:text-[var(--ev-ink)] transition-colors text-xs font-black uppercase tracking-widest">

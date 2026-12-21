@@ -166,7 +166,7 @@ html.dark {
         gap: 0.5rem;
         background-color: var(--ev-surface);
         color: var(--ev-ink);
-        border: 1px solid var(--ev-border-strong);
+        border: 1px solid var(--ev-border-control);
         border-radius: 2px;
         font-weight: 600;
         font-size: 0.8125rem;
@@ -224,18 +224,18 @@ html.dark {
         border: 1px solid var(--ev-border);
     }
 
-    .ev-icon-3d {
-        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
-        filter: drop-shadow(0 2px 3px rgba(14, 16, 18, 0.14));
+    .ev-icon-2d {
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+        filter: drop-shadow(0 1px 0 rgba(20, 21, 24, 0.08));
     }
 
-    .dark .ev-icon-3d {
-        filter: drop-shadow(0 0 1px rgba(242, 240, 234, 0.32)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    .dark .ev-icon-2d {
+        filter: drop-shadow(0 0 0.65px rgba(244, 241, 234, 0.92));
     }
 
-    .group:hover .ev-icon-3d,
-    a:hover > .ev-icon-3d,
-    button:hover > .ev-icon-3d {
+    .group:hover .ev-icon-2d,
+    a:hover > .ev-icon-2d,
+    button:hover > .ev-icon-2d {
         transform: translateY(-2px) scale(1.08);
     }
 
@@ -377,12 +377,36 @@ html.dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ev-icon-3d,
-    .ev-card,
-    .ev-btn-primary,
-    .ev-btn-secondary,
-    .fc .fc-daygrid-event {
-        transition: none !important;
-        transform: none !important;
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
+}
+
+.fc .fc-daygrid-dot-event {
+    display: block !important;
+    padding: 3px 5px !important;
+    white-space: normal !important;
+    line-height: 1.22;
+}
+.fc .fc-daygrid-dot-event .fc-daygrid-event-dot {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+.fc .fc-daygrid-dot-event .fc-event-time {
+    display: inline;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    opacity: 0.82;
+}
+.fc .fc-daygrid-dot-event .fc-event-title {
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 0.6875rem;
+    margin-top: 1px;
 }

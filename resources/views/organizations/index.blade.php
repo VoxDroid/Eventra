@@ -8,7 +8,7 @@
                 <p class="text-[var(--ev-ink-muted)] mt-2">Connecting communities with the world's leading event creators.</p>
             </div>
             @auth
-                <a href="{{ route('organizations.request') }}" class="inline-flex items-center justify-center rounded-sm bg-[var(--ev-accent-btn)] text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-colors">
+                <a href="{{ route('organizations.request') }}" class="inline-flex items-center justify-center rounded-sm bg-[var(--ev-accent-btn)] text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-btn-hover)] transition-colors">
                     Request Organization
                 </a>
             @else

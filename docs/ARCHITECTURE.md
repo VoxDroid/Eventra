@@ -48,4 +48,4 @@ Eventra is structured as a modular Laravel 13 monolith combining server-rendered
 
 - **Core Services**: `EventService`, `VenueConflictService`, `IcsExportService` (RFC 5545 `.ics` export with CRLF injection protection), `DatabaseProvisioner`.
 - **Filament 5 Admin Resources (7)**: `ActivityLogResource`, `AttendeeResource`, `CategoryResource`, `CommentResource`, `EventResource`, `OrganizationResource`, `VenueResource` (plus `UserResource` and custom `Reports`/`Settings` pages).
-- **In-App 3D Icon Suite**: 10 headless Blender 3.4.1 Cycles-rendered 128x128 RGBA PNG icons (`approval`, `attendees`, `bell`, `calendar`, `events`, `export`, `organizations`, `pending`, `submit`, `venues`) rendered via `<x-blender-icon />`.
+- **In-App 2D Outlined Icon Suite**: 10 headless Blender 3.4.1 Cycles-rendered 128x128 RGBA PNG icons (`approval`, `attendees`, `bell`, `calendar`, `events`, `export`, `organizations`, `pending`, `submit`, `venues`) rendered via `<x-blender-icon />`.

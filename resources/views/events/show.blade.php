@@ -130,7 +130,7 @@
 
                         <div class="space-y-3 mb-6" x-data="{ copied: false }">
                             <a href="{{ route('events.ics', $event->slug) }}" class="ev-btn-primary w-full uppercase tracking-wider !text-xs">
-                                <span class="inline-flex items-center justify-center w-6 h-6 bg-[var(--ev-surface)] border border-white/30">
+                                <span class="inline-flex items-center justify-center w-6 h-6 bg-[#FAF8F3] border border-[#1A1D21]/15">
                                     <x-blender-icon name="export" class="w-4 h-4" />
                                 </span>
                                 Add to Calendar (.ICS)

@@ -5,7 +5,7 @@
             <div class="absolute -inset-1 bg-gradient-to-r from-transparent to-transparent rounded-sm blur opacity-25 group-focus-within:opacity-50 transition duration-1000"></div>
             <div class="relative bg-[var(--ev-surface)] rounded-sm border border-[var(--ev-border)] p-1 shadow-none">
                 <textarea wire:model="content" placeholder="Leave a thoughtful comment..."
-                    class="w-full bg-transparent border-none rounded-sm px-6 py-5 text-[var(--ev-ink)] focus:ring-0 transition-all placeholder-slate-600 resize-none min-h-[140px] text-sm leading-relaxed" @error('content') aria-invalid="true" aria-describedby="error-content" @enderror></textarea>
+                    class="w-full bg-transparent border-none rounded-sm px-6 py-5 text-[var(--ev-ink)] focus:ring-0 transition-all placeholder-[var(--ev-ink-faint)] resize-none min-h-[140px] text-sm leading-relaxed" @error('content') aria-invalid="true" aria-describedby="error-content" @enderror></textarea>
 
                 <div class="flex items-center justify-between px-4 py-3 border-t border-[var(--ev-border)] bg-[var(--ev-surface-subtle)] rounded-b-2xl">
                     <div class="flex items-center gap-3 ml-2">
@@ -13,7 +13,7 @@
                         <span class="text-[11px] font-black text-[var(--ev-ink-faint)] uppercase tracking-widest">{{ auth()->user()->username }}</span>
                     </div>
                     <button wire:click="postComment"
-                        class="px-8 py-2.5 bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-hover)] font-black rounded-sm shadow-none  transition-all active:scale-95 text-[11px] uppercase tracking-wider transform">
+                        class="px-8 py-2.5 bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-btn-hover)] font-black rounded-sm shadow-none  transition-all active:scale-95 text-[11px] uppercase tracking-wider transform">
                         Post Discussion
                     </button>
                 </div>
@@ -87,7 +87,7 @@
                                 @error('editingContent') <span role="alert" id="error-editingContent" class="text-[var(--ev-danger)] text-[11px] font-bold block uppercase tracking-wider">{{ $message }}</span> @enderror
                                 <div class="flex justify-end gap-2">
                                     <button wire:click="cancelEditing" class="px-4 py-2 text-[11px] font-black text-[var(--ev-ink-faint)] hover:text-[var(--ev-ink)] uppercase tracking-wider transition-all">Cancel</button>
-                                    <button wire:click="saveEdit" dusk="save-comment-edit-{{ $comment->id }}" class="px-5 py-2 bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-hover)] text-[11px] font-black rounded-sm uppercase tracking-wider transition-all">Save</button>
+                                    <button wire:click="saveEdit" dusk="save-comment-edit-{{ $comment->id }}" class="px-5 py-2 bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-btn-hover)] text-[11px] font-black rounded-sm uppercase tracking-wider transition-all">Save</button>
                                 </div>
                             </div>
                         @else
@@ -110,11 +110,11 @@
                     {{-- Reply Form --}}
                     <div x-show="replyingTo === {{ $comment->id }}" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
                          class="mt-6 ml-4 bg-[var(--ev-bg)] border border-[var(--ev-border)] p-2 rounded-sm shadow-none">
-                        <textarea wire:model="replyContent" placeholder="Write a reply..." class="w-full bg-transparent border-none rounded-sm px-4 py-4 text-sm text-[var(--ev-ink)] focus:ring-0 transition-all placeholder-slate-700 resize-none min-h-[100px]" @error('replyContent') aria-invalid="true" aria-describedby="error-replyContent" @enderror></textarea>
+                        <textarea wire:model="replyContent" placeholder="Write a reply..." class="w-full bg-transparent border-none rounded-sm px-4 py-4 text-sm text-[var(--ev-ink)] focus:ring-0 transition-all placeholder-[var(--ev-ink-faint)] resize-none min-h-[100px]" @error('replyContent') aria-invalid="true" aria-describedby="error-replyContent" @enderror></textarea>
                         @error('replyContent') <span role="alert" id="error-replyContent" class="text-[var(--ev-danger)] text-[11px] font-bold mt-1 ml-4 block uppercase tracking-wider">{{ $message }}</span> @enderror
                         <div class="flex justify-end gap-2 p-2 pt-0">
                             <button @click="replyingTo = null" class="px-5 py-2 text-[11px] font-black text-[var(--ev-ink-faint)] hover:text-[var(--ev-ink)] transition-colors uppercase tracking-wider">Cancel</button>
-                            <button wire:click="postReply({{ $comment->id }})" class="px-6 py-2.5 bg-[var(--ev-accent-btn)] text-white text-[11px] font-black rounded-sm hover:bg-[var(--ev-accent-hover)] transition-all active:scale-95 uppercase tracking-wider shadow-lg ">Post</button>
+                            <button wire:click="postReply({{ $comment->id }})" class="px-6 py-2.5 bg-[var(--ev-accent-btn)] text-white text-[11px] font-black rounded-sm hover:bg-[var(--ev-accent-btn-hover)] transition-all active:scale-95 uppercase tracking-wider shadow-lg ">Post</button>
                         </div>
                     </div>
 
@@ -164,7 +164,7 @@
         @if($hasMoreComments)
             <div class="text-center pt-2">
                 <button wire:click="loadMoreComments" dusk="load-more-comments"
-                    class="px-6 py-3 rounded-sm border border-[var(--ev-border)] text-[11px] font-black text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] hover:border-[var(--ev-accent)] hover:bg-[var(--ev-accent-hover)]/10 transition-all uppercase tracking-wider">
+                    class="px-6 py-3 rounded-sm border border-[var(--ev-border)] text-[11px] font-black text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] hover:border-[var(--ev-accent)] hover:bg-[var(--ev-accent-btn-hover)]/10 transition-all uppercase tracking-wider">
                     Load More Comments
                 </button>
             </div>

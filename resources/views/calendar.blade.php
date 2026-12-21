@@ -52,6 +52,7 @@
                         {{-- Modal Header/Banner --}}
                         <div class="h-48 bg-[var(--ev-surface-subtle)] relative">
                             <img :src="selectedEvent.extendedProps.banner || '/images/icons/calendar.png'"
+                                :alt="selectedEvent.title || 'Event preview'"
                                  class="w-full h-full object-cover">
                             <div class="absolute top-4 left-4">
                                 <span class="px-3 py-1 rounded-lg bg-[var(--ev-accent-btn)] text-white  text-[11px] font-black uppercase" x-text="selectedEvent.extendedProps.category"></span>
@@ -77,7 +78,7 @@
                             </div>
 
                             <div class="flex gap-4">
-                                <a :href="selectedEvent.url" class="flex-1 bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-hover)] font-bold py-3 rounded-sm text-center transition-all">
+                                <a :href="selectedEvent.url" class="flex-1 bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-btn-hover)] font-bold py-3 rounded-sm text-center transition-all">
                                     View Details
                                 </a>
                                 <button @click="showModal = false" class="px-6 py-3 bg-[var(--ev-surface-subtle)] hover:bg-[var(--ev-surface-subtle)] text-[var(--ev-ink)] font-bold rounded-sm transition-all">

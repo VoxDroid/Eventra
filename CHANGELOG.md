@@ -1,8 +1,8 @@
 # Changelog
 
-## [Unreleased] - Wave 2 Lively UI, Blender 3D Icons & Security Hardening
+## [Unreleased] - Wave 2 Lively UI, Blender 2D Outlined Icons & Security Hardening
 
-- Added 10 headless Blender 3.4.1 Cycles 3D in-app icons (`128x128` RGBA PNG, 146.9 KiB total (150,465 bytes)) and `<x-blender-icon>` Blade component.
+- Added 10 headless Blender 3.4.1 orthographic 2D outlined in-app icons (`128x128` RGBA PNG, 130.5 KiB total (133,611 bytes)) and `<x-blender-icon>` Blade component.
 - Hardened RBAC across Filament `Reports`/`Settings`, `EventAttendeeList`, and Livewire mutations; fixed `EventsSummaryChart` `color_code` column bug; added CSP header and `/calendar/events` 422 JSON validation.
 - Upgraded WCAG 2.2 AA contrast tokens (`--ev-accent-btn`), mobile 44px touch targets, guest mobile menu toggle, keyboard modal ARIA, and literal 100.00% L/B/R/F/C coverage including closure regions.
 
@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - **Architectural Hairline-Canvas UI**: Complete frontend and Filament 5 admin panel redesign with synchronized Light (`#F7F6F2`) and Dark (`#0E1012`) themes, Signal Vermilion (`#C2410C`) accent, and self-hosted **JetBrainsMono Nerd Font** (`.woff2` weights 400/500/600/700).
-- **Reimagined Blender 3D Icon & Social Preview**: Headless Blender Cycles rendered 2.5D Eventra monogram calendar tile (`public/logo.png`, `public/favicon.ico`, `public/apple-touch-icon.png`) and 2x-supersampled `1600x800` social preview (`assets/social_preview.png`).
+- **Reimagined Blender 2D Outlined Icon & Social Preview**: Headless Blender Cycles rendered 2D outlined Eventra monogram calendar tile (`public/logo.png`, `public/favicon.ico`, `public/apple-touch-icon.png`) and 2x-supersampled `1600x800` social preview (`assets/social_preview.png`).
 - **100% Coverage Enforcement**: Added `scripts/run_xdebug_coverage.php` (parallel sharded Xdebug `--path-coverage`) and `scripts/verify_coverage.php` enforcing 100.00% Line, Branch, Region, Function, and Class coverage across `app/`.
 - **GitHub Pages Documentation Site**: Added complete static documentation site (`docs/index.html`) with live Playwright screenshots, theme switcher, and scrollspy navigation.
 - **Repository Standards**: Added `AGENTS.md`, `SUPPORT.md`, and automated GitHub Pages deployment workflow (`.github/workflows/pages.yml`).

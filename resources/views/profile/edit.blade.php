@@ -57,7 +57,7 @@
                 </div>
 
                 <div class="mt-8 mb-12 flex items-center">
-                    <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
+                    <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-btn-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
                         Save Profile
                     </button>
                     @if (session('status') === 'profile-updated')
@@ -97,7 +97,7 @@
                     </div>
 
                     <div class="flex items-center">
-                        <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
+                        <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-btn-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
                             Update Email
                         </button>
                         @if (session('status') === 'email-updated')
@@ -148,7 +148,7 @@
                     </div>
 
                     <div class="flex items-center">
-                        <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
+                        <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-btn-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
                             Update Password
                         </button>
                         @if (session('status') === 'password-updated')

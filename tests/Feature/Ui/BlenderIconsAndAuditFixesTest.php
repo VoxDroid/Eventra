@@ -50,6 +50,9 @@ it('renders the blender-icon Blade component with accessible attributes and ship
     $decorative = Blade::render('<x-blender-icon name="calendar" class="w-5 h-5" />');
     expect($decorative)
         ->toContain('/images/icons/calendar.png')
+        ->toContain('ev-icon-2d')
+        ->toContain('decoding="async"')
+        ->toContain('alt=""')
         ->toContain('aria-hidden="true"')
         ->toContain('width="128"')
         ->toContain('height="128"')

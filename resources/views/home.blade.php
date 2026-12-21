@@ -19,7 +19,7 @@
 
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="{{ route('events.index') }}" class="ev-btn-primary inline-flex items-center gap-2 uppercase tracking-wider">
-                        <span class="inline-flex items-center justify-center w-6 h-6 bg-[var(--ev-surface)] border border-white/30"><x-blender-icon name="events" class="w-4 h-4" :eager="true" /></span>
+                        <span class="inline-flex items-center justify-center w-6 h-6 bg-[#FAF8F3] border border-[#1A1D21]/15"><x-blender-icon name="events" class="w-4 h-4" :eager="true" /></span>
                         Browse Events
                     </a>
                     <a href="{{ route('calendar') }}" class="ev-btn-secondary inline-flex items-center gap-2 uppercase tracking-wider">

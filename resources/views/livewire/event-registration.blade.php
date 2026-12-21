@@ -41,7 +41,7 @@
                 </div>
             @else
                 <button wire:click="register" dusk="register-button"
-                    class="relative w-full group overflow-hidden bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-hover)] font-black py-5 px-8 rounded-sm shadow-none transition-all hover:-translate-y-1 active:scale-[0.98] uppercase tracking-wider text-sm">
+                    class="relative w-full group overflow-hidden bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-btn-hover)] font-black py-5 px-8 rounded-sm shadow-none transition-all hover:-translate-y-1 active:scale-[0.98] uppercase tracking-wider text-sm">
                     <div class="relative z-10 flex items-center justify-center gap-3">
                         Register for Event
                         <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true">

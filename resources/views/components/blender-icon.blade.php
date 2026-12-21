@@ -13,5 +13,5 @@
     loading="{{ $eager ? 'eager' : 'lazy' }}"
     decoding="async"
     @if ($alt === '') aria-hidden="true" @endif
-    {{ $attributes->merge(['class' => 'ev-icon-3d inline-block shrink-0 object-contain select-none']) }}
+    {{ $attributes->merge(['class' => 'ev-icon-2d inline-block shrink-0 object-contain select-none']) }}
 >

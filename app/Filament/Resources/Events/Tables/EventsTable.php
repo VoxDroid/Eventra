@@ -46,7 +46,7 @@ class EventsTable
                     ->searchable(),
                 TextColumn::make('category.name')
                     ->badge()
-                    ->color('indigo')
+                    ->color('primary')
                     ->sortable(),
                 TextColumn::make('venue.name')
                     ->sortable()
@@ -54,7 +54,7 @@ class EventsTable
                 TextColumn::make('start_date')
                     ->dateTime()
                     ->sortable()
-                    ->description(fn ($record) => $record->end_date->diffInHours($record->start_date).' hours duration'),
+                    ->description(fn ($record) => ($record->end_date && $record->start_date) ? $record->end_date->diffInHours($record->start_date).' hours duration' : 'TBA'),
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -95,7 +95,7 @@ class EventsTable
                         ->color('success')
                         ->action(function ($record) {
                             $record->update(['status' => 'approved']);
-                            $record->organizer->notify(new EventStatusChangedNotification($record, 'approved'));
+                            $record->organizer?->notify(new EventStatusChangedNotification($record, 'approved'));
                         })
                         ->visible(fn ($record) => $record->status === 'pending'),
                     Action::make('deny')
@@ -108,7 +108,7 @@ class EventsTable
                         ])
                         ->action(function ($record, array $data) {
                             $record->update(['status' => 'denied']);
-                            $record->organizer->notify(new EventStatusChangedNotification($record, 'denied', $data['reason']));
+                            $record->organizer?->notify(new EventStatusChangedNotification($record, 'denied', $data['reason']));
                         })
                         ->visible(fn ($record) => $record->status === 'pending'),
                     Action::make('feature')
@@ -127,9 +127,9 @@ class EventsTable
                         ->requiresConfirmation()
                         ->action(function ($record) {
                             $record->update(['status' => 'cancelled']);
-                            $record->organizer->notify(new EventStatusChangedNotification($record, 'cancelled'));
+                            $record->organizer?->notify(new EventStatusChangedNotification($record, 'cancelled'));
                         })
-                        ->visible(fn ($record) => in_array($record->status, ['pending', 'approved'])),
+                        ->visible(fn ($record) => \in_array($record->status, ['pending', 'approved'])),
                 ]),
             ])
             ->bulkActions([

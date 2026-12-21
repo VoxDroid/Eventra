@@ -28,7 +28,7 @@ class Setting extends Model
 
         switch ($setting->type) {
             case 'boolean':
-                return (bool) $setting->value;
+                return \filter_var($setting->value, FILTER_VALIDATE_BOOLEAN);
             case 'integer':
                 return (int) $setting->value;
             default:

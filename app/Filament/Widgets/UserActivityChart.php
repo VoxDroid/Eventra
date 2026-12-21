@@ -12,7 +12,6 @@ namespace App\Filament\Widgets;
 use App\Models\User;
 use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
-use Illuminate\Support\Facades\DB;
 
 class UserActivityChart extends ChartWidget
 {
@@ -22,25 +21,25 @@ class UserActivityChart extends ChartWidget
 
     protected function getData(): array
     {
-        $data = User::select(
-            DB::raw("DATE_FORMAT(created_at, '%Y-%m') as month"),
-            DB::raw('count(*) as total'),
-        )
+        $grouped = User::query()
             ->where('created_at', '>=', now()->subMonths(12))
-            ->groupBy('month')
-            ->orderBy('month')
-            ->get()
-            ->toArray();
+            ->orderBy('created_at')
+            ->pluck('created_at')
+            ->groupBy(fn ($date) => Carbon::parse($date)->format('Y-m'))
+            ->map(fn ($items) => $items->count());
 
         return [
             'datasets' => [
                 [
                     'label' => 'New Users',
-                    'data' => array_column($data, 'total'),
+                    'data' => $grouped->values()->all(),
                     'fill' => 'start',
                 ],
             ],
-            'labels' => array_map(fn ($item) => Carbon::parse((string) $item['month'])->format('M Y'), $data),
+            'labels' => $grouped->keys()
+                ->map(fn (string $month) => Carbon::parse($month.'-01')->format('M Y'))
+                ->values()
+                ->all(),
         ];
     }
 

@@ -32,6 +32,7 @@ Route::get('/organizations', [OrganizationController::class, 'index'])->name('or
 // Calendar
 Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
 Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
+Route::get('/calendar/feed.ics', [CalendarController::class, 'feed'])->name('calendar.feed');
 
 // Public Events
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
@@ -60,6 +61,7 @@ Route::middleware(['auth', 'verified', 'not.banned'])->group(function () {
     Route::get('/events/success', fn () => view('events.success'))->name('events.success');
 
     Route::get('/events/{event:slug}/manage', [EventController::class, 'manage'])->name('events.manage');
+    Route::get('/events/{event:slug}/attendees/export', [EventController::class, 'exportAttendees'])->name('events.attendees.export');
     Route::patch('/events/{event:slug}', [EventController::class, 'update'])->name('events.update');
     Route::delete('/events/{event:slug}', [EventController::class, 'destroy'])->name('events.destroy');
 
@@ -71,14 +73,18 @@ Route::middleware(['auth', 'verified', 'not.banned'])->group(function () {
     Route::patch('/comments/{comment}/hide', [CommentController::class, 'hide'])->name('comments.hide');
 
     // Reactions
-    Route::post('/events/{event:slug}/reactions', [ReactionController::class, 'toggle'])->name('events.reactions.toggle');
+    Route::post('/events/{event:slug}/reactions', [ReactionController::class, 'toggle'])
+        ->middleware('throttle:reactions')
+        ->name('events.reactions.toggle');
+
+    // Impersonation (restricted to authenticated, verified, non-banned users; User::canImpersonate() enforces super_admin)
+    Route::impersonate();
 });
 
 // Public Show (moved here to avoid shadowing /events/create)
+Route::get('/events/{event:slug}/calendar.ics', [EventController::class, 'ics'])->name('events.ics');
 Route::get('/events/{event:slug}', [EventController::class, 'show'])->name('events.show');
 Route::get('/organizations/{organization:slug}', [OrganizationController::class, 'show'])->name('organizations.show');
-
-Route::impersonate();
 
 require __DIR__.'/auth.php';
 

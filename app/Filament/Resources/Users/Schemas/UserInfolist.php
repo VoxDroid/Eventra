@@ -59,7 +59,7 @@ class UserInfolist
                                     }),
                                 TextEntry::make('roles.name')
                                     ->badge()
-                                    ->color('indigo'),
+                                    ->color('primary'),
                             ]),
 
                         TextEntry::make('bio')

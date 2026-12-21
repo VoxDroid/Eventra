@@ -21,7 +21,7 @@ class VenueController extends Controller
     {
         $venues = Venue::active()->paginate(12);
 
-        return view('venues.index', compact('venues'));
+        return view('venues.index', \compact('venues'));
     }
 
     /**
@@ -31,6 +31,6 @@ class VenueController extends Controller
     {
         $venue->load(['events' => fn ($q) => $q->approved()->latest()]);
 
-        return view('venues.show', compact('venue'));
+        return view('venues.show', \compact('venue'));
     }
 }

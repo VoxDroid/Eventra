@@ -52,7 +52,7 @@ class EventObserver
         if ($this->conflictService->hasConflict(
             $event->venue_id,
             $event->start_date,
-            $event->end_date ?? $event->start_date->addHours(2),
+            $event->end_date ?? $event->start_date->copy()->addHours(2),
             $event->id,
         )) {
             throw ValidationException::withMessages([

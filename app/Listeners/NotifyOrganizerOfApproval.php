@@ -21,6 +21,8 @@ class NotifyOrganizerOfApproval implements ShouldQueue
      */
     public function handle(EventApproved $event): void
     {
-        Mail::to($event->event->organizer->email)->send(new EventApprovedMail($event->event));
+        if ($organizer = $event->event->organizer) {
+            Mail::to($organizer->email)->send(new EventApprovedMail($event->event));
+        }
     }
 }

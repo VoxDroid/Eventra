@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventra — Documentation | Organization Event Management System</title>
+  <meta name="description" content="Eventra is an open-source, organization-focused event management, venue scheduling, and approval workflow system built on Laravel 13, Filament 5, Livewire, Tailwind CSS 4, and FullCalendar 6.">
+  <meta property="og:title" content="Eventra — Organization Event Management System">
+  <meta property="og:description" content="Schedule events, coordinate venues, and govern approvals on Laravel 13 + Filament 5 with 100% test coverage.">
+  <meta property="og:image" content="https://voxdroid.github.io/Eventra/assets/social_preview.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://voxdroid.github.io/Eventra/">
+  <meta property="og:url" content="https://voxdroid.github.io/Eventra/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eventra — Organization Event Management System">
+  <meta name="twitter:description" content="Schedule events, coordinate venues, and govern approvals on Laravel 13 + Filament 5 with 100% test coverage.">
+  <meta name="twitter:image" content="https://voxdroid.github.io/Eventra/assets/social_preview.png">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("eventra-docs-theme");
+        if (s === "dark" || (!s && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to documentation</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand">
+        <img src="assets/logo.png" alt="Eventra logo" width="32" height="32">
+        <span>EVENTRA // DOCS</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="btn" aria-label="Toggle color theme" aria-pressed="false">DARK</button>
+        <a href="https://github.com/VoxDroid/Eventra" class="btn btn-primary" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <p class="sidebar-label">01 / Overview</p>
+        <ul class="sidebar-nav">
+          <li><a href="#overview" class="active" aria-current="location">Introduction</a></li>
+          <li><a href="#features">Core Capabilities</a></li>
+          <li><a href="#screenshots">Live Interface</a></li>
+          <li><a href="#tech-stack">Technology Stack</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-group">
+        <p class="sidebar-label">02 / Architecture</p>
+        <ul class="sidebar-nav">
+          <li><a href="#architecture">System Architecture</a></li>
+          <li><a href="#data-model">Database Schema</a></li>
+          <li><a href="#rbac">RBAC &amp; Permissions</a></li>
+          <li><a href="#routes">Routes &amp; Calendar API</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-group">
+        <p class="sidebar-label">03 / Operations</p>
+        <ul class="sidebar-nav">
+          <li><a href="#installation">Installation &amp; Setup</a></li>
+          <li><a href="#admin-panel">Filament 5 Admin</a></li>
+          <li><a href="#commands">Artisan Commands</a></li>
+          <li><a href="#testing">Testing &amp; 100% Coverage</a></li>
+          <li><a href="#deployment">Production Deployment</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-group">
+        <p class="sidebar-label">04 / Governance</p>
+        <ul class="sidebar-nav">
+          <li><a href="#security">Security Model</a></li>
+          <li><a href="#contributing">Contributing &amp; License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="content">
+      <section id="overview">
+        <div class="hero">
+          <div class="hero-main">
+            <span class="eyebrow">Eventra v2.0 // Architectural Ledger</span>
+            <h1>Organization-focused event management, venue scheduling, and approval workflows.</h1>
+            <p>Eventra is an open-source web platform built on Laravel 13, Filament 5, Livewire, Tailwind CSS 4, Vite 8, and FullCalendar 6. It unifies multi-step event submissions, automated venue conflict detection, attendee registration, community discussions, and granular role-based governance.</p>
+            <div class="hero-cta">
+              <a href="#installation" class="btn btn-primary">Quick Start</a>
+              <a href="#screenshots" class="btn">View Screenshots</a>
+              <a href="https://github.com/VoxDroid/Eventra" class="btn" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </div>
+          <div class="hero-ledger">
+            <div>
+              <div class="ledger-title">Verified System Ledger</div>
+              <div class="ledger-row"><span>Framework</span><span class="ledger-val">Laravel 13.48</span></div>
+              <div class="ledger-row"><span>Admin Panel</span><span class="ledger-val">Filament 5.12 + Shield 4.3</span></div>
+              <div class="ledger-row"><span>Runtime</span><span class="ledger-val">PHP 8.4 / Node 24</span></div>
+              <div class="ledger-row"><span>Frontend</span><span class="ledger-val">Tailwind 4 + Vite 8</span></div>
+              <div class="ledger-row"><span>Coverage Gate</span><span class="ledger-val">100.00% L / B / P / R / F / C</span></div>
+            </div>
+            <div class="ledger-foot">
+              <span>VOXDROID / EVENTRA</span>
+              <span>GPL-3.0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="section-kicker">01 / Capabilities</div>
+        <h2>Core Capabilities</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">Multi-Step Event Wizard</h3>
+            <p>Livewire <code>EventSubmissionWizard</code> validates event metadata, banner media uploads, organization ownership, and future date ranges before entering the moderation queue.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Venue Conflict Detection</h3>
+            <p><code>VenueConflictService</code> prevents overlapping bookings for approved and pending events across shared venues, including open-ended schedules and edit exclusions.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Approval &amp; Audit Pipeline</h3>
+            <p><code>EventService</code> governs submit, approve, deny-with-reason, and cancel transitions, dispatching email and database notifications alongside Spatie activity logs.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Interactive FullCalendar 6</h3>
+            <p>Month, week, and list views backed by <code>/calendar/events</code> JSON API, <code>/calendar/feed.ics</code> &amp; per-event <code>.ics</code> RFC 5545 exports, CSV attendee export, category color badges, organizer pending previews, and authenticated modal inspection.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Registrations &amp; Engagement</h3>
+            <p>Capacity-aware attendee sign-ups (<code>EventRegistration</code>), organizer check-in rosters (<code>EventAttendeeList</code>), threaded moderated comments, and rate-limited reactions.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Database &amp; Operations Console</h3>
+            <p>Super-admin Settings page supports driver-aware SQLite/MySQL SQL exports, confirmation-gated imports and resets, maintenance mode toggles, and whitelisted Artisan maintenance actions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <div class="section-kicker">02 / Interface</div>
+        <h2>Live Application Screenshots</h2>
+        <p>Every view uses the Architectural Hairline-Canvas design system with self-hosted <code>JetBrainsMono Nerd Font</code>, zero external CDN dependencies, and synchronized light and dark palettes.</p>
+        <div class="gallery-grid">
+          <figure class="shot-card">
+            <img src="screenshots/home-light.png" width="1440" height="900" alt="Eventra home page in light theme" loading="lazy">
+            <figcaption class="shot-meta"><strong>Home Ledger (Light)</strong><span>1440 x 900</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/home-dark.png" width="1440" height="900" alt="Eventra home page in dark theme" loading="lazy">
+            <figcaption class="shot-meta"><strong>Home Ledger (Dark)</strong><span>1440 x 900</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/events-light.png" width="1440" height="900" alt="Eventra event directory with Livewire filters" loading="lazy">
+            <figcaption class="shot-meta"><strong>Events Directory</strong><span>Livewire Search</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/calendar-light.png" width="1440" height="900" alt="Eventra FullCalendar schedule view" loading="lazy">
+            <figcaption class="shot-meta"><strong>Interactive Calendar</strong><span>FullCalendar 6</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/event-detail-light.png" width="1440" height="900" alt="Eventra event detail page with discussion and metadata" loading="lazy">
+            <figcaption class="shot-meta"><strong>Event Detail &amp; Discussion</strong><span>Blade + Livewire</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/admin-dashboard.png" width="1440" height="900" alt="Eventra Filament 5 admin dashboard" loading="lazy">
+            <figcaption class="shot-meta"><strong>Filament 5 Admin Panel</strong><span>RBAC &amp; Analytics</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screenshots/mobile-home-light.png" width="390" height="844" alt="Eventra mobile home page in light theme" loading="lazy">
+            <figcaption class="shot-meta"><strong>Mobile Responsive View</strong><span>390 x 844</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="tech-stack">
+        <div class="section-kicker">03 / Stack</div>
+        <h2>Technology Stack</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technology</th>
+                <th>Verified Version</th>
+                <th>Role in Eventra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Backend Runtime</td><td>PHP</td><td>8.4.29</td><td>Typed backend runtime, Pest/PHPUnit, Xdebug path coverage</td></tr>
+              <tr><td>Web Framework</td><td>Laravel</td><td>13.48.0</td><td>Routing, Eloquent ORM, queues, mail, notifications, policies</td></tr>
+              <tr><td>Admin Panel</td><td>Filament + Shield</td><td>5.x + 4.3</td><td>Resources, analytics widgets, CSV reports, RBAC panel</td></tr>
+              <tr><td>Reactive UI</td><td>Livewire + Alpine.js</td><td>4.x + 3.x</td><td>Event wizard, search filters, comments, reactions, notification bell</td></tr>
+              <tr><td>Styling &amp; Build</td><td>Tailwind CSS + Vite</td><td>4.3.5 + 8.4.4</td><td>Hairline-canvas design tokens, self-hosted typography, asset bundling</td></tr>
+              <tr><td>Calendar Engine</td><td>FullCalendar</td><td>6.1.22</td><td>Interactive month, week, and list schedule views</td></tr>
+              <tr><td>Permissions &amp; Media</td><td>Spatie Packages</td><td>Latest</td><td><code>laravel-permission</code>, <code>laravel-medialibrary</code>, <code>laravel-activitylog</code>, <code>laravel-backup</code></td></tr>
+              <tr><td>Testing &amp; QA</td><td>Pest + PHPStan + Pint</td><td>4.x / 3.16 / 1.33</td><td>315+ automated tests, Level 5 static analysis, Laravel Pint formatting</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <div class="section-kicker">04 / Design</div>
+        <h2>System Architecture</h2>
+        <p>Eventra separates domain workflows from HTTP and Livewire presentation layers using focused services, observers, policies, and queued listeners:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Directory</th>
+                <th>Components</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>app/Services/</code></td><td><code>EventService</code>, <code>VenueConflictService</code>, <code>CommentService</code>, <code>DatabaseProvisioner</code>, <code>IcsExportService</code></td><td>Event lifecycle transitions, overlap detection, moderated comments, automatic SQLite/MySQL/PostgreSQL database provisioning on <code>migrate*</code></td></tr>
+              <tr><td><code>app/Models/</code></td><td><code>User</code>, <code>Event</code>, <code>Category</code>, <code>Venue</code>, <code>Organization</code>, <code>Attendee</code>, <code>Comment</code>, <code>Reaction</code>, <code>Setting</code></td><td>Eloquent relationships, scopes (<code>approved</code>, <code>pending</code>, <code>featured</code>, <code>upcoming</code>), Spatie MediaLibrary conversions, inline SVG monogram avatars</td></tr>
+              <tr><td><code>app/Observers/</code></td><td><code>EventObserver</code>, <code>CommentObserver</code></td><td>Unique slug generation, automatic organization assignment, venue conflict validation on update</td></tr>
+              <tr><td><code>app/Policies/</code></td><td><code>EventPolicy</code>, <code>CommentPolicy</code>, <code>UserPolicy</code>, <code>RolePolicy</code></td><td>Fine-grained ownership and Spatie permission enforcement across web controllers and Filament resources</td></tr>
+              <tr><td><code>app/Livewire/</code></td><td><code>EventSearch</code>, <code>EventSubmissionWizard</code>, <code>EventRegistration</code>, <code>EventAttendeeList</code>, <code>EventComments</code>, <code>EventReactions</code>, <code>NotificationBell</code></td><td>Interactive reactive components with per-user rate limiting and authorization checks</td></tr>
+              <tr><td><code>app/Filament/</code></td><td>7 Resources (+ Shield RoleResource), 7 Widgets, <code>Reports</code>, <code>Settings</code></td><td>Full CRUD administration, CSV export streaming, system configuration, and database backup/export/import/reset operations</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="data-model">
+        <div class="section-kicker">05 / Schema</div>
+        <h2>Database Schema</h2>
+        <p>Eventra supports SQLite (default for local development and CI), MySQL/MariaDB, and PostgreSQL. All timestamp and aggregation widgets use database-agnostic queries.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Table</th>
+                <th>Key Columns</th>
+                <th>Relationships</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>users</code></td><td><code>name</code>, <code>username</code>, <code>email</code>, <code>status</code> (active/restricted/banned), <code>bio</code>, <code>deleted_at</code></td><td>Has many <code>events</code>, <code>comments</code>, <code>attendees</code>; belongs to many <code>organizations</code></td></tr>
+              <tr><td><code>organizations</code></td><td><code>name</code>, <code>slug</code>, <code>description</code>, <code>status</code> (pending/active/inactive)</td><td>Belongs to many <code>users</code> (pivot <code>role</code>: owner/admin/member); has many <code>events</code></td></tr>
+              <tr><td><code>venues</code></td><td><code>name</code>, <code>slug</code>, <code>address</code>, <code>capacity</code>, <code>status</code></td><td>Has many <code>events</code></td></tr>
+              <tr><td><code>categories</code></td><td><code>name</code>, <code>slug</code>, <code>color_code</code></td><td>Has many <code>events</code></td></tr>
+              <tr><td><code>events</code></td><td><code>title</code>, <code>slug</code>, <code>content</code>, <code>start_date</code>, <code>end_date</code>, <code>capacity</code>, <code>status</code>, <code>is_featured</code>, <code>denial_reason</code>, <code>approved_by</code></td><td>Belongs to <code>user</code>, <code>category</code>, <code>venue</code>, <code>organization</code>; has many <code>comments</code>, <code>attendees</code>; morphMany <code>reactions</code></td></tr>
+              <tr><td><code>attendees</code></td><td><code>event_id</code>, <code>user_id</code>, <code>status</code> (registered/attended/cancelled), <code>reminder_sent_at</code></td><td>Belongs to <code>event</code> and <code>user</code></td></tr>
+              <tr><td><code>comments</code></td><td><code>event_id</code>, <code>user_id</code>, <code>parent_id</code>, <code>content</code>, <code>is_hidden</code>, <code>hidden_by</code></td><td>Self-referential replies; morphMany <code>reactions</code></td></tr>
+              <tr><td><code>reactions</code></td><td><code>user_id</code>, <code>target_type</code>, <code>target_id</code>, <code>type</code> (like/love/heart/fire/celebrate/clap)</td><td>Polymorphic <code>target</code> (<code>Event</code> or <code>Comment</code>)</td></tr>
+              <tr><td><code>settings</code></td><td><code>key</code>, <code>value</code>, <code>type</code></td><td>Key-value runtime configuration store</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rbac">
+        <div class="section-kicker">06 / Governance</div>
+        <h2>Role-Based Access Control (RBAC)</h2>
+        <p>Powered by Spatie Laravel Permission and Filament Shield, seeded via <code>Database\Seeders\RolesAndPermissionsSeeder</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Admin Panel</th>
+                <th>Event Moderation</th>
+                <th>Comment Moderation</th>
+                <th>Organizations &amp; Users</th>
+                <th>System Settings &amp; DB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Super Admin</strong> (<code>super_admin</code>)</td><td>Full Access</td><td>Full Access</td><td>Full Access</td><td>Full Access</td><td>Full Access (<code>ManageSettings</code>, <code>AccessDatabaseManager</code>)</td></tr>
+              <tr><td><strong>Admin</strong> (<code>admin</code>)</td><td>Allowed</td><td>Approve / Deny / Feature</td><td>Hide / Delete</td><td>Manage Org Members</td><td>Reports Only (No DB Reset)</td></tr>
+              <tr><td><strong>Moderator</strong> (<code>moderator</code>)</td><td>Allowed</td><td>View &amp; Review</td><td>Hide / Delete</td><td>View Only</td><td>Restricted</td></tr>
+              <tr><td><strong>Member</strong> (<code>member</code>)</td><td>Denied (403)</td><td>Submit &amp; Manage Own</td><td>Post / Edit / Delete Own</td><td>Request New Org</td><td>Denied</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="routes">
+        <div class="section-kicker">07 / Endpoints</div>
+        <h2>Web Routes &amp; Calendar JSON API</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>URI</th>
+                <th>Middleware</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td><code>/</code></td><td><code>web</code></td><td>Home ledger with live counts, featured events, categories, and upcoming schedule</td></tr>
+              <tr><td><code>GET</code></td><td><code>/events</code></td><td><code>web</code></td><td>Public approved event directory with Livewire search, category, and venue filtering</td></tr>
+              <tr><td><code>GET</code></td><td><code>/events/create</code></td><td><code>auth</code>, <code>verified</code>, <code>not.banned</code>, <code>not.restricted</code></td><td>Multi-step Livewire event submission wizard</td></tr>
+              <tr><td><code>GET</code></td><td><code>/events/{slug}</code></td><td><code>web</code></td><td>Event detail page (approved public; pending/denied visible to owner and moderators)</td></tr>
+              <tr><td><code>GET / PATCH / DELETE</code></td><td><code>/events/{slug}/manage</code>, <code>/events/{slug}</code></td><td><code>auth</code>, <code>verified</code>, <code>not.banned</code></td><td>Organizer/admin management, update, and cancellation</td></tr>
+              <tr><td><code>GET</code></td><td><code>/calendar</code></td><td><code>web</code></td><td>Interactive FullCalendar 6 interface</td></tr>
+              <tr><td><code>GET</code></td><td><code>/calendar/events</code></td><td><code>web</code></td><td>JSON feed requiring <code>start</code> and <code>end</code> ISO dates; includes organizer's own pending events</td></tr>
+              <tr><td><code>GET</code></td><td><code>/venues</code>, <code>/organizations</code></td><td><code>web</code></td><td>Public venue and organization directories</td></tr>
+              <tr><td><code>POST</code></td><td><code>/events/{slug}/comments</code>, <code>/events/{slug}/reactions</code></td><td><code>auth</code>, <code>verified</code>, <code>throttle</code></td><td>Rate-limited commenting (10/min) and reaction toggling (30/min)</td></tr>
+              <tr><td><code>GET</code></td><td><code>/admin</code></td><td>Filament auth + <code>canAccessPanel</code></td><td>Filament 5 Admin Panel (Resources, Widgets, Reports, Settings)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="installation">
+        <div class="section-kicker">08 / Setup</div>
+        <h2>Installation &amp; Local Development</h2>
+        <h3>Prerequisites</h3>
+        <ul>
+          <li>PHP 8.4+ with <code>pdo_sqlite</code> (or <code>pdo_mysql</code>/<code>pdo_pgsql</code>), <code>mbstring</code>, <code>xml</code>, <code>bcmath</code>, <code>intl</code>, <code>gd</code>, <code>curl</code>, <code>zip</code></li>
+          <li>Composer 2.8+ and Node.js 24+ with npm</li>
+        </ul>
+        <h3>Quick Start</h3>
+        <pre><code>git clone https://github.com/VoxDroid/Eventra.git
+cd Eventra
+
+composer install
+npm install
+
+cp .env.example .env
+php artisan key:generate
+
+# Run migrations and seed default roles, categories, venues, and admin account
+php artisan migrate --seed
+
+# Build frontend assets (Tailwind CSS 4 + Vite 8 + JetBrainsMono Nerd Font)
+npm run build
+
+# Start local development server
+php artisan serve</code></pre>
+        <p>Default seeded Super Admin credentials (change immediately in production): <code>admin@eventra.local</code> / <code>password</code>.</p>
+      </section>
+
+      <section id="admin-panel">
+        <div class="section-kicker">09 / Administration</div>
+        <h2>Filament 5 Admin Panel</h2>
+        <p>The <code>/admin</code> panel is branded with Eventra's Signal Vermilion primary accent (<code>#C2410C</code>), Stone neutral scale, JetBrainsMono Nerd Font CSS hook, and the Blender tile icon.</p>
+        <ul>
+          <li><strong>Resources</strong>: Events (with approve, deny-with-reason, feature, cancel actions), Organizations (with Add Member modal action), Venues, Categories, Comments, Users (ban/unban, restrict/unrestrict), Roles (Filament Shield), and Activity Log.</li>
+          <li><strong>Analytics Widgets</strong>: <code>StatsOverviewWidget</code>, <code>EventsSummaryChart</code>, <code>EventTrendChartWidget</code>, <code>UserActivityChart</code>, <code>UserRegistrationsWidget</code>, <code>VenueUsageChart</code>, and <code>LatestPendingEventsWidget</code>.</li>
+          <li><strong>Reports Page</strong>: Permission-gated (<code>ViewReports</code>) CSV streaming exports for Events, Users, and Venues.</li>
+          <li><strong>Settings Page</strong>: Permission-gated (<code>ManageSettings</code>) general settings, submission/verification toggles, maintenance mode toggle, whitelisted Artisan cache/queue commands, SQLite/MySQL SQL export/download, and confirmation-gated SQL import and full database reset.</li>
+        </ul>
+      </section>
+
+      <section id="commands">
+        <div class="section-kicker">10 / CLI</div>
+        <h2>Artisan Commands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>php artisan events:send-reminders</code></td><td>Sends reminder notifications to registered attendees for upcoming events within 24 hours and stamps <code>reminder_sent_at</code> to prevent duplicates.</td></tr>
+              <tr><td><code>php artisan events:cleanup-expired</code></td><td>Soft-deletes expired events older than 30 days to keep active listings concise while retaining audit records.</td></tr>
+              <tr><td><code>php artisan migrate --seed</code></td><td>Automatically provisions the configured SQLite, MySQL, or PostgreSQL database via <code>DatabaseProvisioner</code> and seeds baseline RBAC and reference data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="testing">
+        <div class="section-kicker">11 / Quality Gate</div>
+        <h2>Testing &amp; 100% Coverage Gate</h2>
+        <p>Eventra enforces a strict quality bar: <strong>100.00% Line, Branch, Region, Function, and Class coverage</strong> across <code>app/</code>, zero PHPStan Level 5 errors, and clean Pint formatting.</p>
+        <pre><code># Fast PCOV line coverage (315+ Pest tests)
+php-pcov ./vendor/bin/pest --coverage
+
+# Full parallel-sharded Xdebug path/branch coverage + strict 100% gate
+php scripts/run_xdebug_coverage.php "$(which php-xdebug)" /tmp/eventra_coverage.cov 2
+php scripts/verify_coverage.php /tmp/eventra_coverage.cov
+
+# Static analysis &amp; code style
+./vendor/bin/phpstan analyze --memory-limit=1G
+./vendor/bin/pint --test
+
+# Frontend lint &amp; production build
+npm run lint
+npm run build</code></pre>
+      </section>
+
+      <section id="deployment">
+        <div class="section-kicker">12 / Production</div>
+        <h2>Production Deployment</h2>
+        <pre><code>composer install --no-dev --optimize-autoloader
+npm ci &amp;&amp; npm run build
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan event:cache
+php artisan migrate --force
+php artisan storage:link</code></pre>
+        <p>Configure a process supervisor (e.g., <code>systemd</code> or Supervisor) for <code>php artisan queue:work</code> and add a system cron entry running <code>php artisan schedule:run</code> every minute for automated event reminders and expired event cleanup. See <code>docs/DEPLOYMENT.md</code> for Nginx and TLS hardening snippets.</p>
+      </section>
+
+      <section id="security">
+        <div class="section-kicker">13 / Hardening</div>
+        <h2>Security Model</h2>
+        <ul>
+          <li><strong>Status Middleware</strong>: <code>EnsureUserIsNotBanned</code> logs out and blocks banned accounts; <code>EnsureUserIsNotRestricted</code> blocks restricted users from submitting events or comments.</li>
+          <li><strong>Rate Limiting</strong>: Explicit per-IP/per-user limiters on login (15/min), registration (3/min), event submissions (20/hr), comments (10/min), and reactions (30/min).</li>
+          <li><strong>XSS &amp; Upload Defense</strong>: Blade output escaping across titles, bios, and comments; validated image MIME types and size limits on avatars and banners; whitelisted Artisan maintenance commands in <code>Settings</code>.</li>
+          <li><strong>Vulnerability Disclosure</strong>: Report security issues privately as described in <code>SECURITY.md</code>.</li>
+        </ul>
+      </section>
+
+      <section id="contributing">
+        <div class="section-kicker">14 / Community</div>
+        <h2>Contributing &amp; License</h2>
+        <p>Contributions are welcome via feature branches and pull requests targeting <code>main</code>. All PRs must maintain 100.00% test coverage across <code>app/</code>, pass PHPStan Level 5 and Pint, and keep documentation aligned 1:1 with implementation. Eventra is licensed under the <strong>GNU General Public License v3.0 (GPL-3.0)</strong>.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>Eventra (EMS) — Copyright &copy; 2026 VoxDroid. Licensed under GPL-3.0.</span>
+    <span><a href="https://github.com/VoxDroid/Eventra" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://github.com/VoxDroid/Eventra/issues" target="_blank" rel="noopener">Issues</a> &middot; <a href="https://github.com/VoxDroid/Eventra/blob/main/LICENSE" target="_blank" rel="noopener">License</a></span>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

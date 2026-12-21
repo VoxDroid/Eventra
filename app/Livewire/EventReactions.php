@@ -38,7 +38,7 @@ class EventReactions extends Component
             return $this->redirect('/login');
         }
 
-        if (!is_string($type) || !in_array($type, self::ALLOWED_REACTIONS, true)) {
+        if (!\is_string($type) || !\in_array($type, self::ALLOWED_REACTIONS, true)) {
             return;
         }
 

@@ -104,7 +104,7 @@ class ActivityLogResource extends Resource
                     ->schema([
                         TextEntry::make('properties')
                             ->label('')
-                            ->formatStateUsing(fn ($state) => json_encode($state, JSON_PRETTY_PRINT))
+                            ->formatStateUsing(fn ($state) => \json_encode($state, JSON_PRETTY_PRINT))
                             ->fontFamily('mono')
                             ->size('xs')
                             ->color('gray'),

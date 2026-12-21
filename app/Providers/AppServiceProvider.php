@@ -51,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->app['events']->listen(CommandStarting::class, function (CommandStarting $event): void {
-                if (!str_starts_with($event->command, 'migrate')) {
+                if (!\str_starts_with($event->command, 'migrate')) {
                     return;
                 }
 
@@ -60,7 +60,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if ($this->app->environment('dusk', 'dusk.local', 'testing')) {
-            if (class_exists(Telescope::class)) {
+            if (\class_exists(Telescope::class)) {
                 Telescope::stopRecording();
             }
         }

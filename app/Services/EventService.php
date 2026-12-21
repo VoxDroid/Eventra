@@ -38,7 +38,7 @@ class EventService
             $organizer->notify(new EventSubmittedNotification($event));
 
             // Notify Admins
-            $admins = User::role('admin')->get();
+            $admins = User::whereHas('roles', fn ($query) => $query->whereIn('name', ['admin', 'super_admin']))->get();
             Notification::send($admins, new EventSubmittedNotification($event));
 
             return $event;
@@ -56,7 +56,7 @@ class EventService
             'approved_at' => now(),
         ]);
 
-        $event->organizer->notify(new EventApprovedNotification($event));
+        $event->organizer?->notify(new EventApprovedNotification($event));
     }
 
     /**
@@ -69,7 +69,7 @@ class EventService
             'reason' => $reason,
         ]);
 
-        $event->organizer->notify(new EventDeniedNotification($event, $reason));
+        $event->organizer?->notify(new EventDeniedNotification($event, $reason));
     }
 
     /**
@@ -93,7 +93,7 @@ class EventService
      */
     public function isFull(Event $event): bool
     {
-        if ($event->capacity === 0) {
+        if ($event->capacity === null || $event->capacity <= 0) {
             return false; // Unlimited capacity
         }
 

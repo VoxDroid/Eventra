@@ -97,12 +97,52 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
         return $this->getFirstMediaUrl('avatars') ?: null;
     }
 
-    public function getAvatarUrl(): string
+    public function canImpersonate(): bool
     {
-        return $this->getFirstMediaUrl('avatars', 'thumb')
-            ?: 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&color=7F9CF5&background=EBF4FF';
+        return $this->hasRole('super_admin') && $this->isActive();
     }
 
+    public function canBeImpersonated(): bool
+    {
+        return !$this->hasRole('super_admin');
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('avatars')
+            ->singleFile()
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+    }
+
+    public function getAvatarUrl(): string
+    {
+        $mediaUrl = $this->getFirstMediaUrl('avatars', 'thumb');
+        if ($mediaUrl !== '') {
+            return $mediaUrl;
+        }
+
+        $trimmed = \trim((string) $this->name);
+        if ($trimmed === '') {
+            $initials = 'EV';
+        } else {
+            $parts = \preg_split('/\s+/u', $trimmed) ?: [];
+            if (\count($parts) >= 2) {
+                $initials = \mb_strtoupper(\mb_substr($parts[0], 0, 1, 'UTF-8').\mb_substr($parts[1], 0, 1, 'UTF-8'), 'UTF-8');
+            } else {
+                $initials = \mb_strtoupper(\mb_substr($trimmed, 0, 2, 'UTF-8'), 'UTF-8');
+            }
+        }
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">'
+            .'<rect width="80" height="80" fill="#141518"/>'
+            .'<rect x="3" y="3" width="74" height="74" fill="none" stroke="#C2410C" stroke-width="3"/>'
+            .'<text x="40" y="48" text-anchor="middle" fill="#F7F6F2" font-family="monospace" font-size="26" font-weight="700">'
+            .\htmlspecialchars($initials, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+            .'</text></svg>';
+
+        return 'data:image/svg+xml;base64,'.\base64_encode($svg);
+    }
+
+    /** @return HasMany<Event, $this> */
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);

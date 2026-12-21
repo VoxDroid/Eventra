@@ -1,9 +1,9 @@
 <x-app-layout>
     <div class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 overflow-hidden">
         <div class="relative mb-12 animate-error-fade">
-            <span class="text-[12rem] sm:text-[16rem] font-black text-white/[0.03] select-none leading-none tracking-tighter">400</span>
+            <span class="text-[7rem] sm:text-[12rem] lg:text-[16rem] font-black text-[var(--ev-ink)]/[0.03] select-none leading-none tracking-tighter">400</span>
             <div class="absolute inset-0 flex items-center justify-center">
-                <div class="w-24 h-24 bg-amber-500/10 rounded-full flex items-center justify-center border border-amber-500/20 shadow-[0_0_50px_-12px_rgba(245,158,11,0.3)]">
+                <div class="w-24 h-24 bg-amber-500/10 rounded-full flex items-center justify-center border border-amber-500/20 shadow-none -12px_rgba(245,158,11,0.3)]">
                     <svg class="w-12 h-12 text-amber-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -12,17 +12,17 @@
         </div>
 
         <div class="animate-error-slide">
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-6 tracking-tight font-display">Bad Request</h1>
-            <p class="text-slate-400 max-w-lg mx-auto mb-12 text-lg leading-relaxed">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-[var(--ev-ink)] mb-6 tracking-tight font-display">Bad Request</h1>
+            <p class="text-[var(--ev-ink-muted)] max-w-lg mx-auto mb-12 text-lg leading-relaxed">
                 The request could not be understood by the server due to malformed syntax. Please check your input and try again.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <a href="/" class="btn-press group relative px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-bold transition-all shadow-glow flex items-center gap-2">
+                <a href="/" class="btn-press group relative px-8 py-4 bg-[var(--ev-accent)] text-white hover:bg-[var(--ev-accent-hover)] rounded-sm font-bold transition-all  flex items-center gap-2">
                     <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
                     Back to Home
                 </a>
-                <button onclick="window.history.back()" class="btn-press px-8 py-4 rounded-2xl font-bold text-slate-400 border border-white/10 hover:bg-white/5 hover:text-white transition-all">
+                <button onclick="window.history.back()" class="btn-press px-8 py-4 rounded-sm font-bold text-[var(--ev-ink-muted)] border border-[var(--ev-border)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)] transition-all">
                     Previous Page
                 </button>
             </div>

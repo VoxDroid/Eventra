@@ -2,22 +2,21 @@
 
 ## Supported Versions
 
-We only provide security updates for the current major version of Eventra.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x     | :white_check_mark: |
-| < 1.0   | :x:                |
+| Version | Supported |
+| --- | --- |
+| 2.x (`main`) | Yes |
+| 1.x | Security fixes via upgrade to 2.x |
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability within Eventra, please send an e-mail to our security team via [security@eventra.local](mailto:security@eventra.local). All security vulnerabilities will be promptly addressed.
+If you discover a security vulnerability in **Eventra** (including authentication bypass, RBAC escalation, XSS, SQL injection, CSRF, or unsafe file upload handling), please report it privately:
 
-Please include the following in your report:
+1. Use **GitHub Private Vulnerability Reporting** on `https://github.com/VoxDroid/Eventra/security/advisories/new`, or
+2. Email the maintainer directly at `izeno.contact@gmail.com` with the subject `[SECURITY] Eventra: <short summary>`.
 
--   Type of issue (e.g., SQL injection, XSS, etc.)
--   Location of the issue (URL, component, or parameter)
--   Steps to reproduce the issue
--   Any potential impact or data exposure
+Please include:
+- A clear description of the vulnerability and affected route, Livewire component, or Filament resource.
+- Step-by-step reproduction instructions or proof-of-concept payload.
+- Potential impact and any suggested remediation.
 
-Please do not disclose the vulnerability publicly until we have had a chance to address it. We will acknowledge your report within 48 hours and provide a timeline for a resolution.
+Do **not** open a public GitHub issue for undisclosed security vulnerabilities. We aim to acknowledge reports within 48 hours and coordinate a fix and advisory before public disclosure.

@@ -136,8 +136,8 @@ class EventSubmissionWizard extends Component
     {
         if ($this->venue_id && $this->start_date && $this->end_date) {
             // Simple check to ensure basic date-time format before parsing
-            if (!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $this->start_date) ||
-                !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $this->end_date)) {
+            if (!\preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $this->start_date) ||
+                !\preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $this->end_date)) {
                 $this->hasConflict = false;
 
                 return;
@@ -253,7 +253,7 @@ class EventSubmissionWizard extends Component
 
         for ($hour = 0; $hour < 24; $hour++) {
             foreach ([0, 15, 30, 45] as $minute) {
-                $value = sprintf('%02d:%02d', $hour, $minute);
+                $value = \sprintf('%02d:%02d', $hour, $minute);
                 $options[$value] = Carbon::createFromTime($hour, $minute)->format('h:i A');
             }
         }
@@ -295,7 +295,7 @@ class EventSubmissionWizard extends Component
                         try {
                             $start = Carbon::parse($this->start_date);
                             $end = Carbon::parse($value);
-                            if ($end->isBefore($start)) {
+                            if ($end->lessThanOrEqualTo($start)) {
                                 $fail('The end date must be a date after the start date.');
                             }
                         } catch (\Throwable $e) {
@@ -311,14 +311,14 @@ class EventSubmissionWizard extends Component
 
     public function previousStep(): void
     {
-        $this->currentStep--;
+        $this->currentStep = \max(1, $this->currentStep - 1);
     }
 
     public function submit(EventService $eventService)
     {
         if (!app()->environment('testing', 'dusk') && RateLimiter::tooManyAttempts('submissions:'.Auth::id(), 20)) {
             $seconds = RateLimiter::availableIn('submissions:'.Auth::id());
-            $this->addError('title', 'Too many event submissions. Please try again in '.ceil($seconds / 60).' minutes.');
+            $this->addError('title', 'Too many event submissions. Please try again in '.\ceil($seconds / 60).' minutes.');
 
             return;
         }

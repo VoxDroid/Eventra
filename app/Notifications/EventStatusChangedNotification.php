@@ -32,7 +32,7 @@ class EventStatusChangedNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $statusLabel = ucfirst($this->status);
+        $statusLabel = \ucfirst($this->status);
 
         $message = (new MailMessage)
             ->subject("Event Status Updated: {$this->event->title}")

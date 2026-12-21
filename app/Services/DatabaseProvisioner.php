@@ -18,6 +18,11 @@ class DatabaseProvisioner
 {
     protected static bool $hasBootstrapped = false;
 
+    public static function resetBootstrapState(): void
+    {
+        self::$hasBootstrapped = false;
+    }
+
     /**
      * Ensure the default connection's database exists before migration commands run.
      */
@@ -31,13 +36,13 @@ class DatabaseProvisioner
 
         $defaultConnection = config('database.default');
 
-        if (!is_string($defaultConnection) || $defaultConnection === '') {
+        if (!\is_string($defaultConnection) || $defaultConnection === '') {
             return;
         }
 
         $connection = config("database.connections.{$defaultConnection}");
 
-        if (!is_array($connection)) {
+        if (!\is_array($connection)) {
             return;
         }
 
@@ -49,6 +54,16 @@ class DatabaseProvisioner
             'pgsql' => $this->ensurePostgresDatabaseExists($connection),
             default => null,
         };
+    }
+
+    /**
+     * Create a PDO instance for server-level provisioning.
+     */
+    protected function createPdo(string $dsn, string $username, string $password): PDO
+    {
+        return new PDO($dsn, $username, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        ]);
     }
 
     /**
@@ -64,11 +79,11 @@ class DatabaseProvisioner
             return;
         }
 
-        if (!str_starts_with($database, '/')) {
+        if (!\str_starts_with($database, '/')) {
             $database = base_path($database);
         }
 
-        $directory = dirname($database);
+        $directory = \dirname($database);
 
         if (!File::isDirectory($directory)) {
             File::ensureDirectoryExists($directory);
@@ -107,14 +122,12 @@ class DatabaseProvisioner
         }
 
         try {
-            $pdo = new PDO($dsn, $username, $password, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            ]);
+            $pdo = $this->createPdo($dsn, $username, $password);
         } catch (PDOException $exception) {
             throw new RuntimeException('Unable to connect to the MySQL server to provision the database.', previous: $exception);
         }
 
-        $safeDatabase = str_replace('`', '``', $database);
+        $safeDatabase = \str_replace('`', '``', $database);
         $statement = "CREATE DATABASE IF NOT EXISTS `{$safeDatabase}`";
 
         if ($this->isSafeMysqlToken($charset) && $this->isSafeMysqlToken($collation)) {
@@ -146,9 +159,7 @@ class DatabaseProvisioner
         $dsn = "pgsql:host={$host};port={$port};dbname={$maintenanceDatabase}";
 
         try {
-            $pdo = new PDO($dsn, $username, $password, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            ]);
+            $pdo = $this->createPdo($dsn, $username, $password);
         } catch (PDOException $exception) {
             throw new RuntimeException('Unable to connect to the PostgreSQL server to provision the database.', previous: $exception);
         }
@@ -160,12 +171,12 @@ class DatabaseProvisioner
             return;
         }
 
-        $safeDatabase = str_replace('"', '""', $database);
+        $safeDatabase = \str_replace('"', '""', $database);
         $pdo->exec("CREATE DATABASE \"{$safeDatabase}\"");
     }
 
     protected function isSafeMysqlToken(string $token): bool
     {
-        return (bool) preg_match('/^[a-zA-Z0-9_]+$/', $token);
+        return (bool) \preg_match('/^[a-zA-Z0-9_]+$/', $token);
     }
 }

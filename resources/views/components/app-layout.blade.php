@@ -1,62 +1,58 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-950">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    {!! SEOTools::generate() !!}
+
     <title>{{ config('app.name', 'Eventra') }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('logo.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('eventra-theme');
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
-    <!-- Styles & Scripts -->
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/splash.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full font-sans antialiased text-slate-200 selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen flex flex-col overflow-x-hidden">
-    <!-- Splash Screen -->
-    <div id="splash-overlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950">
-        <div id="splash-logo" class="opacity-0 scale-50">
-            <div class="flex flex-col items-center gap-4">
-                <img src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}" class="h-24 w-24 rounded-3xl object-cover shadow-2xl shadow-indigo-500/30">
-                <span class="text-4xl font-black tracking-tighter text-white font-display">EVENTRA</span>
-            </div>
-        </div>
-    </div>
+<body class="min-h-screen flex flex-col bg-[var(--ev-bg)] text-[var(--ev-ink)] font-sans antialiased overflow-x-hidden">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--ev-accent)] focus:text-white focus:text-xs focus:font-bold">
+        Skip to content
+    </a>
+
     @impersonating
-        <div class="bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white shadow-md relative z-[60]">
-            <span>You are currently impersonating <strong>{{ Auth::user()->name }}</strong>.</span>
-            <a href="{{ route('impersonate.leave') }}" class="ml-4 underline hover:text-indigo-100 transition-colors" data-turbo="false">Stop Impersonating</a>
+        <div class="bg-[var(--ev-accent)] px-4 py-2 text-center text-xs font-semibold text-white border-b border-[var(--ev-border-strong)] relative z-[60]">
+            <span>IMPERSONATING: <strong>{{ Auth::user()->name }}</strong></span>
+            <a href="{{ route('impersonate.leave') }}" class="ml-4 underline hover:opacity-80" data-turbo="false">Stop Impersonating</a>
         </div>
     @endImpersonating
 
-    <div class="flex-grow flex flex-col">
-        <x-navigation />
+    <x-navigation />
 
-        @if (isset($header))
-            <header class="bg-slate-950/50 border-b border-white/5 backdrop-blur-sm">
-                <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-                    <div class="fade-in-up">
-                        {{ $header }}
-                    </div>
-                </div>
-            </header>
-        @endif
-
-        <main class="flex-grow">
-            <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                <div class="page-content">
-                    {{ $slot }}
-                </div>
+    @if (isset($header))
+        <header class="border-b border-[var(--ev-border)] bg-[var(--ev-surface)]">
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                {{ $header }}
             </div>
-        </main>
+        </header>
+    @endif
 
-        <x-footer />
-    </div>
+    <main id="main-content" class="grow">
+        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+            {{ $slot }}
+        </div>
+    </main>
+
+    <x-footer />
 
     @stack('scripts')
 </body>

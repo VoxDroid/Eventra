@@ -1,22 +1,37 @@
-# Changelog - Eventra (EMS)
+# Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to **Eventra** are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2026-03-29
-
-Initial production-ready release of the Eventra Management System.
+## [2.0.0] - 2026-12-21
 
 ### Added
+- **Architectural Hairline-Canvas UI**: Complete frontend and Filament 5 admin panel redesign with synchronized Light (`#F7F6F2`) and Dark (`#0E1012`) themes, Signal Vermilion (`#C2410C`) accent, and self-hosted **JetBrainsMono Nerd Font** (`.woff2` weights 400/500/600/700).
+- **Reimagined Blender 3D Icon & Social Preview**: Headless Blender Cycles rendered 2.5D Eventra monogram calendar tile (`public/logo.png`, `public/favicon.ico`, `public/apple-touch-icon.png`) and 2x-supersampled `1600x800` social preview (`assets/social_preview.png`).
+- **100% Coverage Enforcement**: Added `scripts/run_xdebug_coverage.php` (parallel sharded Xdebug `--path-coverage`) and `scripts/verify_coverage.php` enforcing 100.00% Line, Branch, Region, Function, and Class coverage across `app/`.
+- **GitHub Pages Documentation Site**: Added complete static documentation site (`docs/index.html`) with live Playwright screenshots, theme switcher, and scrollspy navigation.
+- **Repository Standards**: Added `AGENTS.md`, `SUPPORT.md`, and automated GitHub Pages deployment workflow (`.github/workflows/pages.yml`).
+- **Inline SVG Monogram Avatars**: Replaced external `ui-avatars.com` fallback in `User::getAvatarUrl()` with zero-network inline SVG monogram badges.
 
--   **Event Management**: Multi-step submission wizard, venue conflict detection, and admin approval workflow.
--   **User System**: Registration with email verification, profile management, and role-based access control (RBAC) via Filament Shield.
--   **Directory Listings**: Modern, searchable views for Venues and Organizations.
--   **Interactive Calendar**: FullCalendar v6 integration with category-based styling.
--   **Community Features**: Threaded comments, polymorphic reactions (likes/dislikes), and real-time notifications.
--   **Admin Dashboard**: Powerful administrative panel for managing all system resources and monitoring activity.
--   **Premium UI/UX**: Custom dark glassmorphic theme with Tailwind CSS v4 and GSAP animations.
--   **Security**: Rate limiting, XSS protection, and comprehensive automated testing suite.
--   **Documentation**: Detailed installation, architecture, and deployment guides.
+### Changed
+- **Core Stack Upgrade**: Upgraded from Laravel 12 / Filament 4 / Tailwind 3 to **Laravel 13.48.0**, **Filament 5**, **Filament Shield 4.3**, **Livewire 4**, **Pest 4**, **PHPUnit 12.5**, **Larastan 3.16**, **Tailwind CSS 4.3.5**, **Vite 8.4.4**, **FullCalendar 6.1.22**, and **PHP 8.4 / Node 24**.
+- **Composer Metadata**: Updated package name to `voxdroid/eventra` and license to `GPL-3.0-or-later`.
+- **FullCalendar Skin**: Harmonized FullCalendar controls and active states to `--ev-*` hairline tokens.
+
+### Fixed
+- **Database-Agnostic Analytics**: Replaced MySQL-only `DATE_FORMAT()` in `UserActivityChart` with PHP-side grouping so SQLite and PostgreSQL work without errors.
+- **SQLite Database Export**: Fixed `Settings::exportDatabase()` to emit `PRAGMA foreign_keys = OFF/ON` on SQLite and strip Laravel 13's `main.` schema prefix via `Schema::getTableListing(schemaQualified: false)`.
+- **Guest Notification Bell**: Initialized `$notifications = []` and `$unreadCount = 0` in `NotificationBell` to prevent null iteration errors for unauthenticated visitors.
+- **Malformed Wizard Dates**: Guarded `Carbon::parse()` in `event-submission-wizard.blade.php` against partial or invalid date strings.
+- **Mobile Navigation Drawer**: Added `[x-cloak]` rule in `resources/css/app.css` so mobile menus stay collapsed prior to Alpine hydration.
+- **Event Detail Hero Contrast**: Corrected event detail hero heading contrast over dark banner scrims.
+- **Test Determinism**: Froze `Carbon::setTestNow()` in `VenueConflictServiceTest` to eliminate wall-clock race conditions under Xdebug.
+
+### Removed
+- Removed legacy unused files (`check_db.php`, `.env.temp`, `.env.dusk.local`, `database/migrations/backup/`), blocking splash screen overlay, `animate.css`, `gsap`, and unused `LoginController::showForgotPasswordForm()`.
+
+## [1.0.0] - 2026-03-30
+
+### Added
+- Initial public release of Eventra (EMS) on Laravel 12 and Filament 4 with event submission, venue conflict detection, calendar views, comments, reactions, and Spatie RBAC.

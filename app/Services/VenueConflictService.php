@@ -24,7 +24,10 @@ class VenueConflictService
 
         $query = Event::where('venue_id', $venueId)
             ->where('start_date', '<', $end)
-            ->where('end_date', '>', $start)
+            ->where(function ($q) use ($start): void {
+                $q->where('end_date', '>', $start)
+                    ->orWhereNull('end_date');
+            })
             ->whereIn('status', ['approved', 'pending']);
 
         if ($excludeEventId) {

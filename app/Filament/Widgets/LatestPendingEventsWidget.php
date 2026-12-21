@@ -39,7 +39,7 @@ class LatestPendingEventsWidget extends BaseWidget
                     ->label('Organizer'),
                 TextColumn::make('category.name')
                     ->badge()
-                    ->color('indigo'),
+                    ->color('primary'),
                 TextColumn::make('venue.name'),
                 TextColumn::make('start_date')
                     ->dateTime()
@@ -57,7 +57,7 @@ class LatestPendingEventsWidget extends BaseWidget
                     ->requiresConfirmation()
                     ->action(function (Event $record) {
                         $record->update(['status' => 'approved']);
-                        $record->organizer->notify(new EventStatusChangedNotification($record, 'approved'));
+                        $record->organizer?->notify(new EventStatusChangedNotification($record, 'approved'));
                     }),
                 Action::make('deny')
                     ->icon('heroicon-m-x-circle')
@@ -69,7 +69,7 @@ class LatestPendingEventsWidget extends BaseWidget
                     ])
                     ->action(function (Event $record, array $data) {
                         $record->update(['status' => 'denied']);
-                        $record->organizer->notify(new EventStatusChangedNotification($record, 'denied', $data['reason']));
+                        $record->organizer?->notify(new EventStatusChangedNotification($record, 'denied', $data['reason']));
                     }),
                 Action::make('view')
                     ->url(fn (Event $record): string => route('filament.admin.resources.events.edit', ['record' => $record]))

@@ -16,7 +16,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('app:send-event-reminders')->dailyAt('08:00');
-Schedule::command('app:clieanun-expired-events')->weekly();
+Schedule::command('app:cleanup-expired-events')->weekly();
 
 // Backups
 Schedule::command('backup:clean')->dailyAt('01:00');

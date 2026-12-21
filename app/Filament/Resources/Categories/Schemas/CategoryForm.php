@@ -35,7 +35,7 @@ class CategoryForm
                         ColorPicker::make('color_code')
                             ->label('Theme Color')
                             ->required()
-                            ->default('#4F46E5'),
+                            ->default('#C2410C'),
                         TextInput::make('icon')
                             ->label('Heroicon Name')
                             ->placeholder('heroicon-o-sparkles')

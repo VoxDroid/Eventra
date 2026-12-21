@@ -16,6 +16,7 @@ use Illuminate\Support\Carbon;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    Carbon::setTestNow(Carbon::parse('2026-06-15 10:00:00'));
     $this->service = new VenueConflictService;
     $this->venue = Venue::factory()->create();
 });
@@ -189,4 +190,8 @@ it('hasConflict() returns false when the same venue is used for a different non-
     );
 
     expect($hasConflict)->toBeFalse();
+});
+
+afterEach(function () {
+    Carbon::setTestNow();
 });

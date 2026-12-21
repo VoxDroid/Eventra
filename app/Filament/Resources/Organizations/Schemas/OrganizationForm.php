@@ -71,7 +71,7 @@ class OrganizationForm
                                     ->label('Logo URL')
                                     ->url()
                                     ->maxLength(255)
-                                    ->placeholder('https://voxdroid.vercel.app/logo.png'),
+                                    ->placeholder('https://example.org/logo.png'),
                             ]),
                     ]),
             ]);

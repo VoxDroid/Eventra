@@ -34,7 +34,7 @@ class VenuesTable
                     ->numeric()
                     ->sortable()
                     ->badge()
-                    ->color('indigo')
+                    ->color('primary')
                     ->suffix(' slots'),
                 TextColumn::make('status')
                     ->badge()

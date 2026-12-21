@@ -68,12 +68,4 @@ class LoginController extends Controller
 
         return redirect('/login');
     }
-
-    /**
-     * Display the forgot password view.
-     */
-    public function showForgotPasswordForm(): View
-    {
-        return view('auth.forgot-password');
-    }
 }

@@ -45,7 +45,7 @@ class UsersTable
                     ->sortable(),
                 TextColumn::make('roles.name')
                     ->badge()
-                    ->color('indigo')
+                    ->color('primary')
                     ->searchable(),
                 TextColumn::make('status')
                     ->badge()

@@ -21,6 +21,8 @@ class NotifyOrganizerOfDenial implements ShouldQueue
      */
     public function handle(EventDenied $event): void
     {
-        Mail::to($event->event->organizer->email)->send(new EventDeniedMail($event->event, $event->reason));
+        if ($organizer = $event->event->organizer) {
+            Mail::to($organizer->email)->send(new EventDeniedMail($event->event, $event->reason));
+        }
     }
 }

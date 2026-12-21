@@ -196,7 +196,7 @@ class Event extends Model implements HasMedia
 
     public function isFullyBooked(): bool
     {
-        if ($this->capacity === 0) {
+        if ($this->capacity === null || $this->capacity <= 0) {
             return false;
         }
 

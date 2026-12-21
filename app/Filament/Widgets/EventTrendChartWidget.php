@@ -58,7 +58,7 @@ class EventTrendChartWidget extends ChartWidget
                 [
                     'label' => 'Total Submissions',
                     'data' => $totalTrend->map(fn (TrendValue $value) => $value->aggregate),
-                    'borderColor' => '#4F46E5',
+                    'borderColor' => '#C2410C',
                     'backgroundColor' => 'rgba(79, 70, 229, 0.1)',
                 ],
                 [

@@ -9,16 +9,16 @@
             <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-green-500 animate-ping opacity-75"></div>
         </div>
 
-        <h1 class="text-4xl font-black text-white mb-4 tracking-tighter uppercase italic">Submission Received!</h1>
-        <p class="text-slate-400 mb-10 leading-relaxed font-medium">
+        <h1 class="text-4xl font-black text-[var(--ev-ink)] mb-4 tracking-tighter uppercase italic">Submission Received!</h1>
+        <p class="text-[var(--ev-ink-muted)] mb-10 leading-relaxed font-medium">
             Great news! Your event has been successfully submitted and is now awaiting administrator approval. You'll receive a notification once it's live.
         </p>
 
         <div class="space-y-4">
-            <a href="{{ route('events.index') }}" class="block w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-1 active:translate-y-0 uppercase tracking-widest text-sm">
+            <a href="{{ route('events.index') }}" class="block w-full bg-[var(--ev-accent)] text-white hover:bg-[var(--ev-accent-hover)] font-bold py-4 rounded-sm shadow-xl  transition-all hover:-translate-y-1 active:translate-y-0 uppercase tracking-widest text-sm">
                 Return to Events
             </a>
-            <a href="/" class="block w-full text-slate-500 hover:text-white transition-colors text-xs font-black uppercase tracking-widest">
+            <a href="/" class="block w-full text-[var(--ev-ink-faint)] hover:text-[var(--ev-ink)] transition-colors text-xs font-black uppercase tracking-widest">
                 Go to Homepage
             </a>
         </div>

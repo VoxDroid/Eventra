@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 info.el.style.opacity = '0.7';
                 info.el.style.borderStyle = 'dashed';
                 info.el.style.borderWidth = '1px';
-                info.el.style.borderColor = 'rgba(255,255,255,0.2)';
+                info.el.classList.add('ev-event-pending');
             }
         }
     });

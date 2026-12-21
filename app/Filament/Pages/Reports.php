@@ -71,23 +71,23 @@ class Reports extends Page
         $events = Event::with(['organizer', 'category', 'venue'])->get();
 
         $callback = function () use ($events) {
-            $file = fopen('php://output', 'w');
-            fputcsv($file, ['ID', 'Title', 'Organizer', 'Category', 'Venue', 'Status', 'Start', 'End', 'Created At']);
+            $file = \fopen('php://output', 'w');
+            \fputcsv($file, ['ID', 'Title', 'Organizer', 'Category', 'Venue', 'Status', 'Start', 'End', 'Created At']);
 
             foreach ($events as $event) {
-                fputcsv($file, [
+                \fputcsv($file, [
                     $event->id,
-                    $event->title,
-                    $event->organizer->link ?? $event->organizer->name,
-                    $event->category->name,
-                    $event->venue->name,
+                    $this->sanitizeCsvCell((string) $event->title),
+                    $this->sanitizeCsvCell((string) ($event->organizer->name ?? 'N/A')),
+                    $this->sanitizeCsvCell((string) ($event->category->name ?? 'N/A')),
+                    $this->sanitizeCsvCell((string) ($event->venue->name ?? 'N/A')),
                     $event->status,
                     $event->start_date,
                     $event->end_date,
                     $event->created_at,
                 ]);
             }
-            fclose($file);
+            \fclose($file);
         };
 
         return response()->stream($callback, 200, $headers);
@@ -106,22 +106,31 @@ class Reports extends Page
         $users = User::all();
 
         $callback = function () use ($users) {
-            $file = fopen('php://output', 'w');
-            fputcsv($file, ['ID', 'Name', 'Email', 'Role', 'Status', 'Created At']);
+            $file = \fopen('php://output', 'w');
+            \fputcsv($file, ['ID', 'Name', 'Email', 'Role', 'Status', 'Created At']);
 
             foreach ($users as $user) {
-                fputcsv($file, [
+                \fputcsv($file, [
                     $user->id,
-                    $user->name,
-                    $user->email,
+                    $this->sanitizeCsvCell((string) $user->name),
+                    $this->sanitizeCsvCell((string) $user->email),
                     $user->getRoleNames()->implode(', '),
                     $user->status,
                     $user->created_at,
                 ]);
             }
-            fclose($file);
+            \fclose($file);
         };
 
         return response()->stream($callback, 200, $headers);
+    }
+
+    protected function sanitizeCsvCell(string $value): string
+    {
+        if ($value !== '' && \in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'".$value;
+        }
+
+        return $value;
     }
 }

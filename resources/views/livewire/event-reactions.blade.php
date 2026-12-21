@@ -44,10 +44,10 @@
         <button wire:click="toggleReaction('{{ $type }}')"
             @click="animating = '{{ $type }}'; setTimeout(() => animating = null, 500)"
             dusk="reaction-{{ $type }}"
-            class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 transition-all duration-300
+            class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-sm border-2 transition-all duration-300
                 {{ in_array($type, $userReactions)
                     ? 'bg-'.$data['color'].'-500/20 border-'.$data['color'].'-500/50 text-'.$data['color'].'-400 ' . $data['shadow']
-                    : 'bg-slate-950/40 border-white/5 text-slate-500 hover:border-white/20 hover:text-slate-200 hover:bg-slate-900' }}">
+                    : 'bg-[var(--ev-bg)] border-[var(--ev-border)] text-[var(--ev-ink-faint)] hover:border-[var(--ev-border-strong)] hover:text-[var(--ev-ink)] hover:bg-[var(--ev-surface)]' }}">
 
             <div :class="animating === '{{ $type }}' ? 'animate-bounce' : ''" class="transition-transform group-hover:scale-110">
                 {!! $data['icon'] !!}
@@ -57,16 +57,16 @@
                 <span class="text-sm font-black tracking-tight" dusk="reaction-count-{{ $type }}">{{ $reactions[$type] }}</span>
             @endif
 
-            <span class="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-800 border border-white/10 rounded-lg text-[10px] font-black text-white opacity-0 group-hover:opacity-100 transition-all pointer-events-none uppercase tracking-widest whitespace-nowrap shadow-2xl">
+            <span class="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-[var(--ev-surface-subtle)] border border-[var(--ev-border)] rounded-lg text-[10px] font-black text-[var(--ev-ink)] opacity-0 group-hover:opacity-100 transition-all pointer-events-none uppercase tracking-widest whitespace-nowrap shadow-2xl">
                 {{ $data['label'] }}
             </span>
         </button>
     @endforeach
 
-    <div class="h-8 w-px bg-white/5 mx-2"></div>
+    <div class="h-8 w-px bg-[var(--ev-surface-subtle)] mx-2"></div>
 
-    <div class="flex items-center gap-2 text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] bg-white/3 px-4 py-2 rounded-xl border border-white/5">
-        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+    <div class="flex items-center gap-2 text-[10px] font-black text-slate-600 uppercase tracking-[0.2em] bg-[var(--ev-surface-subtle)] px-4 py-2 rounded-sm border border-[var(--ev-border)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--ev-accent)] animate-pulse"></span>
         {{ array_sum($reactions) }} Total Interactions
     </div>
 
@@ -92,7 +92,7 @@
             copied = true;
             setTimeout(() => copied = false, 2000);
         "
-        class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-2 border-white/5 text-slate-500 bg-slate-950/40 hover:border-indigo-500/40 hover:text-white hover:bg-indigo-500/10 transition-all duration-300"
+        class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded-sm border-2 border-[var(--ev-border)] text-[var(--ev-ink-faint)] bg-[var(--ev-bg)] hover:border-[var(--ev-accent)] hover:text-[var(--ev-ink)] hover:bg-[var(--ev-accent-hover)]/10 transition-all duration-300"
     >
         <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7.217 10.907a2.25 2.25 0 100-2.814m0 2.814l8.566 4.286m0 0a2.25 2.25 0 11-1.566 2.127m1.566-2.127a2.25 2.25 0 10-.686-4.378m-8.88 2.251a2.25 2.25 0 11.686-4.378" />

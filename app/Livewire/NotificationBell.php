@@ -14,9 +14,9 @@ use Livewire\Component;
 
 class NotificationBell extends Component
 {
-    public $notifications;
+    public $notifications = [];
 
-    public $unreadCount;
+    public $unreadCount = 0;
 
     public function refreshNotifications(): void
     {
@@ -36,6 +36,10 @@ class NotificationBell extends Component
 
     public function markAsRead($id): void
     {
+        if (!Auth::check()) {
+            return;
+        }
+
         $notification = Auth::user()->notifications()->findOrFail($id);
         $notification->markAsRead();
         $this->refreshNotifications();
@@ -43,6 +47,9 @@ class NotificationBell extends Component
 
     public function markAllAsRead(): void
     {
+        if (!Auth::check()) {
+            return;
+        }
         Auth::user()->unreadNotifications->markAsRead();
         $this->refreshNotifications();
     }

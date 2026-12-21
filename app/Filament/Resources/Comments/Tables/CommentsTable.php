@@ -41,7 +41,7 @@ class CommentsTable
                     ->searchable()
                     ->sortable()
                     ->badge()
-                    ->color('indigo'),
+                    ->color('primary'),
                 TextColumn::make('parent_id')
                     ->label('Type')
                     ->formatStateUsing(fn ($state) => $state ? 'Reply' : 'Comment')

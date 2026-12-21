@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema as SchemaFacade;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 use Spatie\Permission\Models\Permission;
@@ -60,6 +61,11 @@ class Settings extends Page implements HasActions, HasSchemas
     public bool $importWithReset = false;
 
     public ?TemporaryUploadedFile $importUpload = null;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('ManageSettings') ?? false;
+    }
 
     public function mount(): void
     {
@@ -178,7 +184,7 @@ class Settings extends Page implements HasActions, HasSchemas
             'queue:restart',
         ];
 
-        if (!in_array($command, $allowedCommands, true)) {
+        if (!\in_array($command, $allowedCommands, true)) {
             Notification::make()
                 ->title('Command Not Allowed')
                 ->danger()
@@ -211,7 +217,7 @@ class Settings extends Page implements HasActions, HasSchemas
     {
         try {
             $directory = 'database-exports';
-            $filename = 'eventra-database-export-'.now()->format('Ymd-His').'.sql';
+            $filename = 'eventra-database-export-'.now()->format('Ymd-His').'-'.Str::uuid().'.sql';
             $path = $directory.'/'.$filename;
 
             $disk = Storage::disk('local');
@@ -219,24 +225,21 @@ class Settings extends Page implements HasActions, HasSchemas
 
             $pdo = DB::connection()->getPdo();
             $database = DB::getDatabaseName();
+            $driver = DB::getDriverName();
+            $fkDisable = $driver === 'sqlite' ? 'PRAGMA foreign_keys = OFF;' : 'SET FOREIGN_KEY_CHECKS=0;';
+            $fkEnable = $driver === 'sqlite' ? 'PRAGMA foreign_keys = ON;' : 'SET FOREIGN_KEY_CHECKS=1;';
 
             $dump = [
                 '-- Eventra Database Export',
                 '-- Generated at: '.now()->toDateTimeString(),
                 '-- Database: '.$database,
                 '',
-                'SET FOREIGN_KEY_CHECKS=0;',
+                $fkDisable,
                 '',
             ];
-
-            $driver = DB::getDriverName();
             $tables = $this->listExportableTables($driver, $database);
 
             foreach ($tables as $table) {
-                if ($driver === 'sqlite' && $table === 'sqlite_sequence') {
-                    continue;
-                }
-
                 $createTableStatement = $this->getCreateTableStatement($table, $driver);
                 if ($createTableStatement === null) {
                     continue;
@@ -247,7 +250,7 @@ class Settings extends Page implements HasActions, HasSchemas
                 $dump[] = '';
 
                 $columns = SchemaFacade::getColumnListing($table);
-                $columnSql = '`'.implode('`, `', $columns).'`';
+                $columnSql = '`'.\implode('`, `', $columns).'`';
 
                 foreach (DB::table($table)->cursor() as $row) {
                     $values = [];
@@ -256,15 +259,15 @@ class Settings extends Page implements HasActions, HasSchemas
                         $values[] = $this->sqlEncodeValue($row->{$column} ?? null, $pdo);
                     }
 
-                    $dump[] = 'INSERT INTO `'.$table.'` ('.$columnSql.') VALUES ('.implode(', ', $values).');';
+                    $dump[] = 'INSERT INTO `'.$table.'` ('.$columnSql.') VALUES ('.\implode(', ', $values).');';
                 }
 
                 $dump[] = '';
             }
 
-            $dump[] = 'SET FOREIGN_KEY_CHECKS=1;';
+            $dump[] = $fkEnable;
 
-            $disk->put($path, implode(PHP_EOL, $dump));
+            $disk->put($path, \implode(PHP_EOL, $dump));
             $this->latestExportPath = $path;
 
             Notification::make()
@@ -297,7 +300,7 @@ class Settings extends Page implements HasActions, HasSchemas
 
         return response()->download(
             Storage::disk('local')->path($this->latestExportPath),
-            basename($this->latestExportPath),
+            \basename($this->latestExportPath),
             ['Content-Type' => 'application/sql'],
         );
     }
@@ -314,9 +317,9 @@ class Settings extends Page implements HasActions, HasSchemas
             return;
         }
 
-        $extension = strtolower($this->importUpload->getClientOriginalExtension());
+        $extension = \strtolower($this->importUpload->getClientOriginalExtension());
 
-        if (!in_array($extension, ['sql', 'txt'], true)) {
+        if (!\in_array($extension, ['sql', 'txt'], true)) {
             Notification::make()
                 ->title('Invalid file type')
                 ->danger()
@@ -328,11 +331,11 @@ class Settings extends Page implements HasActions, HasSchemas
 
         $storedPath = $this->importUpload->storeAs(
             'database-imports-temp',
-            'eventra-import-'.now()->format('Ymd-His').'.'.$extension,
+            'eventra-import-'.now()->format('Ymd-His').'-'.Str::uuid().'.'.$extension,
             'local',
         );
 
-        if (!is_string($storedPath) || $storedPath === '') {
+        if (!\is_string($storedPath) || $storedPath === '') {
             Notification::make()
                 ->title('Import failed')
                 ->danger()
@@ -345,7 +348,7 @@ class Settings extends Page implements HasActions, HasSchemas
         try {
             $sql = Storage::disk('local')->get($storedPath);
 
-            if (!is_string($sql) || trim($sql) === '') {
+            if (!\is_string($sql) || \trim($sql) === '') {
                 Notification::make()
                     ->title('Import file is empty')
                     ->warning()
@@ -476,11 +479,11 @@ class Settings extends Page implements HasActions, HasSchemas
             return null;
         }
 
-        usort($files, function (string $a, string $b) use ($disk): int {
+        \usort($files, function (string $a, string $b) use ($disk): int {
             return $disk->lastModified($b) <=> $disk->lastModified($a);
         });
 
-        return $files[0] ?? null;
+        return $files[0];
     }
 
     private function sqlEncodeValue(mixed $value, \PDO $pdo): string
@@ -489,11 +492,11 @@ class Settings extends Page implements HasActions, HasSchemas
             return 'NULL';
         }
 
-        if (is_bool($value)) {
+        if (\is_bool($value)) {
             return $value ? '1' : '0';
         }
 
-        if (is_int($value) || is_float($value)) {
+        if (\is_int($value) || \is_float($value)) {
             return (string) $value;
         }
 
@@ -501,8 +504,8 @@ class Settings extends Page implements HasActions, HasSchemas
             return $pdo->quote($value->format('Y-m-d H:i:s'));
         }
 
-        if (is_array($value) || is_object($value)) {
-            $json = json_encode($value);
+        if (\is_array($value) || \is_object($value)) {
+            $json = \json_encode($value);
 
             return $pdo->quote($json === false ? '' : $json);
         }
@@ -516,7 +519,7 @@ class Settings extends Page implements HasActions, HasSchemas
             $createTableRaw = DB::selectOne('SHOW CREATE TABLE `'.$table.'`');
             $createTablePayload = (array) $createTableRaw;
 
-            return $createTablePayload['Create Table'] ?? array_values($createTablePayload)[1] ?? null;
+            return $createTablePayload['Create Table'] ?? \array_values($createTablePayload)[1] ?? null;
         }
 
         if ($driver === 'sqlite') {
@@ -542,9 +545,9 @@ class Settings extends Page implements HasActions, HasSchemas
             $tables = [];
 
             foreach ($tableRows as $tableRow) {
-                $table = $tableRow->{$tableKey} ?? array_values((array) $tableRow)[0] ?? null;
+                $table = $tableRow->{$tableKey} ?? \array_values((array) $tableRow)[0] ?? null;
 
-                if (!is_string($table) || $table === '') {
+                if (!\is_string($table) || $table === '') {
                     continue;
                 }
 
@@ -554,9 +557,9 @@ class Settings extends Page implements HasActions, HasSchemas
             return $tables;
         }
 
-        return array_values(array_filter(
-            SchemaFacade::getTableListing(),
-            fn (string $table): bool => $table !== '',
+        return \array_values(\array_filter(
+            SchemaFacade::getTableListing(schemaQualified: false),
+            fn (string $table): bool => $table !== '' && $table !== 'sqlite_sequence',
         ));
     }
 
@@ -606,9 +609,7 @@ class Settings extends Page implements HasActions, HasSchemas
 
         $adminUser->syncRoles([$superAdminRole->name]);
 
-        if (!$adminUser->can('AccessDatabaseManager')) {
-            $adminUser->givePermissionTo('AccessDatabaseManager');
-        }
+        $adminUser->givePermissionTo('AccessDatabaseManager');
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }

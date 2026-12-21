@@ -83,7 +83,7 @@ class EventRegistration extends Component
                 ->where('user_id', Auth::id())
                 ->first();
 
-            $this->isRegistered = !is_null($registration);
+            $this->isRegistered = !\is_null($registration);
             $this->status = $registration->status ?? 'pending';
         }
     }

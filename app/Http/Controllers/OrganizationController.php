@@ -25,7 +25,7 @@ class OrganizationController extends Controller
     {
         $organizations = Organization::active()->paginate(12);
 
-        return view('organizations.index', compact('organizations'));
+        return view('organizations.index', \compact('organizations'));
     }
 
     /**
@@ -33,9 +33,18 @@ class OrganizationController extends Controller
      */
     public function show(Organization $organization): View
     {
+        if ($organization->status !== 'active') {
+            $user = Auth::user();
+            $isMember = $user && $organization->members()->whereKey($user->id)->exists();
+            $isAdmin = $user && $user->hasAnyRole(['admin', 'super_admin']);
+            if (!$isMember && !$isAdmin) {
+                abort(404);
+            }
+        }
+
         $organization->load(['events' => fn ($q) => $q->approved()->latest()]);
 
-        return view('organizations.show', compact('organization'));
+        return view('organizations.show', \compact('organization'));
     }
 
     /**

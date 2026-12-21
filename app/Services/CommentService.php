@@ -31,8 +31,8 @@ class CommentService
         ]);
 
         // Notify event organizer
-        if ($event->organizer->id !== $user->id) {
-            $event->organizer->notify(new NewCommentNotification($comment));
+        if ($event->user_id !== $user->id) {
+            $event->organizer?->notify(new NewCommentNotification($comment));
         }
 
         return $comment;
@@ -52,7 +52,7 @@ class CommentService
 
         // Notify parent comment author
         if ($parent->user_id !== $user->id) {
-            $parent->user->notify(new CommentReplyNotification($comment));
+            $parent->user?->notify(new CommentReplyNotification($comment));
         }
 
         return $comment;
@@ -83,6 +83,6 @@ class CommentService
      */
     public function filterContent(string $content): string
     {
-        return str_ireplace($this->badWords, '****', $content);
+        return \str_ireplace($this->badWords, '****', $content);
     }
 }

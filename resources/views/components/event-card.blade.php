@@ -1,60 +1,63 @@
 @props(['event'])
 
-<div {{ $attributes->merge(['class' => 'group bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-lg hover:shadow-indigo-500/10 hover:border-indigo-500/30 transition-all flex flex-col hover:-translate-y-1 duration-300']) }}>
-    {{-- Banner --}}
-    <div class="relative h-48 overflow-hidden bg-slate-800">
+<article {{ $attributes->merge(['class' => 'ev-card flex flex-col overflow-hidden group']) }}>
+    <div class="relative h-44 overflow-hidden bg-[var(--ev-surface-subtle)] border-b border-[var(--ev-border)]">
         @if($event->hasMedia('banner'))
-            <img src="{{ $event->getFirstMediaUrl('banner', 'thumb') }}" alt="{{ $event->title }}" class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500">
+            <img src="{{ $event->getFirstMediaUrl('banner', 'thumb') }}" alt="{{ $event->title }}" class="w-full h-full object-cover">
         @else
-            <div class="w-full h-full flex items-center justify-center text-slate-700 text-4xl font-extrabold uppercase">
-                {{ Str::limit($event->title, 2, '') }}
+            <div class="w-full h-full flex flex-col items-center justify-center ev-grid-bg text-[var(--ev-ink-faint)]">
+                <span class="text-2xl font-bold tracking-widest uppercase text-[var(--ev-ink)]">{{ Str::limit($event->title, 2, '') }}</span>
+                <span class="mt-1 text-[10px] uppercase tracking-widest">{{ $event->category->name ?? 'EVENT' }}</span>
             </div>
         @endif
-        <div class="absolute top-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all delay-100">
-             <span class="rounded-lg bg-slate-950/80 backdrop-blur-md px-3 py-1.5 text-[10px] font-black text-white uppercase tracking-tighter shadow-xl border border-white/5">
-                {{ $event->category->name }}
-             </span>
-        </div>
+
+        @if($event->category)
+            <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1.5 bg-[var(--ev-surface)] border border-[var(--ev-border-strong)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--ev-ink)]">
+                    <span class="w-2 h-2 inline-block" style="background-color: {{ $event->category->color_code }}"></span>
+                    {{ $event->category->name }}
+                </span>
+            </div>
+        @endif
     </div>
 
-    {{-- Card Body --}}
-    <div class="p-6 flex-1 flex flex-col justify-between">
+    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
-            <div class="flex items-center gap-2 mb-3">
-                <div class="w-2 h-2 rounded-full" style="background-color: {{ $event->category->color_code }}"></div>
-                <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">{{ $event->category->name }}</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2 line-clamp-1 group-hover:text-indigo-400 transition-colors">
+            <h3 class="text-base font-bold text-[var(--ev-ink)] leading-snug mb-3 line-clamp-2 group-hover:text-[var(--ev-accent)] transition-colors">
                 <a href="{{ route('events.show', $event->slug) }}">{{ $event->title }}</a>
             </h3>
-            <div class="space-y-2">
-                <div class="flex items-center text-slate-400 text-xs gap-2">
-                    <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+            <dl class="space-y-1.5 text-xs text-[var(--ev-ink-muted)]">
+                <div class="flex items-center gap-2">
+                    <dt class="sr-only">Date</dt>
+                    <svg class="h-3.5 w-3.5 text-[var(--ev-accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
-                    {{ $event->start_date->format('M d, Y • h:ia') }}
+                    <dd>{{ $event->start_date->format('M d, Y · H:i') }}</dd>
                 </div>
-                <div class="flex items-center text-slate-400 text-xs gap-2">
-                    <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    {{ $event->venue->name }}
-                </div>
-            </div>
+                @if($event->venue)
+                    <div class="flex items-center gap-2">
+                        <dt class="sr-only">Venue</dt>
+                        <svg class="h-3.5 w-3.5 text-[var(--ev-accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <dd class="truncate">{{ $event->venue->name }}</dd>
+                    </div>
+                @endif
+            </dl>
         </div>
 
-        <div class="mt-6 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <img src="{{ $event->organizer->getAvatarUrl() }}" class="w-6 h-6 rounded-full border border-slate-700" alt="">
-                <span class="text-[10px] font-medium text-slate-500 uppercase">{{ $event->organizer->name }}</span>
+        <div class="pt-4 border-t border-[var(--ev-border)] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                @if($event->organizer)
+                    <img src="{{ $event->organizer->getAvatarUrl() }}" class="w-5 h-5 border border-[var(--ev-border)] object-cover shrink-0" alt="{{ $event->organizer->name }}">
+                    <span class="text-[11px] font-medium text-[var(--ev-ink-faint)] truncate">{{ $event->organizer->name }}</span>
+                @endif
             </div>
-            <a href="{{ route('events.show', $event->slug) }}" class="text-xs font-black text-indigo-400 hover:text-indigo-300 transition-colors group/link">
-                DETAILS
-                <svg class="inline-block h-3 w-3 transition-transform group-hover/link:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
-                </svg>
+            <a href="{{ route('events.show', $event->slug) }}" class="text-[11px] font-bold uppercase tracking-wider text-[var(--ev-accent)] hover:text-[var(--ev-accent-hover)] shrink-0">
+                Inspect &rarr;
             </a>
         </div>
     </div>
-</div>
+</article>

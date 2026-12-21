@@ -1,37 +1,36 @@
 # Contributing to Eventra
 
-First off, thank you for considering contributing to Eventra! It's people like you that make this project better for everyone.
+Thank you for contributing to **Eventra**. Every contribution helps keep the platform reliable, accessible, and maintainable.
 
-## Code of Conduct
+## Development Workflow
 
-Help us keep Eventra open and inclusive. Please read and follow our [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Fork the repository and create a descriptive feature branch from `main` (for example, `feat/venue-export` or `fix/calendar-timezone`).
+2. Install dependencies (`composer install && npm install`) and follow [docs/INSTALLATION.md](docs/INSTALLATION.md).
+3. Keep commits focused, atomic, and GPG-signed (`git commit -S`).
+4. Ensure all local quality gates pass before opening a Pull Request:
+   ```bash
+   # 100.00% Line, Branch, Region, Function, and Class coverage across app/
+   php scripts/run_xdebug_coverage.php "$(which php-xdebug)" /tmp/eventra_coverage.cov 2
+   php scripts/verify_coverage.php /tmp/eventra_coverage.cov
 
-## Our Development Process
+   # Static analysis & code style
+   ./vendor/bin/phpstan analyze --memory-limit=1G
+   ./vendor/bin/pint --test
 
-1.  **Fork the repository** to your own account.
-2.  **Create a new branch** for your feature or bug fix (`git checkout -b feature/your-feature-name`).
-3.  **Implement your changes** and add any necessary tests.
-4.  **Ensure your code follows our standards**:
-    *   Run `composer pint` to fix code style issues.
-    *   Run `composer analyze` to ensure static analysis passes.
-    *   Run `php artisan test` to confirm all tests pass.
-5.  **Commit your changes** using [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`feat: add new event category`, `fix: resolve 500 error on registration`).
-6.  **Push to your fork** and submit a **Pull Request** against the `develop` branch of the main repository.
+   # Frontend lint & build
+   npm run lint
+   npm run build
+   ```
 
-## Standards & Tooling
+## Coding & Design Standards
 
-We use the following tools to maintain code quality:
+- **PHP**: Follow Laravel Pint (Laravel preset (`pint.json`)) and maintain PHPStan Level 5 compliance with zero errors.
+- **UI**: Preserve the **Architectural Hairline-Canvas** design system (`--ev-*` CSS variables in `resources/css/app.css`), self-hosted `JetBrainsMono Nerd Font`, Light/Dark theme parity, and WCAG 2.2 AA contrast. Do not introduce external CDN fonts or placeholder media URLs.
+- **Database Compatibility**: Keep queries database-agnostic across SQLite, MySQL, and PostgreSQL.
+- **Documentation**: Update `README.md`, `docs/index.html`, and the relevant `docs/*.md` guide whenever adding or changing routes, commands, roles, or configuration options.
 
--   **Laravel Pint**: For PHP code style.
--   **PHPStan**: For static analysis.
--   **Pest**: For unit and feature testing.
--   **Pre-commit Hooks**: We use [pre-commit](https://pre-commit.com/) to automatically run linting and tests before every commit.
+## Pull Requests
 
-## Pull Request Guidelines
-
--   The PR title should follow Conventional Commits.
--   Provide a clear description of the changes and the problem they solve.
--   Include any relevant issue numbers (e.g., `Fixes #123`).
--   Ensure all CI checks pass on GitHub Actions.
-
-Thank you again for your contribution!
+- Target the `main` branch.
+- Summarize the problem, solution, and verification steps in the PR description.
+- All GitHub Actions CI checks must pass before merging.

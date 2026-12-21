@@ -7,6 +7,21 @@
  * Licensed under the GNU General Public License v3.0.
  */
 
+if (function_exists('xdebug_set_filter')) {
+    xdebug_set_filter(
+        XDEBUG_FILTER_CODE_COVERAGE,
+        XDEBUG_PATH_INCLUDE,
+        [dirname(__DIR__).'/app/'],
+    );
+}
+
+/*
+ * Eventra (EMS)
+ *
+ * Copyright (C) 2026 VoxDroid
+ * Licensed under the GNU General Public License v3.0.
+ */
+
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Pest\Expectation;
 use Tests\TestCase;

@@ -82,7 +82,7 @@ class UserForm
                     ->columnSpanFull()
                     ->schema([
                         FileUpload::make('avatar')
-                            ->image()
+                            ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])->maxSize(2048)
                             ->avatar()
                             ->directory('avatars')
                             ->columnSpanFull(),

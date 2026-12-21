@@ -61,7 +61,7 @@ class EventForm
                                     ->schema([
                                         SpatieMediaLibraryFileUpload::make('banner')
                                             ->collection('banner')
-                                            ->image()
+                                            ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])->maxSize(5120)
                                             ->imageEditor()
                                             ->responsiveImages(),
                                     ]),

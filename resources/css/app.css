@@ -1,131 +1,304 @@
+[x-cloak] { display: none !important; }
+
 @import "tailwindcss";
-@import "animate.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+    font-family: 'JetBrainsMono Nerd Font';
+    src: url('/fonts/jetbrains-mono/JetBrainsMonoNerdFont-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrainsMono Nerd Font';
+    src: url('/fonts/jetbrains-mono/JetBrainsMonoNerdFont-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrainsMono Nerd Font';
+    src: url('/fonts/jetbrains-mono/JetBrainsMonoNerdFont-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrainsMono Nerd Font';
+    src: url('/fonts/jetbrains-mono/JetBrainsMonoNerdFont-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
 @theme {
-    /* Premium Color Palette */
-    --color-slate-950: #020617;
-    --color-slate-900: #0f172a;
-    --color-slate-800: #1e293b;
-    --color-slate-700: #334155;
+    --font-sans: 'JetBrainsMono Nerd Font', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-display: 'JetBrainsMono Nerd Font', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono: 'JetBrainsMono Nerd Font', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    --color-indigo-500: #6366f1;
-    --color-indigo-400: #818cf8;
-    --color-indigo-600: #4f46e5;
-
-    --color-rose-500: #f43f5e;
-    --color-amber-500: #f59e0b;
-    --color-emerald-500: #10b981;
-
-    /* Custom Gradients & Shadows */
-    --shadow-premium: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2);
+    --color-brand-50: #fff4ed;
+    --color-brand-100: #ffe6d5;
+    --color-brand-500: #ea580c;
+    --color-brand-600: #c2410c;
+    --color-brand-700: #9a3412;
 }
 
-/* Custom Base Styles */
-@layer base {
-    body {
-        @apply antialiased text-slate-300 bg-slate-950 selection:bg-indigo-500/30 selection:text-indigo-200;
-        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-        @apply font-bold text-white tracking-tight;
-    }
+:root {
+    --ev-bg: #f7f6f2;
+    --ev-surface: #ffffff;
+    --ev-surface-subtle: #efece4;
+    --ev-ink: #141518;
+    --ev-ink-muted: #4f5460;
+    --ev-ink-faint: #555a66;
+    --ev-border: #ddd9ce;
+    --ev-border-control: #8b8577;
+    --ev-accent-btn: #c2410c;
+    --ev-accent-btn-hover: #9a3412;
+    --ev-border-strong: #141518;
+    --ev-accent: #c2410c;
+    --ev-accent-hover: #9a3412;
+    --ev-accent-soft: #fff1eb;
+    --ev-cobalt: #1d4ed8;
+    --ev-success: #15803d;
+    --ev-warning: #b45309;
+    --ev-danger: #b91c1c;
+    color-scheme: light;
 }
 
-/* Interaction Design Tokens */
-@layer components {
-    .btn-press {
-        @apply transition-transform duration-100 active:scale-95;
-    }
-
-    .card-hover {
-        @apply transition-all duration-300 hover:shadow-premium hover:-translate-y-1 hover:border-white/10;
-    }
-
-    /* Skeleton Loading State */
-    .skeleton {
-        @apply relative overflow-hidden bg-slate-900 rounded-lg;
-    }
-
-    .skeleton::after {
-        @apply absolute inset-0 content-[''];
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-        animation: skeleton-shimmer 1.5s infinite;
-    }
-
-    @keyframes skeleton-shimmer {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(100%); }
-    }
-
-    /* Error Page Animations */
-    .animate-error-fade {
-        animation: error-fade-in 0.8s ease-out forwards;
-    }
-
-    .animate-error-slide {
-        animation: error-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes error-fade-in {
-        from { opacity: 0; transform: scale(0.95); }
-        to { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes error-slide-up {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* View Transitions */
-    ::view-transition-old(root) {
-        animation: 0.3s ease-out both fade-out;
-    }
-    ::view-transition-new(root) {
-        animation: 0.3s ease-in both fade-in;
-    }
-
-    @keyframes fade-out {
-        from { opacity: 1; transform: translateY(0); }
-        to { opacity: 0; transform: translateY(-4px); }
-    }
-
-    @keyframes fade-in {
-        from { opacity: 0; transform: translateY(4px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-}
-
-/* Utility Animations */
-.fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
-    opacity: 0;
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-input[type="date"],
-input[type="datetime-local"],
-input[type="time"],
-input[type="month"] {
+html.dark {
+    --ev-bg: #0e1012;
+    --ev-surface: #16191d;
+    --ev-surface-subtle: #1c2026;
+    --ev-ink: #f2f0ea;
+    --ev-ink-muted: #a4a9b4;
+    --ev-ink-faint: #949ba8;
+    --ev-border: #262b32;
+    --ev-border-control: #5c6370;
+    --ev-accent-btn: #c2410c;
+    --ev-accent-btn-hover: #9a3412;
+    --ev-border-strong: #3c434f;
+    --ev-accent: #ea580c;
+    --ev-accent-hover: #f97316;
+    --ev-accent-soft: rgba(234, 88, 12, 0.14);
+    --ev-cobalt: #60a5fa;
+    --ev-success: #4ade80;
+    --ev-warning: #fbbf24;
+    --ev-danger: #f87171;
     color-scheme: dark;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator,
-input[type="datetime-local"]::-webkit-calendar-picker-indicator,
-input[type="month"]::-webkit-calendar-picker-indicator,
-input[type="time"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.96) sepia(0.06) saturate(300%) hue-rotate(180deg) brightness(1.15);
-    opacity: 0.95;
-    cursor: pointer;
+@layer base {
+    html,
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--ev-bg);
+        color: var(--ev-ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+        color: var(--ev-ink);
+        letter-spacing: -0.025em;
+    }
+
+    ::selection {
+        background-color: var(--ev-accent);
+        color: #ffffff;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--ev-accent);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .ev-card {
+        background-color: var(--ev-surface);
+        border: 1px solid var(--ev-border);
+        border-radius: 2px;
+        transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .ev-card:hover {
+        border-color: var(--ev-border-strong);
+    }
+
+    .ev-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: var(--ev-accent);
+        color: #ffffff;
+        border: 1px solid var(--ev-accent);
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.8125rem;
+        letter-spacing: 0.02em;
+        padding: 0.625rem 1.25rem;
+        transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .ev-btn-primary:hover {
+        background-color: var(--ev-accent-hover);
+        border-color: var(--ev-accent-hover);
+    }
+
+    .ev-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: var(--ev-surface);
+        color: var(--ev-ink);
+        border: 1px solid var(--ev-border-strong);
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.8125rem;
+        letter-spacing: 0.02em;
+        padding: 0.625rem 1.25rem;
+        transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .ev-btn-secondary:hover {
+        background-color: var(--ev-surface-subtle);
+    }
+
+    .ev-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.625rem;
+        border: 1px solid var(--ev-border);
+        background-color: var(--ev-surface-subtle);
+        color: var(--ev-ink-muted);
+        border-radius: 2px;
+    }
+
+    .ev-input {
+        width: 100%;
+        background-color: var(--ev-surface);
+        color: var(--ev-ink);
+        border: 1px solid var(--ev-border);
+        border-radius: 2px;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+        transition: border-color 150ms ease;
+    }
+
+    .ev-input:focus {
+        border-color: var(--ev-accent);
+        outline: none;
+    }
+
+    .skeleton {
+        position: relative;
+        overflow: hidden;
+        background-color: var(--ev-surface-subtle);
+        border: 1px solid var(--ev-border);
+    }
+}
+
+/* FullCalendar Architectural Hairline Skin */
+.fc {
+    --fc-border-color: var(--ev-border);
+    --fc-page-bg-color: var(--ev-surface);
+    --fc-neutral-bg-color: var(--ev-surface-subtle);
+    --fc-list-event-hover-bg-color: var(--ev-surface-subtle);
+    --fc-today-bg-color: var(--ev-accent-soft);
+    --fc-button-bg-color: var(--ev-surface);
+    --fc-button-border-color: var(--ev-border);
+    --fc-button-text-color: var(--ev-ink);
+    --fc-button-hover-bg-color: var(--ev-surface-subtle);
+    --fc-button-hover-border-color: var(--ev-border-strong);
+    --fc-button-active-bg-color: var(--ev-accent);
+    --fc-button-active-border-color: var(--ev-accent);
+    font-family: var(--font-sans);
+}
+
+.fc .fc-button {
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: none !important;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+    color: #ffffff;
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number {
+    color: var(--ev-ink);
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 1.125rem !important;
+    font-weight: 700;
+    color: var(--ev-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* Subtle drafting grid background utility */
+.ev-grid-bg {
+    background-image:
+        linear-gradient(to right, var(--ev-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--ev-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* FullCalendar dark/light parity & mobile toolbar stacking */
+.fc .fc-popover {
+    background-color: var(--ev-surface);
+    border: 1px solid var(--ev-border-strong);
+    color: var(--ev-ink);
+}
+.fc .fc-popover-header {
+    background-color: var(--ev-surface-subtle);
+    color: var(--ev-ink);
+}
+.fc .fc-list-day-cushion {
+    background-color: var(--ev-surface-subtle);
+    color: var(--ev-ink);
+}
+.fc .fc-more-link,
+.fc .fc-timegrid-axis-cushion {
+    color: var(--ev-ink-muted);
+}
+.ev-event-pending {
+    border-style: dashed !important;
+    border-color: var(--ev-border-strong) !important;
+}
+@media (max-width: 640px) {
+    .fc .fc-header-toolbar {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: stretch;
+    }
+    .fc .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
 }

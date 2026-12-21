@@ -1,75 +1,71 @@
-<nav x-data="{ open: false }" class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+<nav x-data="{ open: false }" aria-label="Primary" class="sticky top-0 z-50 bg-[var(--ev-surface)] border-b border-[var(--ev-border)]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <a href="/" class="flex items-center gap-2 group">
-                        <img class="h-9 w-9 rounded-lg object-cover shadow-glow group-hover:scale-110 transition-transform" src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}">
-                        <span class="text-xl font-extrabold tracking-tighter text-white font-display">EVENTRA</span>
-                    </a>
+        <div class="flex h-16 items-center justify-between gap-4">
+            <div class="flex items-center gap-8">
+                <a href="/" class="flex items-center gap-2.5 shrink-0">
+                    <img class="h-8 w-8 object-contain" src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}">
+                    <span class="text-base font-bold tracking-wider text-[var(--ev-ink)] uppercase">EVENTRA</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="{{ route('calendar') }}" {{ request()->is('calendar*') ? 'aria-current="page"' : '' }} class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors {{ request()->is('calendar*') ? 'border-[var(--ev-border-strong)] bg-[var(--ev-surface-subtle)] text-[var(--ev-ink)]' : 'border-transparent text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] hover:border-[var(--ev-border)]' }}">Calendar</a>
+                    <a href="{{ route('events.index') }}" {{ request()->is('events*') ? 'aria-current="page"' : '' }} class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors {{ request()->is('events*') ? 'border-[var(--ev-border-strong)] bg-[var(--ev-surface-subtle)] text-[var(--ev-ink)]' : 'border-transparent text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] hover:border-[var(--ev-border)]' }}">Events</a>
+                    <a href="{{ route('venues.index') }}" {{ request()->is('venues*') ? 'aria-current="page"' : '' }} class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors {{ request()->is('venues*') ? 'border-[var(--ev-border-strong)] bg-[var(--ev-surface-subtle)] text-[var(--ev-ink)]' : 'border-transparent text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] hover:border-[var(--ev-border)]' }}">Venues</a>
+                    <a href="{{ route('organizations.index') }}" {{ request()->is('organizations*') ? 'aria-current="page"' : '' }} class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-colors {{ request()->is('organizations*') ? 'border-[var(--ev-border-strong)] bg-[var(--ev-surface-subtle)] text-[var(--ev-ink)]' : 'border-transparent text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] hover:border-[var(--ev-border)]' }}">Organizations</a>
                 </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-1">
-                        <a href="/calendar" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('calendar*') ? 'bg-slate-900 text-white' : '' }}">Calendar</a>
-                        <a href="/events" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('events*') ? 'bg-slate-900 text-white' : '' }}">Events</a>
-                        <a href="/venues" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('venues*') ? 'bg-slate-900 text-white' : '' }}">Venues</a>
-                        <a href="/organizations" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all {{ request()->is('organizations*') ? 'bg-slate-900 text-white' : '' }}">Organizations</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3">
+                <button type="button" data-theme-toggle aria-label="Toggle light and dark theme" class="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[var(--ev-border)] bg-[var(--ev-surface-subtle)] text-[var(--ev-ink-muted)] hover:border-[var(--ev-border-strong)] hover:text-[var(--ev-ink)] transition-colors cursor-pointer">
+                    <span class="dark:hidden">DARK</span>
+                    <span class="hidden dark:inline">LIGHT</span>
+                </button>
+
+                @auth
+                    <a href="{{ route('events.create') }}" class="ev-btn-primary !py-1.5 !px-3.5 !text-xs uppercase tracking-wider">Submit Event</a>
+                    <livewire:notification-bell />
+
+                    <div class="relative" x-data="{ profileOpen: false }" @click.away="profileOpen = false">
+                        <button @click="profileOpen = !profileOpen" :aria-expanded="profileOpen" aria-haspopup="true" type="button" class="flex items-center gap-2 border border-[var(--ev-border)] bg-[var(--ev-surface-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ev-ink)] hover:border-[var(--ev-border-strong)] transition-colors">
+                            <img class="h-6 w-6 object-cover border border-[var(--ev-border)]" src="{{ Auth::user()->getAvatarUrl() }}" alt="{{ Auth::user()->name }}">
+                            <span class="max-w-[120px] truncate">{{ Auth::user()->name }}</span>
+                            <svg class="w-3.5 h-3.5 text-[var(--ev-ink-faint)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <div x-show="profileOpen"
+                             x-cloak
+                             class="absolute right-0 z-20 mt-1.5 w-52 bg-[var(--ev-surface)] border border-[var(--ev-border-strong)] py-1">
+                            <a href="{{ route('dashboard') }}" class="block px-4 py-2 text-xs font-medium text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Dashboard</a>
+                            <a href="{{ route('profile.show', Auth::user()->username) }}" class="block px-4 py-2 text-xs font-medium text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Your Profile</a>
+                            <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-xs font-medium text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Account Settings</a>
+                            @if(Auth::user()->hasAnyRole(['super_admin', 'admin']))
+                                <a href="/admin" class="block px-4 py-2 text-xs font-semibold text-[var(--ev-accent)] hover:bg-[var(--ev-surface-subtle)]">Admin Panel</a>
+                            @endif
+                            <div class="border-t border-[var(--ev-border)] my-1"></div>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="block w-full text-left px-4 py-2 text-xs font-semibold text-[var(--ev-danger)] hover:bg-[var(--ev-surface-subtle)]">Sign Out</button>
+                            </form>
+                        </div>
                     </div>
-                </div>
+                @else
+                    <a href="{{ route('login') }}" class="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] transition-colors">Sign In</a>
+                    <a href="{{ route('register') }}" class="ev-btn-primary !py-1.5 !px-4 !text-xs uppercase tracking-wider">Get Started</a>
+                @endauth
             </div>
 
-            <div class="hidden md:block">
-                <div class="ml-4 flex items-center md:ml-6 gap-3">
-                    @auth
-                        <livewire:notification-bell />
-
-                        <!-- Profile dropdown -->
-                        <div class="relative ml-2" x-data="{ profileOpen: false }" @click.away="profileOpen = false">
-                            <button @click="profileOpen = !profileOpen" type="button" class="flex items-center gap-2 rounded-full bg-slate-900 pr-3 pl-1 py-1 text-sm border border-white/5 hover:border-white/20 transition-all focus:outline-none">
-                                <img class="h-7 w-7 rounded-full border border-white/10" src="{{ Auth::user()->getAvatarUrl() }}" alt="">
-                                <span class="font-medium text-slate-300">{{ Auth::user()->name }}</span>
-                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-
-                            <div x-show="profileOpen"
-                                 x-transition:enter="transition ease-out duration-100"
-                                 x-transition:enter-start="opacity-0 scale-95"
-                                 x-transition:enter-end="opacity-100 scale-100"
-                                 x-transition:leave="transition ease-in duration-75"
-                                 x-transition:leave-start="opacity-100 scale-100"
-                                 x-transition:leave-end="opacity-0 scale-95"
-                                 class="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-xl bg-slate-900/90 backdrop-blur-xl border border-white/10 py-1 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none">
-
-                                <a href="{{ route('profile.show', Auth::user()->username) }}" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5">Your Profile</a>
-                                <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5">Settings</a>
-
-                                <div class="border-t border-white/5 my-1"></div>
-
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-rose-400 hover:bg-rose-500/10">Sign out</button>
-                                </form>
-                            </div>
-                        </div>
-                    @else
-                        <div class="flex items-center gap-2">
-                            <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">Sign In</a>
-                            <a href="{{ route('register') }}" class="btn-press rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-glow hover:bg-indigo-500 transition-all">Get Started</a>
-                        </div>
-                    @endauth
-                </div>
-            </div>
-
-            <!-- Mobile menu button -->
-            <div class="-mr-2 flex md:hidden">
-                <button @click="open = !open" type="button" class="inline-flex items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white focus:outline-none">
-                    <span class="sr-only">Open main menu</span>
-                    <svg :class="{'hidden': open, 'block': !open }" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <div class="flex md:hidden items-center gap-2">
+                <button type="button" data-theme-toggle aria-label="Toggle color theme" class="px-2 py-1.5 text-[11px] font-semibold uppercase border border-[var(--ev-border)] bg-[var(--ev-surface-subtle)] text-[var(--ev-ink)]">
+                    <span class="dark:hidden">DARK</span>
+                    <span class="hidden dark:inline">LIGHT</span>
+                </button>
+                <button @click="open = !open" :aria-expanded="open" type="button" aria-label="Toggle main menu" class="inline-flex items-center justify-center border border-[var(--ev-border)] p-2 text-[var(--ev-ink)] hover:border-[var(--ev-border-strong)]">
+                    <svg :class="{'hidden': open, 'block': !open }" class="block h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
-                    <svg :class="{'block': open, 'hidden': !open }" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <svg :class="{'block': open, 'hidden': !open }" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -77,41 +73,39 @@
         </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div x-show="open"
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 -translate-y-4"
-         x-transition:enter-end="opacity-100 translate-y-0"
-         class="md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-xl">
-        <div class="space-y-1 px-2 pb-3 pt-2">
-            <a href="/calendar" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Calendar</a>
-            <a href="/events" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Events</a>
-            <a href="/venues" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Venues</a>
-            <a href="/organizations" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Organizations</a>
+    <div x-show="open" x-cloak class="md:hidden border-t border-[var(--ev-border)] bg-[var(--ev-surface)]">
+        <div class="space-y-1 px-4 py-3">
+            <a href="{{ route('calendar') }}" class="block px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Calendar</a>
+            <a href="{{ route('events.index') }}" class="block px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Events</a>
+            <a href="{{ route('venues.index') }}" class="block px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Venues</a>
+            <a href="{{ route('organizations.index') }}" class="block px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Organizations</a>
         </div>
-        <div class="border-t border-white/5 pb-3 pt-4 px-4">
+        <div class="border-t border-[var(--ev-border)] px-4 py-4">
             @auth
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <img class="h-10 w-10 rounded-full border border-white/10" src="{{ Auth::user()->getAvatarUrl() }}" alt="">
-                    </div>
-                    <div class="ml-3">
-                        <div class="text-base font-medium text-white">{{ Auth::user()->name }}</div>
-                        <div class="text-sm font-medium text-slate-400">{{ Auth::user()->email }}</div>
+                <div class="flex items-center gap-3 mb-3">
+                    <img class="h-9 w-9 border border-[var(--ev-border)] object-cover" src="{{ Auth::user()->getAvatarUrl() }}" alt="{{ Auth::user()->name }}">
+                    <div>
+                        <div class="text-xs font-bold text-[var(--ev-ink)]">{{ Auth::user()->name }}</div>
+                        <div class="text-[11px] text-[var(--ev-ink-faint)]">{{ Auth::user()->email }}</div>
                     </div>
                 </div>
-                <div class="mt-3 space-y-1">
-                    <a href="{{ route('profile.show', Auth::user()->username) }}" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-400 hover:bg-slate-800 hover:text-white">Your Profile</a>
-                    <a href="{{ route('profile.edit') }}" class="block rounded-lg px-3 py-2 text-base font-medium text-slate-400 hover:bg-slate-800 hover:text-white">Settings</a>
+                <div class="space-y-1">
+                    <a href="{{ route('dashboard') }}" class="block px-3 py-2 text-xs font-medium text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Dashboard</a>
+                    <a href="{{ route('events.create') }}" class="block px-3 py-2 text-xs font-semibold text-[var(--ev-accent)] hover:bg-[var(--ev-surface-subtle)]">Submit Event</a>
+                    <a href="{{ route('profile.show', Auth::user()->username) }}" class="block px-3 py-2 text-xs font-medium text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Your Profile</a>
+                    <a href="{{ route('profile.edit') }}" class="block px-3 py-2 text-xs font-medium text-[var(--ev-ink)] hover:bg-[var(--ev-surface-subtle)]">Account Settings</a>
+                    @if(Auth::user()->hasAnyRole(['super_admin', 'admin']))
+                        <a href="/admin" class="block px-3 py-2 text-xs font-semibold text-[var(--ev-accent)] hover:bg-[var(--ev-surface-subtle)]">Admin Panel</a>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="block w-full text-left rounded-lg px-3 py-2 text-base font-medium text-rose-400 hover:bg-rose-500/10 hover:text-rose-300">Sign out</button>
+                        <button type="submit" class="block w-full text-left px-3 py-2 text-xs font-semibold text-[var(--ev-danger)] hover:bg-[var(--ev-surface-subtle)]">Sign Out</button>
                     </form>
                 </div>
             @else
-                <div class="mt-3 space-y-3">
-                    <a href="{{ route('login') }}" class="block w-full rounded-lg px-3 py-2 text-center text-base font-medium text-slate-300 border border-white/5 hover:bg-slate-800">Sign In</a>
-                    <a href="{{ route('register') }}" class="block w-full rounded-lg bg-indigo-600 px-3 py-2 text-center text-base font-medium text-white shadow-glow">Get Started</a>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="{{ route('login') }}" class="ev-btn-secondary !text-xs uppercase">Sign In</a>
+                    <a href="{{ route('register') }}" class="ev-btn-primary !text-xs uppercase">Get Started</a>
                 </div>
             @endauth
         </div>

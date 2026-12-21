@@ -36,12 +36,12 @@ class CategoriesTable
                     ->label('Theme'),
                 IconColumn::make('icon')
                     ->icon(fn ($state) => $state ?: 'heroicon-o-tag')
-                    ->color('indigo'),
+                    ->color('primary'),
                 TextColumn::make('events_count')
                     ->counts('events')
                     ->label('Events')
                     ->badge()
-                    ->color('indigo')
+                    ->color('primary')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()

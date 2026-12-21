@@ -24,14 +24,14 @@ class SlugGenerator
         }
 
         // Truncate to 255 characters (database column limit)
-        $slug = substr($slug, 0, 255);
+        $slug = \substr($slug, 0, 255);
 
         $originalSlug = $slug;
         $count = 2;
 
         while ($modelClass::where($column, $slug)->exists()) {
             $suffix = "-{$count}";
-            $slug = substr($originalSlug, 0, 255 - strlen($suffix)).$suffix;
+            $slug = \substr($originalSlug, 0, 255 - \strlen($suffix)).$suffix;
             $count++;
         }
 

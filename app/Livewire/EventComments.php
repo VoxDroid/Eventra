@@ -65,7 +65,7 @@ class EventComments extends Component
 
         // Notify Event Organizer
         if ($this->event->user_id !== Auth::id()) {
-            $this->event->organizer->notify(new NewCommentNotification($comment));
+            $this->event->organizer?->notify(new NewCommentNotification($comment));
         }
 
         $this->dispatch('comment-posted');
@@ -89,7 +89,7 @@ class EventComments extends Component
             'replyContent' => 'required|min:3|max:1000',
         ]);
 
-        $parentComment = Comment::findOrFail($parentId);
+        $parentComment = $this->event->comments()->findOrFail($parentId);
 
         $reply = Comment::create([
             'event_id' => $this->event->id,
@@ -105,7 +105,7 @@ class EventComments extends Component
 
         // Notify Parent Commenter
         if ($parentComment->user_id !== Auth::id()) {
-            $parentComment->user->notify(new CommentReplyNotification($reply));
+            $parentComment->user?->notify(new CommentReplyNotification($reply));
         }
 
         $this->dispatch('comment-posted');
@@ -119,7 +119,7 @@ class EventComments extends Component
             return;
         }
 
-        $comment = Comment::findOrFail($id);
+        $comment = $this->event->comments()->findOrFail($id);
 
         if ($comment->user_id === Auth::id() || Auth::user()->hasRole('super_admin')) {
             $comment->delete();
@@ -145,7 +145,7 @@ class EventComments extends Component
             return;
         }
 
-        $comment = Comment::findOrFail($id);
+        $comment = $this->event->comments()->findOrFail($id);
 
         if ($comment->user_id !== Auth::id() && !Auth::user()->hasRole('super_admin')) {
             return;
@@ -171,7 +171,7 @@ class EventComments extends Component
             'editingContent' => 'required|min:3|max:1000',
         ]);
 
-        $comment = Comment::findOrFail($this->editingCommentId);
+        $comment = $this->event->comments()->findOrFail($this->editingCommentId);
 
         if ($comment->user_id !== Auth::id() && !Auth::user()->hasRole('super_admin')) {
             return;
@@ -187,7 +187,7 @@ class EventComments extends Component
 
     public function loadMoreComments(): void
     {
-        $this->commentsPerPage += 5;
+        $this->commentsPerPage = \min($this->commentsPerPage + 5, 100);
     }
 
     public function render()

@@ -94,7 +94,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia,
 
     public function getFilamentAvatarUrl(): ?string
     {
-        return $this->getFirstMediaUrl('avatars') ?: null;
+        return $this->getAvatarUrl();
     }
 
     public function canImpersonate(): bool

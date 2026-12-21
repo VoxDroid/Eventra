@@ -16,11 +16,13 @@ use App\Livewire\EventAttendeeList;
 use App\Livewire\EventComments;
 use App\Livewire\EventReactions;
 use App\Livewire\EventRegistration;
+use App\Models\Attendee;
 use App\Models\Category;
 use App\Models\Event;
 use App\Models\User;
 use Illuminate\Support\Facades\Blade;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -149,4 +151,90 @@ it('enforces RBAC 403 guards on Reports, Settings, EventAttendeeList, and inacti
     $admin->assignRole($adminRole);
     $this->actingAs($admin);
     expect(Reports::canAccess())->toBeTrue();
+});
+
+it('maintains byte-for-byte parity for icons, subsetted fonts, and logo between public and docs', function () {
+    $icons = [
+        'approval',
+        'attendees',
+        'bell',
+        'calendar',
+        'events',
+        'export',
+        'organizations',
+        'pending',
+        'submit',
+        'venues',
+    ];
+
+    foreach ($icons as $name) {
+        $pub = public_path("images/icons/{$name}.png");
+        $doc = base_path("docs/assets/icons/{$name}.png");
+        expect(file_exists($doc))->toBeTrue()
+            ->and(hash_file('sha256', $pub))->toBe(hash_file('sha256', $doc));
+    }
+
+    $fonts = [
+        'JetBrainsMonoNerdFont-Regular.woff2',
+        'JetBrainsMonoNerdFont-Medium.woff2',
+        'JetBrainsMonoNerdFont-SemiBold.woff2',
+        'JetBrainsMonoNerdFont-Bold.woff2',
+    ];
+
+    foreach ($fonts as $font) {
+        $pub = public_path("fonts/jetbrains-mono/{$font}");
+        $doc = base_path("docs/assets/fonts/{$font}");
+        expect(file_exists($pub))->toBeTrue()
+            ->and(file_exists($doc))->toBeTrue()
+            ->and(filesize($pub))->toBeLessThan(65536)
+            ->and(hash_file('sha256', $pub))->toBe(hash_file('sha256', $doc));
+    }
+
+    expect(hash_file('sha256', public_path('logo.png')))
+        ->toBe(hash_file('sha256', base_path('docs/assets/logo.png')));
+});
+
+it('serves inline SVG Filament avatars with no external ui-avatars CSP dependency', function () {
+    $user = User::factory()->create(['name' => 'Vox Admin']);
+    expect($user->getFilamentAvatarUrl())->toStartWith('data:image/svg+xml;base64,');
+
+    $response = $this->get('/');
+    $csp = (string) $response->headers->get('Content-Security-Policy');
+    expect($csp)->not->toContain('ui-avatars.com')
+        ->and($csp)->toContain("img-src 'self' data: blob:;");
+});
+
+it('rejects traversal, backslash, and non-sql export paths and escapes LIKE wildcards in EventAttendeeList', function () {
+    $perm = Permission::firstOrCreate(['name' => 'ManageSettings']);
+    $admin = User::factory()->create(['status' => 'active']);
+    $admin->givePermissionTo($perm);
+    $this->actingAs($admin);
+
+    $page = new Settings;
+    foreach ([
+        'database-exports/evil.txt',
+        'database-exports/sub\\evil.sql',
+        'database-exports/../secret.sql',
+        'other/export.sql',
+    ] as $badPath) {
+        $page->latestExportPath = $badPath;
+        expect($page->downloadLatestExport())->toBeNull();
+    }
+
+    $organizer = User::factory()->create(['status' => 'active']);
+    $event = Event::factory()->create([
+        'user_id' => $organizer->id,
+        'status' => 'approved',
+        'start_date' => now()->addDays(4),
+    ]);
+    $literalUser = User::factory()->create(['name' => '100%_Match', 'email' => 'literal@example.test']);
+    $otherUser = User::factory()->create(['name' => 'Regular Attendee', 'email' => 'regular@example.test']);
+    Attendee::factory()->create(['event_id' => $event->id, 'user_id' => $literalUser->id]);
+    Attendee::factory()->create(['event_id' => $event->id, 'user_id' => $otherUser->id]);
+
+    Livewire::actingAs($organizer)
+        ->test(EventAttendeeList::class, ['event' => $event])
+        ->set('search', '100%_')
+        ->assertSee('100%_Match')
+        ->assertDontSee('Regular Attendee');
 });

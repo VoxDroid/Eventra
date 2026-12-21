@@ -8,8 +8,37 @@
     </x-slot>
 
     <div class="py-2"
-            x-data="{ selectedEvent: null, allowPreview: @js(auth()->check()) }"
-            @calendar-event-click.window="if (allowPreview) { selectedEvent = $event.detail }">
+            x-data="{
+                selectedEvent: null,
+                allowPreview: @js(auth()->check()),
+                previousFocus: null,
+                openPreview(detail) {
+                    if (!this.allowPreview) return;
+                    this.previousFocus = document.activeElement;
+                    this.selectedEvent = detail;
+                    this.$nextTick(() => this.$refs.calendarPreviewClose?.focus());
+                },
+                closePreview() {
+                    this.selectedEvent = null;
+                    const prev = this.previousFocus;
+                    this.previousFocus = null;
+                    this.$nextTick(() => prev?.focus?.());
+                },
+                trapFocus(e) {
+                    const focusables = [...this.$refs.calendarPreviewPanel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex=\'-1\'])')];
+                    if (!focusables.length) return;
+                    const first = focusables[0];
+                    const last = focusables[focusables.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+            }"
+            @calendar-event-click.window="openPreview($event.detail)">
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <!-- Sidebar: Legend & Info -->
             <div class="lg:col-span-1 space-y-6 order-2 lg:order-1">
@@ -18,12 +47,12 @@
                     <div class="space-y-4">
                         @foreach ($categories as $category)
                             <div class="flex items-center gap-3">
-                                <span class="w-3 h-3 rounded-full " style="background-color: {{ $category->color_code ?? 'var(--ev-accent)' }}"></span>
+                                <span class="w-3 h-3 rounded-[2px] " style="background-color: {{ $category->color_code ?? 'var(--ev-accent)' }}"></span>
                                 <span class="text-sm text-[var(--ev-ink-muted)] font-medium">{{ $category->name }}</span>
                             </div>
                         @endforeach
                         <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-slate-400"></span>
+                            <span class="w-3 h-3 rounded-[2px] bg-slate-400"></span>
                             <span class="text-sm text-[var(--ev-ink-muted)] font-medium">Pending (Organizational)</span>
                         </div>
                     </div>
@@ -69,9 +98,9 @@
              x-transition:leave="transition ease-in duration-200"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             @keydown.escape.window="selectedEvent = null">
+             @keydown.escape.window="if (selectedEvent) closePreview()" @keydown.tab="if (selectedEvent) trapFocus($event)">
 
-            <div @click.away="selectedEvent = null"
+            <div x-ref="calendarPreviewPanel" @click.away="closePreview()"
                  class="bg-[var(--ev-surface)] w-full max-w-lg rounded-sm border border-[var(--ev-border)] shadow-none overflow-hidden"
                  x-transition:enter="transition ease-out duration-300"
                  x-transition:enter-start="opacity-0 scale-95 translate-y-4"
@@ -79,10 +108,11 @@
 
                 <div class="p-8">
                     <div class="flex justify-between items-start mb-6">
-                        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"
-                              :style="{ backgroundColor: selectedEvent?.backgroundColor + '20', color: selectedEvent?.backgroundColor }"
-                              x-text="selectedEvent?.extendedProps?.category"></span>
-                        <button type="button" aria-label="Close event preview" @click="selectedEvent = null" class="text-[var(--ev-ink-faint)] hover:text-[var(--ev-ink)] transition-colors cursor-pointer">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[var(--ev-surface-subtle)] border border-[var(--ev-border)] text-[var(--ev-ink)] text-[11px] font-bold uppercase tracking-wider">
+                            <span class="w-2.5 h-2.5 rounded-[2px] shrink-0" :style="{ backgroundColor: selectedEvent?.backgroundColor || 'var(--ev-accent)' }" aria-hidden="true"></span>
+                            <span x-text="selectedEvent?.extendedProps?.category"></span>
+                        </span>
+                        <button type="button" x-ref="calendarPreviewClose" aria-label="Close event preview" @click="closePreview()" class="text-[var(--ev-ink-muted)] hover:text-[var(--ev-ink)] transition-colors cursor-pointer">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                         </button>
                     </div>
@@ -108,7 +138,7 @@
                         <a :href="selectedEvent?.url" class="grow bg-[var(--ev-accent-btn)] text-white hover:bg-[var(--ev-accent-btn-hover)] text-center py-3 rounded-sm font-bold transition-colors">
                             View Full Details
                         </a>
-                        <button @click="selectedEvent = null" class="px-6 py-3 rounded-sm font-bold text-[var(--ev-ink-muted)] border border-[var(--ev-border)] hover:bg-[var(--ev-surface-subtle)] transition-all text-sm">
+                        <button type="button" @click="closePreview()" class="px-6 py-3 rounded-sm font-bold text-[var(--ev-ink-muted)] border border-[var(--ev-border)] hover:bg-[var(--ev-surface-subtle)] transition-all text-sm cursor-pointer">
                             Close
                         </button>
                     </div>

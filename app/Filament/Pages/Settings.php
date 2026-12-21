@@ -70,9 +70,7 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function mount(): void
     {
-        if (!auth()->user()->can('ManageSettings')) {
-            abort(403);
-        }
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
 
         $this->fillForm();
         $this->latestExportPath = $this->findLatestExportPath();
@@ -215,12 +213,13 @@ class Settings extends Page implements HasActions, HasSchemas
                 ->body("Successfully ran: {$command}")
                 ->send();
         } catch (\Throwable $e) {
-            $this->artisanOutput = $e->getMessage();
+            Log::error('Settings@runMaintenanceCommand: '.$e->getMessage());
+            $this->artisanOutput = 'Maintenance command failed. Check application logs for details.';
 
             Notification::make()
                 ->title('Maintenance command failed')
                 ->danger()
-                ->body($e->getMessage())
+                ->body('Could not complete the maintenance command. Check logs for details.')
                 ->send();
         }
     }
@@ -307,7 +306,9 @@ class Settings extends Page implements HasActions, HasSchemas
         if (
             !$this->latestExportPath
             || !\str_starts_with($this->latestExportPath, 'database-exports/')
+            || !\str_ends_with($this->latestExportPath, '.sql')
             || \str_contains($this->latestExportPath, '..')
+            || \str_contains($this->latestExportPath, '\\')
             || !Storage::disk('local')->exists($this->latestExportPath)
         ) {
             Notification::make()

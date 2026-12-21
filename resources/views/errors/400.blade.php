@@ -3,7 +3,7 @@
         <div class="relative mb-12 animate-error-fade">
             <span class="text-[7rem] sm:text-[12rem] lg:text-[16rem] font-black text-[var(--ev-ink)]/[0.03] select-none leading-none tracking-tighter">400</span>
             <div class="absolute inset-0 flex items-center justify-center">
-                <div class="w-24 h-24 bg-amber-500/10 rounded-full flex items-center justify-center border border-amber-500/20 shadow-none">
+                <div class="w-24 h-24 bg-amber-500/10 rounded-[2px] flex items-center justify-center border border-amber-500/20 shadow-none">
                     <svg class="w-12 h-12 text-amber-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>

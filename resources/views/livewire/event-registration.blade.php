@@ -4,7 +4,7 @@
              x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
              x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
              dusk="registration-status"
-             class="p-4 rounded-sm bg-[var(--ev-accent-soft)] border border-[var(--ev-accent)] text-[var(--ev-accent)] text-xs font-bold text-center shadow-lg ">
+             class="p-4 rounded-sm bg-[var(--ev-accent-soft)] border border-[var(--ev-accent)] text-[var(--ev-accent)] text-xs font-bold text-center shadow-none ">
             {{ session('registration-status') }}
         </div>
     @endif
@@ -13,7 +13,7 @@
         <div class="space-y-4">
             <div class="p-6 rounded-sm bg-emerald-500/10 border border-emerald-500/20 shadow-none shadow-emerald-500/5" dusk="registration-confirmed">
                 <div class="flex items-center justify-center gap-3 text-[var(--ev-success)]">
-                    <div class="p-2 rounded-full bg-emerald-500/20">
+                    <div class="p-2 rounded-sm bg-emerald-500/20">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                         </svg>

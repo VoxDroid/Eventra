@@ -359,8 +359,8 @@ ICONS = {
 def downsample_128(path):
     try:
         from PIL import Image
-    except ImportError:
-        return
+    except ImportError as exc:
+        raise RuntimeError('Pillow is required to downsample icons to 128x128') from exc
     im = Image.open(path).convert("RGBA")
     bbox = im.getbbox()
     if bbox:

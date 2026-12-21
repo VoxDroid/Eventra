@@ -15,7 +15,7 @@
                 <label for="email" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Email Address</label>
                 <div class="mt-2">
                     <input id="email" name="email" type="email" autocomplete="email" required
-                        class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
+                        class="block w-full rounded-sm border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                         placeholder="john@example.com" value="{{ old('email', request()->email) }}" @error('email') aria-invalid="true" aria-describedby="error-email" @enderror>
                     @error('email')
                         <p id="error-email" role="alert" class="mt-2 text-sm text-[var(--ev-danger)] animate-shake">{{ $message }}</p>
@@ -28,7 +28,7 @@
                     <label for="password" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">New Password</label>
                     <div class="mt-2">
                         <input id="password" name="password" type="password" autocomplete="new-password" required
-                            class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
+                            class="block w-full rounded-sm border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                             placeholder="••••••••" @error('password') aria-invalid="true" aria-describedby="error-password" @enderror>
                     </div>
                 </div>
@@ -36,7 +36,7 @@
                     <label for="password_confirmation" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Confirm</label>
                     <div class="mt-2">
                         <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required
-                            class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
+                            class="block w-full rounded-sm border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
                             placeholder="••••••••">
                     </div>
                 </div>
@@ -49,7 +49,7 @@
 
             <div>
                 <button type="submit"
-                    class="flex w-full justify-center rounded-lg bg-[var(--ev-accent-btn)] text-white px-3 py-3 text-sm font-semibold leading-6 shadow-sm hover:bg-[var(--ev-accent-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)] transition-all duration-300 transform active:scale-95  hover:shadow-lg">
+                    class="flex w-full justify-center rounded-sm bg-[var(--ev-accent-btn)] text-white px-3 py-3 text-sm font-semibold leading-6 shadow-sm hover:bg-[var(--ev-accent-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)] transition-all duration-300 transform active:scale-95  shadow-none">
                     Reset Password
                 </button>
             </div>

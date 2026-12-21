@@ -30,15 +30,17 @@
 
 :root {
   color-scheme: light;
-  --accent-btn: #c2410c;
-  --accent-btn-hover: #9a3412;
   --ev-bg: #F7F6F2;
   --ev-surface: #FFFFFF;
   --ev-subtle: #EFECE4;
   --ev-ink: #141518;
-  --ev-muted: #52555E;
+  --ev-muted: #4b505c;
   --ev-border: #DDD9CE;
   --ev-border-strong: #141518;
+  --ev-border-control: #8b8577;
+  --ev-ink-faint: #525763;
+  --ev-warning: #A34A08;
+  --ev-danger: #B91C1C;
   --ev-accent: #B33B0A;
   --ev-accent-hover: #9A3412;
   --ev-accent-btn: #C2410C;
@@ -53,20 +55,22 @@
 
 html.dark {
   color-scheme: dark;
-  --accent-btn: #c2410c;
-  --accent-btn-hover: #9a3412;
   --ev-bg: #0E1012;
   --ev-surface: #16191D;
   --ev-subtle: #1C2026;
   --ev-ink: #F2F0EA;
-  --ev-muted: #A1A7B3;
+  --ev-muted: #a4a9b4;
   --ev-border: #262B32;
-  --ev-border-strong: #F2F0EA;
-  --ev-accent: #EA580C;
-  --ev-accent-hover: #F97316;
+  --ev-border-strong: #3c434f;
+  --ev-border-control: #636B78;
+  --ev-ink-faint: #949BA8;
+  --ev-warning: #FBBF24;
+  --ev-danger: #F87171;
+  --ev-accent: #FB923C;
+  --ev-accent-hover: #fdba74;
   --ev-accent-btn: #C2410C;
   --ev-accent-btn-hover: #9A3412;
-  --ev-accent-soft: #2A160E;
+  --ev-accent-soft: rgba(234, 88, 12, 0.16);
   --ev-cobalt: #60A5FA;
   --ev-success: #4ADE80;
   --ev-code-bg: #090B0D;
@@ -572,9 +576,6 @@ pre code {
   display: block;
   filter: drop-shadow(0 2px 4px rgba(14, 16, 18, 0.16));
 }
-html.dark .card-icon-2d {
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
-}
 .icon-suite-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
@@ -609,8 +610,6 @@ html.dark .card-icon-2d {
   letter-spacing: 0.08em;
   color: var(--ev-muted);
 }
-
-
 
 @media (max-width: 640px) {
   .header-inner {

@@ -38,7 +38,7 @@
                         <tr class="hover:bg-[var(--ev-surface-subtle)] transition-colors">
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $attendee->user->getAvatarUrl() }}" class="w-8 h-8 rounded-lg border border-[var(--ev-border)] shadow-sm" alt="">
+                                    <img src="{{ $attendee->user->getAvatarUrl() }}" class="w-8 h-8 rounded-sm border border-[var(--ev-border)] shadow-sm" alt="">
                                     <div class="flex flex-col">
                                         <span class="text-xs font-bold text-[var(--ev-ink)]">{{ $attendee->user->name }}</span>
                                         <span class="text-[11px] text-[var(--ev-ink-faint)] uppercase">@ {{ $attendee->user->username }}</span>
@@ -59,13 +59,13 @@
                                         'no_show' => 'bg-red-500/10 text-red-400 border-red-500/20',
                                     ];
                                 @endphp
-                                <span class="px-2.5 py-1 rounded-lg border text-[11px] font-black uppercase tracking-widest {{ $statusClasses[$attendee->status] ?? 'bg-[var(--ev-surface-subtle)] text-[var(--ev-ink-muted)]' }}">
+                                <span class="px-2.5 py-1 rounded-sm border text-[11px] font-black uppercase tracking-widest {{ $statusClasses[$attendee->status] ?? 'bg-[var(--ev-surface-subtle)] text-[var(--ev-ink-muted)]' }}">
                                     {{ $attendee->status === 'no_show' ? 'No Show' : $attendee->status }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right space-x-2">
                                 @if($attendee->status !== 'attended')
-                                    <button type="button" aria-label="Mark {{ $attendee->user->name }} as attended" wire:click="markAsAttended({{ $attendee->id }})" class="p-1.5 text-green-500 hover:bg-green-500/10 rounded-lg transition-all active:scale-95 group relative">
+                                    <button type="button" aria-label="Mark {{ $attendee->user->name }} as attended" wire:click="markAsAttended({{ $attendee->id }})" class="p-1.5 text-green-500 hover:bg-green-500/10 rounded-sm transition-all active:scale-95 group relative">
                                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                                         </svg>
@@ -74,7 +74,7 @@
                                 @endif
 
                                 @if($attendee->status !== 'no_show')
-                                    <button type="button" aria-label="Mark {{ $attendee->user->name }} as no show" wire:click="markAsNoShow({{ $attendee->id }})" class="p-1.5 text-[var(--ev-danger)] hover:bg-red-500/10 rounded-lg transition-all active:scale-95 group relative">
+                                    <button type="button" aria-label="Mark {{ $attendee->user->name }} as no show" wire:click="markAsNoShow({{ $attendee->id }})" class="p-1.5 text-[var(--ev-danger)] hover:bg-red-500/10 rounded-sm transition-all active:scale-95 group relative">
                                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -87,7 +87,7 @@
                         <tr>
                             <td colspan="5" class="px-6 py-12 text-center">
                                 <div class="flex flex-col items-center">
-                                    <div class="p-4 rounded-full bg-[var(--ev-surface-subtle)] mb-4">
+                                    <div class="p-4 rounded-sm bg-[var(--ev-surface-subtle)] mb-4">
                                         <svg class="h-8 w-8 text-[var(--ev-ink-faint)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                                         </svg>

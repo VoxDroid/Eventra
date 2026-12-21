@@ -81,9 +81,11 @@ class EventAttendeeList extends Component
             ->select('attendees.*');
 
         if ($this->search) {
-            $query->where(function ($q) {
-                $q->where('users.name', 'like', '%'.$this->search.'%')
-                    ->orWhere('users.email', 'like', '%'.$this->search.'%');
+            $escaped = \str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $this->search);
+            $pattern = '%'.$escaped.'%';
+            $query->where(function ($q) use ($pattern) {
+                $q->whereRaw("users.name LIKE ? ESCAPE '!'", [$pattern])
+                    ->orWhereRaw("users.email LIKE ? ESCAPE '!'", [$pattern]);
             });
         }
 

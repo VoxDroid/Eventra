@@ -3,10 +3,11 @@
     $catName = strtolower($event->category->name ?? '');
     $cardIcon = match (true) {
         str_contains($catName, 'tech'), str_contains($catName, 'workshop') => 'submit',
-        str_contains($catName, 'communit'), str_contains($catName, 'social') => 'organizations',
-        str_contains($catName, 'conference'), str_contains($catName, 'summit') => 'venues',
+        str_contains($catName, 'business'), str_contains($catName, 'communit'), str_contains($catName, 'social') => 'organizations',
+        str_contains($catName, 'art'), str_contains($catName, 'conference'), str_contains($catName, 'summit') => 'venues',
         str_contains($catName, 'sport'), str_contains($catName, 'culture') => 'attendees',
-        str_contains($catName, 'governance'), str_contains($catName, 'review') => 'approval',
+        str_contains($catName, 'governance'), str_contains($catName, 'review'), str_contains($catName, 'townhall') => 'approval',
+        str_contains($catName, 'hackathon'), str_contains($catName, 'calendar') => 'calendar',
         default => 'events',
     };
 @endphp

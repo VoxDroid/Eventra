@@ -87,7 +87,7 @@ class Reports extends Page
                     $this->sanitizeCsvCell((string) ($event->organizer->name ?? 'N/A')),
                     $this->sanitizeCsvCell((string) ($event->category->name ?? 'N/A')),
                     $this->sanitizeCsvCell((string) ($event->venue->name ?? 'N/A')),
-                    $event->status,
+                    $this->sanitizeCsvCell((string) $event->status),
                     $event->start_date,
                     $event->end_date,
                     $event->created_at,
@@ -124,7 +124,7 @@ class Reports extends Page
                     $this->sanitizeCsvCell((string) $user->name),
                     $this->sanitizeCsvCell((string) $user->email),
                     $this->sanitizeCsvCell((string) $user->getRoleNames()->implode(', ')),
-                    $user->status,
+                    $this->sanitizeCsvCell((string) $user->status),
                     $user->created_at,
                 ]);
             }

@@ -33,7 +33,7 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent z-10"></div>
                         <div class="h-full w-full flex flex-col items-center justify-center ev-hero-canvas bg-[var(--ev-surface-subtle)]"><x-blender-icon name="organizations" class="w-16 h-16" /></div>
                         <div class="absolute bottom-4 left-4 z-20">
-                            <span class="px-3 py-1 bg-[var(--ev-accent-btn)] text-white text-[11px] font-bold uppercase tracking-wider rounded-lg ">
+                            <span class="px-3 py-1 bg-[var(--ev-accent-btn)] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm ">
                                 {{ $org->status }}
                             </span>
                         </div>

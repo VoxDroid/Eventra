@@ -1,39 +1,39 @@
 <x-app-layout>
     {{-- Architectural Hero Ledger --}}
-    <section class="border border-[var(--ev-border-strong)] bg-[var(--ev-surface)] mb-12 shadow-[4px_4px_0_0_var(--ev-border-strong)]">
+    <section class="border border-[var(--ev-border-strong)] bg-[var(--ev-surface)] mb-8 shadow-[4px_4px_0_0_var(--ev-border-strong)]">
         <div class="h-1.5 w-full bg-[var(--ev-accent-btn)]"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-8 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-[var(--ev-border)] ev-hero-canvas">
+            <div class="lg:col-span-8 p-6 sm:p-9 border-b lg:border-b-0 lg:border-r border-[var(--ev-border)] ev-hero-canvas">
                 <div class="inline-flex items-center gap-2.5 px-3 py-1.5 bg-[var(--ev-accent-btn)] text-white text-[11px] font-bold uppercase tracking-widest mb-6">
                     <span class="ev-live-dot" aria-hidden="true"></span>
                     Organization Event Ledger
                 </div>
 
-                <h1 class="text-balance text-3xl sm:text-5xl font-bold tracking-tight text-[var(--ev-ink)] leading-[1.1] mb-6">
+                <h1 class="text-balance text-3xl sm:text-[2.65rem] font-bold tracking-tight text-[var(--ev-ink)] leading-[1.12] mb-5">
                     Schedule events, coordinate venues, and govern approvals in one place.
                 </h1>
 
-                <p class="text-sm sm:text-base leading-relaxed text-[var(--ev-ink-muted)] max-w-2xl mb-8">
+                <p class="text-sm sm:text-base leading-relaxed text-[var(--ev-ink-muted)] max-w-2xl mb-6">
                     Eventra unifies organization event submissions, conflict-checked venue bookings, attendee registration, and role-based moderation with tactile clarity.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3">
-                    <a href="{{ route('events.index') }}" class="ev-btn-primary inline-flex items-center gap-2 uppercase tracking-wider">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                    <a href="{{ route('events.index') }}" class="ev-btn-primary inline-flex items-center justify-center gap-2 uppercase tracking-wider w-full sm:w-auto">
                         <span class="inline-flex items-center justify-center w-6 h-6 bg-[#FAF8F3] border border-[#1A1D21]/15"><x-blender-icon name="events" class="w-4 h-4" :eager="true" /></span>
                         Browse Events
                     </a>
-                    <a href="{{ route('calendar') }}" class="ev-btn-secondary inline-flex items-center gap-2 uppercase tracking-wider">
+                    <a href="{{ route('calendar') }}" class="ev-btn-secondary inline-flex items-center justify-center gap-2 uppercase tracking-wider w-full sm:w-auto">
                         <x-blender-icon name="calendar" class="w-5 h-5" :eager="true" />
                         Open Calendar
                     </a>
-                    <a href="{{ route('events.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--ev-accent)] hover:underline">
+                    <a href="{{ route('events.create') }}" class="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--ev-accent)] hover:underline w-full sm:w-auto">
                         <x-blender-icon name="submit" class="w-5 h-5" :eager="true" />
                         Submit Event &rarr;
                     </a>
                 </div>
             </div>
 
-            <div class="lg:col-span-4 bg-[var(--ev-surface-subtle)] p-8 flex flex-col justify-between">
+            <div class="lg:col-span-4 bg-[var(--ev-surface-subtle)] p-6 sm:p-7 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-[var(--ev-ink-faint)] pb-3 border-b border-[var(--ev-border)] mb-6">
                         <span>Live System Metrics</span>
@@ -64,7 +64,18 @@
                     </dl>
                 </div>
 
-                <div class="mt-8 pt-4 border-t border-[var(--ev-border)] flex items-center justify-between text-[11px] text-[var(--ev-ink-faint)]">
+                <div class="mt-5 pt-4 border-t border-[var(--ev-border)] space-y-2 text-[11px]">
+                    <div class="flex items-center justify-between">
+                        <span class="uppercase tracking-wider text-[var(--ev-ink-faint)]">Conflict Engine</span>
+                        <span class="font-bold uppercase tracking-wider text-[var(--ev-success)]">Active</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="uppercase tracking-wider text-[var(--ev-ink-faint)]">Approval Queue</span>
+                        <span class="font-bold uppercase tracking-wider text-[var(--ev-ink)]">RBAC Enforced</span>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-[var(--ev-border)] flex items-center justify-between text-[11px] text-[var(--ev-ink-faint)]">
                     <span>VOXDROID / EVENTRA</span>
                     <span class="font-bold text-[var(--ev-accent)]">GPL-3.0</span>
                 </div>

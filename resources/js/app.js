@@ -83,5 +83,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 mobileToggle.focus();
             }
         });
+
+        document.addEventListener('click', (event) => {
+            if (
+                mobileToggle.getAttribute('aria-expanded') === 'true' &&
+                !mobilePanel.contains(event.target) &&
+                !mobileToggle.contains(event.target)
+            ) {
+                setMobileMenu(false);
+            }
+        });
+
+        const desktopMedia = window.matchMedia('(min-width: 768px)');
+        desktopMedia.addEventListener('change', (event) => {
+            if (event.matches && mobileToggle.getAttribute('aria-expanded') === 'true') {
+                setMobileMenu(false);
+            }
+        });
     }
 });

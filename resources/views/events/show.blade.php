@@ -2,9 +2,11 @@
     $catName = strtolower($event->category->name ?? '');
     $heroIcon = match (true) {
         str_contains($catName, 'tech'), str_contains($catName, 'workshop') => 'submit',
-        str_contains($catName, 'communit'), str_contains($catName, 'social') => 'organizations',
-        str_contains($catName, 'conference'), str_contains($catName, 'summit') => 'venues',
+        str_contains($catName, 'business'), str_contains($catName, 'communit'), str_contains($catName, 'social') => 'organizations',
+        str_contains($catName, 'art'), str_contains($catName, 'conference'), str_contains($catName, 'summit') => 'venues',
         str_contains($catName, 'sport'), str_contains($catName, 'culture') => 'attendees',
+        str_contains($catName, 'governance'), str_contains($catName, 'review'), str_contains($catName, 'townhall') => 'approval',
+        str_contains($catName, 'hackathon'), str_contains($catName, 'calendar') => 'calendar',
         default => 'events',
     };
 @endphp
@@ -68,7 +70,7 @@
                 {{-- Livewire Discussion --}}
                 <section class="bg-[var(--ev-surface)] rounded-sm border border-[var(--ev-border)] p-6 sm:p-8 space-y-8">
                     <h2 class="text-2xl font-bold text-[var(--ev-ink)] flex items-center gap-3">
-                        <x-blender-icon name="bell" class="h-7 w-7" />
+                        <svg class="h-6 w-6 text-[var(--ev-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l2.5-3H19a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h.5L4 20z"/></svg>
                         Discussion
                     </h2>
 

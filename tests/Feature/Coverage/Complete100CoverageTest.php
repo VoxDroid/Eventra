@@ -106,7 +106,7 @@ it('covers Settings page import, export error, maintenance error, and reset bran
     // runMaintenanceCommand catch branch (exception thrown by Artisan::call)
     Artisan::shouldReceive('call')->with('cache:clear')->once()->andThrow(new RuntimeException('Simulated Artisan error'));
     $page->runMaintenanceCommand('cache:clear');
-    expect($page->artisanOutput)->toBe('Simulated Artisan error');
+    expect($page->artisanOutput)->toBe('Maintenance command failed. Check application logs for details.');
     Mockery::close();
     Artisan::clearResolvedInstances();
 

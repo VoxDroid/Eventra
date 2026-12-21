@@ -19,14 +19,14 @@
                 <h3 class="text-sm font-semibold text-[var(--ev-ink-muted)] uppercase tracking-wider mb-4">Category</h3>
                 <div class="space-y-2">
                     <button wire:click="$set('categoryId', null)" dusk="all-categories-filter"
-                        class="w-full text-left flex items-center px-3 py-2 rounded-lg text-sm {{ is_null($categoryId) ? 'bg-[var(--ev-accent-soft)] text-[var(--ev-accent)] font-bold' : 'text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)]' }} transition-all">
+                        class="w-full text-left flex items-center px-3 py-2 rounded-sm text-sm {{ is_null($categoryId) ? 'bg-[var(--ev-accent-soft)] text-[var(--ev-accent)] font-bold' : 'text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)]' }} transition-all">
                         All Categories
                     </button>
                     @foreach($categories as $category)
                         <button wire:click="$set('categoryId', {{ $category->id }})" dusk="category-filter-{{ $category->id }}"
-                            class="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-sm {{ $categoryId == $category->id ? 'bg-[var(--ev-accent-soft)] text-[var(--ev-accent)] font-bold' : 'text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)]' }} transition-all group">
+                            class="w-full text-left flex items-center justify-between px-3 py-2 rounded-sm text-sm {{ $categoryId == $category->id ? 'bg-[var(--ev-accent-soft)] text-[var(--ev-accent)] font-bold' : 'text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)]' }} transition-all group">
                             <span class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full" style="background-color: {{ $category->color_code }}"></span>
+                                <span class="w-2 h-2 rounded-sm" style="background-color: {{ $category->color_code }}"></span>
                                 {{ $category->name }}
                             </span>
                         </button>
@@ -66,7 +66,7 @@
                 <div class="space-y-2">
                     @foreach(['newest' => 'Newest First', 'oldest' => 'Oldest First', 'upcoming' => 'Upcoming First', 'popular' => 'Most Popular'] as $value => $label)
                         <button wire:click="$set('sort', '{{ $value }}')"
-                            class="w-full text-left px-3 py-2 rounded-lg text-sm {{ $sort === $value ? 'bg-[var(--ev-accent-soft)] text-[var(--ev-accent)] font-bold' : 'text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)]' }} transition-all">
+                            class="w-full text-left px-3 py-2 rounded-sm text-sm {{ $sort === $value ? 'bg-[var(--ev-accent-soft)] text-[var(--ev-accent)] font-bold' : 'text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] hover:text-[var(--ev-ink)]' }} transition-all">
                             {{ $label }}
                         </button>
                     @endforeach
@@ -105,7 +105,7 @@
         <div wire:loading.delay.class="opacity-50" class="transition-opacity">
             @if($events->isEmpty())
                 <div class="bg-[var(--ev-surface)] rounded-sm border border-[var(--ev-border)] p-16 text-center shadow-none">
-                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--ev-surface-subtle)] mb-6 font-bold text-3xl text-[var(--ev-ink-faint)]">?</div>
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-[var(--ev-surface-subtle)] mb-6 font-bold text-3xl text-[var(--ev-ink-faint)]">?</div>
                     <h3 class="text-xl font-bold text-[var(--ev-ink)] mb-2">No events found</h3>
                     <p class="text-[var(--ev-ink-muted)] max-w-sm mx-auto">Try adjusting your filters or search terms to find what you're looking for.</p>
                     <button wire:click="clearFilters" class="mt-6 text-[var(--ev-accent)] font-bold hover:underline">Clear all filters</button>

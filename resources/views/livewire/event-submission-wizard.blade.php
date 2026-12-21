@@ -16,7 +16,7 @@
             <div class="grid grid-cols-4 gap-2 relative">
                 @foreach(['Basic Info', 'Time & Location', 'Banner & Capacity', 'Finish'] as $step => $label)
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-500 shadow-none
+                        <div class="w-10 h-10 rounded-sm flex items-center justify-center border-2 transition-all duration-500 shadow-none
                             {{ $currentStep > $step + 1 ? 'bg-[var(--ev-accent-btn)] text-white border-[var(--ev-accent)]' : ($currentStep == $step + 1 ? 'bg-[var(--ev-surface)] border-[var(--ev-accent)] text-[var(--ev-accent)] ring-4 ring-[var(--ev-accent)]/20' : 'bg-[var(--ev-surface)] border-[var(--ev-border)] text-[var(--ev-ink-faint)]') }}">
                             @if ($currentStep > $step + 1)
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
@@ -98,9 +98,9 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="space-y-2">
-                            <label class="block text-sm font-bold text-[var(--ev-ink-muted)] uppercase tracking-wider">Start Date & Time</label>
+                            <label for="start_date_picker" class="block text-sm font-bold text-[var(--ev-ink-muted)] uppercase tracking-wider">Start Date & Time</label>
 
-                            <input type="hidden" id="start_date" wire:model.live="start_date" @error('start_date') aria-invalid="true" aria-describedby="error-start_date" @enderror>
+                            <input type="hidden" id="start_date" wire:model.live="start_date">
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="relative">
@@ -109,7 +109,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                                         </svg>
                                     </span>
-                                    <input type="date" id="start_date_picker" wire:model.live="start_date_date"
+                                    <input type="date" id="start_date_picker" aria-label="Start date" wire:model.live="start_date_date" @error('start_date') aria-invalid="true" aria-describedby="error-start_date" @enderror
                                         class="wizard-date-input w-full bg-[var(--ev-bg)] border-[var(--ev-border)] rounded-sm pl-12 pr-4 py-4 text-[var(--ev-ink)] focus:ring-2 focus:ring-[var(--ev-accent)] focus:border-[var(--ev-accent)] transition-all border-2">
                                 </div>
                                 <div class="relative">
@@ -118,7 +118,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                     </span>
-                                    <select id="start_time_picker" wire:model.live="start_date_time"
+                                    <select id="start_time_picker" aria-label="Start time" wire:model.live="start_date_time"
                                         class="wizard-time-input w-full appearance-none bg-[var(--ev-bg)] border-[var(--ev-border)] rounded-sm pl-12 pr-10 py-4 text-[var(--ev-ink)] focus:ring-2 focus:ring-[var(--ev-accent)] focus:border-[var(--ev-accent)] transition-all border-2">
                                         <option value="">Select time</option>
                                         @foreach($timeOptions as $timeValue => $timeLabel)
@@ -136,9 +136,9 @@
                         </div>
 
                         <div class="space-y-2">
-                            <label class="block text-sm font-bold text-[var(--ev-ink-muted)] uppercase tracking-wider">End Date & Time</label>
+                            <label for="end_date_picker" class="block text-sm font-bold text-[var(--ev-ink-muted)] uppercase tracking-wider">End Date & Time</label>
 
-                            <input type="hidden" id="end_date" wire:model.live="end_date" @error('end_date') aria-invalid="true" aria-describedby="error-end_date" @enderror>
+                            <input type="hidden" id="end_date" wire:model.live="end_date">
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="relative">
@@ -147,7 +147,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                                         </svg>
                                     </span>
-                                    <input type="date" id="end_date_picker" wire:model.live="end_date_date"
+                                    <input type="date" id="end_date_picker" aria-label="End date" wire:model.live="end_date_date" @error('end_date') aria-invalid="true" aria-describedby="error-end_date" @enderror
                                         class="wizard-date-input w-full bg-[var(--ev-bg)] border-[var(--ev-border)] rounded-sm pl-12 pr-4 py-4 text-[var(--ev-ink)] focus:ring-2 focus:ring-[var(--ev-accent)] focus:border-[var(--ev-accent)] transition-all border-2">
                                 </div>
                                 <div class="relative">
@@ -156,7 +156,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                     </span>
-                                    <select id="end_time_picker" wire:model.live="end_date_time"
+                                    <select id="end_time_picker" aria-label="End time" wire:model.live="end_date_time"
                                         class="wizard-time-input w-full appearance-none bg-[var(--ev-bg)] border-[var(--ev-border)] rounded-sm pl-12 pr-10 py-4 text-[var(--ev-ink)] focus:ring-2 focus:ring-[var(--ev-accent)] focus:border-[var(--ev-accent)] transition-all border-2">
                                         <option value="">Select time</option>
                                         @foreach($timeOptions as $timeValue => $timeLabel)
@@ -236,7 +236,7 @@
                                     </div>
                                 @else
                                     <div class="flex flex-col items-center gap-3">
-                                        <div class="p-4 rounded-full bg-[var(--ev-surface-subtle)] text-[var(--ev-accent)] group-hover:bg-[var(--ev-accent-soft)] transition-colors">
+                                        <div class="p-4 rounded-sm bg-[var(--ev-surface-subtle)] text-[var(--ev-accent)] group-hover:bg-[var(--ev-accent-soft)] transition-colors">
                                             <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                                             </svg>
@@ -280,7 +280,7 @@
                                 <div class="w-full h-full flex items-center justify-center bg-[var(--ev-surface-subtle)] text-[var(--ev-ink-faint)] uppercase font-black tracking-widest text-xs italic">No Banner Provided</div>
                             @endif
                             <div class="absolute bottom-4 left-4">
-                                <span class="bg-[var(--ev-accent-btn)] text-white text-[11px] font-black uppercase px-3 py-1 rounded-full tracking-tighter">{{ $category_id ? $categories->find($category_id)?->name : 'Category' }}</span>
+                                <span class="bg-[var(--ev-accent-btn)] text-white text-[11px] font-black uppercase px-3 py-1 rounded-sm tracking-tighter">{{ $category_id ? $categories->find($category_id)?->name : 'Category' }}</span>
                             </div>
                         </div>
 
@@ -352,8 +352,8 @@
     <div wire:loading wire:target="nextStep, previousStep, submit" class="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--ev-bg)] ">
         <div class="flex flex-col items-center gap-6">
             <div class="relative w-20 h-20">
-                <div class="absolute inset-0 rounded-full border-4 border-[var(--ev-accent)]"></div>
-                <div class="absolute inset-0 rounded-full border-4 border-[var(--ev-accent)] border-t-transparent animate-spin"></div>
+                <div class="absolute inset-0 rounded-sm border-4 border-[var(--ev-accent)]"></div>
+                <div class="absolute inset-0 rounded-sm border-4 border-[var(--ev-accent)] border-t-transparent animate-spin"></div>
             </div>
             <p class="text-[var(--ev-ink)] font-black uppercase tracking-wider text-sm animate-pulse">Processing</p>
         </div>

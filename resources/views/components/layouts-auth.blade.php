@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -30,7 +31,7 @@
                 <img class="h-9 w-9 object-contain" src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}">
                 <span class="text-lg font-bold tracking-tight text-[var(--ev-ink)] uppercase">EVENTRA</span>
             </a>
-            <button type="button" data-theme-toggle aria-label="Toggle color theme" class="min-h-[44px] px-3 py-2 text-xs font-semibold uppercase tracking-wider border border-[var(--ev-border)] bg-[var(--ev-surface)] text-[var(--ev-ink-muted)] hover:border-[var(--ev-border-strong)] hover:text-[var(--ev-ink)] transition-colors"><span class="dark:hidden">DARK</span><span class="hidden dark:inline">LIGHT</span></button>
+            <button type="button" data-theme-toggle aria-label="Toggle color theme" class="min-h-[44px] px-3 py-2 text-xs font-semibold uppercase tracking-wider border border-[var(--ev-border-control)] cursor-pointer bg-[var(--ev-surface)] text-[var(--ev-ink-muted)] hover:border-[var(--ev-border-strong)] hover:text-[var(--ev-ink)] transition-colors"><span class="dark:hidden">DARK</span><span class="hidden dark:inline">LIGHT</span></button>
         </div>
 
         <div class="bg-[var(--ev-surface)] border border-[var(--ev-border-strong)] p-8">

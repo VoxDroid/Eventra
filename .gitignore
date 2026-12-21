@@ -26,3 +26,7 @@ Homestead.yaml
 Thumbs.db
 /*.txt
 /coverage-report
+
+*.cov
+
+database/*.sqlite

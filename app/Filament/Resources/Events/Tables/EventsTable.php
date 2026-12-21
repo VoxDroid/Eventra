@@ -61,7 +61,6 @@ class EventsTable
                         'approved' => 'success',
                         'pending' => 'warning',
                         'denied' => 'danger',
-                        'cancelled' => 'gray',
                         default => 'gray',
                     })
                     ->sortable(),

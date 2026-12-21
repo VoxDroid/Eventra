@@ -43,3 +43,8 @@ Every change to `app/`, `resources/`, `routes/`, `config/`, or `database/` MUST 
    ```
 4. **Documentation Parity**: Any route, command, role, model, or configuration change must be mirrored in `README.md`, `docs/index.html`, and the relevant `docs/*.md` guide.
 5. **Git Workflow**: Work on feature branches, sign all commits with GPG (`git commit -S`), open a PR, and merge only after all CI checks are green.
+
+## In-App Blender 3D Icon Suite & Exports
+
+- 10 headless Blender 3.4.1 Cycles PNG icons live in `public/images/icons/` (mirrored to `docs/assets/icons/`) and render via `<x-blender-icon name="..." />`.
+- `IcsExportService` powers `/events/{event:slug}/calendar.ics` and `/calendar/feed.ics`; `Reports` and `EventController::exportAttendees` enforce Shield permissions and CSV formula neutralization.

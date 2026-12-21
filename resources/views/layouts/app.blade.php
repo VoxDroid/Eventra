@@ -7,7 +7,6 @@
 
     {!! SEOTools::generate() !!}
 
-    <title>{{ config('app.name', 'Eventra') }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -31,7 +30,7 @@
     </a>
 
     @impersonating
-        <div class="bg-[var(--ev-accent)] px-4 py-2 text-center text-xs font-semibold text-white border-b border-[var(--ev-border-strong)] relative z-[60]">
+        <div class="bg-[var(--ev-accent-btn)] px-4 py-2 text-center text-xs font-semibold text-white border-b border-[var(--ev-border-strong)] relative z-[60]">
             <span>IMPERSONATING: <strong>{{ Auth::user()->name }}</strong></span>
             <a href="{{ route('impersonate.leave') }}" class="ml-4 underline hover:opacity-80" data-turbo="false">Stop Impersonating</a>
         </div>

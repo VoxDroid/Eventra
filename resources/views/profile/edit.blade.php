@@ -20,44 +20,44 @@
                     <div class="sm:col-span-3">
                         <label for="name" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Full Name</label>
                         <div class="mt-2">
-                            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required
+                            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" @error('name') aria-invalid="true" aria-describedby="error-name" @enderror required
                                 class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all">
                         </div>
-                        @error('name') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        @error('name') <p role="alert" id="error-name" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="sm:col-span-3">
                         <label for="username" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Username</label>
                         <div class="mt-2">
-                            <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" required
+                            <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" @error('username') aria-invalid="true" aria-describedby="error-username" @enderror required
                                 class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all">
                         </div>
-                        @error('username') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        @error('username') <p role="alert" id="error-username" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="sm:col-span-3">
                         <label for="phone_number" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Phone Number</label>
                         <div class="mt-2">
-                            <input type="text" name="phone_number" id="phone_number" value="{{ old('phone_number', $user->phone_number) }}"
+                            <input type="text" name="phone_number" id="phone_number" value="{{ old('phone_number', $user->phone_number) }}" @error('phone_number') aria-invalid="true" aria-describedby="error-phone_number" @enderror
                                 class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all"
                                 placeholder="Optional">
                         </div>
-                        @error('phone_number') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        @error('phone_number') <p role="alert" id="error-phone_number" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="col-span-full">
                         <label for="bio" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Bio</label>
                         <div class="mt-2">
                             <textarea id="bio" name="bio" rows="3"
-                                class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all">{{ old('bio', $user->bio) }}</textarea>
+                                class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all" @error('bio') aria-invalid="true" aria-describedby="error-bio" @enderror>{{ old('bio', $user->bio) }}</textarea>
                         </div>
                         <p class="mt-3 text-sm leading-6 text-[var(--ev-ink-faint)]">Write a few sentences about yourself.</p>
-                        @error('bio') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        @error('bio') <p role="alert" id="error-bio" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <div class="mt-8 mb-12 flex items-center">
-                    <button type="submit" class="rounded-lg bg-[var(--ev-accent)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
                         Save Profile
                     </button>
                     @if (session('status') === 'profile-updated')
@@ -90,14 +90,14 @@
                     <div>
                         <label for="email" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Email</label>
                         <div class="mt-2">
-                            <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" required
+                            <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" @error('email') aria-invalid="true" aria-describedby="error-email" @enderror required
                                 class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all">
                         </div>
-                        @error('email') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        @error('email') <p role="alert" id="error-email" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="flex items-center">
-                        <button type="submit" class="rounded-lg bg-[var(--ev-accent)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
                             Update Email
                         </button>
                         @if (session('status') === 'email-updated')
@@ -123,9 +123,9 @@
                         <label for="current_password" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">Current Password</label>
                         <div class="mt-2">
                             <input type="password" name="current_password" id="current_password" autocomplete="current-password" required
-                                class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all">
+                                class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all" @error('current_password') aria-invalid="true" aria-describedby="error-current_password" @enderror>
                         </div>
-                        @error('current_password') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                        @error('current_password') <p role="alert" id="error-current_password" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -133,9 +133,9 @@
                             <label for="password" class="block text-sm font-medium leading-6 text-[var(--ev-ink-muted)]">New Password</label>
                             <div class="mt-2">
                                 <input type="password" name="password" id="password" autocomplete="new-password" required
-                                    class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all">
+                                    class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-2.5 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all" @error('password') aria-invalid="true" aria-describedby="error-password" @enderror>
                             </div>
-                            @error('password') <p class="mt-2 text-sm text-red-500">{{ $message }}</p> @enderror
+                            @error('password') <p role="alert" id="error-password" class="mt-2 text-sm text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
@@ -148,7 +148,7 @@
                     </div>
 
                     <div class="flex items-center">
-                        <button type="submit" class="rounded-lg bg-[var(--ev-accent)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        <button type="submit" class="rounded-lg bg-[var(--ev-accent-btn)] text-white px-5 py-2 text-sm font-semibold shadow-sm hover:bg-[var(--ev-accent-hover)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)]">
                             Update Password
                         </button>
                         @if (session('status') === 'password-updated')
@@ -171,11 +171,11 @@
                     <div class="mt-2 flex items-center gap-x-8">
                         <img src="{{ $user->getAvatarUrl() }}" id="avatar-preview" alt="" class="h-24 w-24 flex-none rounded-full bg-[var(--ev-surface-subtle)] object-cover ring-2 ring-[var(--ev-border)]">
                         <div>
-                            <input type="file" name="avatar" id="avatar-input" class="hidden" accept="image/*">
+                            <input type="file" name="avatar" id="avatar-input" class="hidden" accept="image/*" @error('avatar') aria-invalid="true" aria-describedby="error-avatar" @enderror>
                             <button type="button" onclick="document.getElementById('avatar-input').click()"
-                                class="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-[var(--ev-ink)] shadow-sm hover:bg-[var(--ev-surface-subtle)]0 transition-all">Change Avatar</button>
+                                class="rounded-lg bg-[var(--ev-surface-subtle)] px-4 py-2 text-sm font-semibold text-[var(--ev-ink)] shadow-sm hover:bg-[var(--ev-surface-subtle)] transition-all">Change Avatar</button>
                             <p class="mt-2 text-xs leading-5 text-[var(--ev-ink-muted)]">JPG, GIF or PNG. Max size of 2MB.</p>
-                            @error('avatar') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+                            @error('avatar') <p role="alert" id="error-avatar" class="mt-1 text-xs text-[var(--ev-danger)]">{{ $message }}</p> @enderror
                         </div>
                     </div>
                 </div>

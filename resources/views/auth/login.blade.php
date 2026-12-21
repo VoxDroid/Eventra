@@ -12,9 +12,9 @@
                 <div class="mt-2 relative">
                     <input id="email" name="email" type="email" autocomplete="email" required
                         class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
-                        placeholder="john@example.com">
+                        placeholder="john@example.com" @error('email') aria-invalid="true" aria-describedby="error-email" @enderror>
                     @error('email')
-                        <p class="mt-2 text-sm text-red-500 animate-shake">{{ $message }}</p>
+                        <p id="error-email" role="alert" class="mt-2 text-sm text-[var(--ev-danger)] animate-shake">{{ $message }}</p>
                     @enderror
                 </div>
             </div>
@@ -29,9 +29,9 @@
                 <div class="mt-2">
                     <input id="password" name="password" type="password" autocomplete="current-password" required
                         class="block w-full rounded-lg border-0 bg-[var(--ev-surface-subtle)] px-4 py-3 text-[var(--ev-ink)] shadow-sm ring-1 ring-inset ring-[var(--ev-border)] placeholder:text-[var(--ev-ink-faint)] focus:ring-2 focus:ring-inset focus:ring-[var(--ev-accent)] sm:text-sm sm:leading-6 transition-all duration-300 hover:ring-white/20"
-                        placeholder="••••••••">
+                        placeholder="••••••••" @error('password') aria-invalid="true" aria-describedby="error-password" @enderror>
                     @error('password')
-                        <p class="mt-2 text-sm text-red-500 animate-shake">{{ $message }}</p>
+                        <p id="error-password" role="alert" class="mt-2 text-sm text-[var(--ev-danger)] animate-shake">{{ $message }}</p>
                     @enderror
                 </div>
             </div>
@@ -44,7 +44,7 @@
 
             <div>
                 <button type="submit"
-                    class="flex w-full justify-center rounded-lg bg-[var(--ev-accent)] text-white px-3 py-3 text-sm font-semibold leading-6 shadow-sm hover:bg-[var(--ev-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all duration-300 transform active:scale-95 hover:shadow-indigo-500/25 hover:shadow-lg">
+                    class="flex w-full justify-center rounded-lg bg-[var(--ev-accent-btn)] text-white px-3 py-3 text-sm font-semibold leading-6 shadow-sm hover:bg-[var(--ev-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ev-accent)] transition-all duration-300 transform active:scale-95  hover:shadow-lg">
                     Sign In
                 </button>
             </div>

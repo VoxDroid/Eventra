@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema as SchemaFacade;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
@@ -140,7 +141,16 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function save(): void
     {
-        $data = $this->data;
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
+
+        $data = Validator::make($this->data, [
+            'system_name' => ['required', 'string', 'max:255'],
+            'contact_email' => ['required', 'email', 'max:255'],
+            'allow_submissions' => ['boolean'],
+            'require_email_verification' => ['boolean'],
+            'max_event_duration' => ['required', 'integer', 'min:1', 'max:720'],
+            'maintenance_mode' => ['nullable', 'boolean'],
+        ])->validate();
 
         Setting::set('system_name', $data['system_name']);
         Setting::set('contact_email', $data['contact_email']);
@@ -176,6 +186,8 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function runMaintenanceCommand(string $command): void
     {
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
+
         $allowedCommands = [
             'cache:clear',
             'config:clear',
@@ -215,6 +227,8 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function exportDatabase(): void
     {
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
+
         try {
             $directory = 'database-exports';
             $filename = 'eventra-database-export-'.now()->format('Ymd-His').'-'.Str::uuid().'.sql';
@@ -288,7 +302,14 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function downloadLatestExport(): ?BinaryFileResponse
     {
-        if (!$this->latestExportPath || !Storage::disk('local')->exists($this->latestExportPath)) {
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
+
+        if (
+            !$this->latestExportPath
+            || !\str_starts_with($this->latestExportPath, 'database-exports/')
+            || \str_contains($this->latestExportPath, '..')
+            || !Storage::disk('local')->exists($this->latestExportPath)
+        ) {
             Notification::make()
                 ->title('No export available')
                 ->warning()
@@ -307,6 +328,8 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function importDatabase(): void
     {
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
+
         if (!$this->importUpload instanceof TemporaryUploadedFile) {
             Notification::make()
                 ->title('Import file is required')
@@ -319,7 +342,7 @@ class Settings extends Page implements HasActions, HasSchemas
 
         $extension = \strtolower($this->importUpload->getClientOriginalExtension());
 
-        if (!\in_array($extension, ['sql', 'txt'], true)) {
+        if (!\in_array($extension, ['sql', 'txt'], true) || $this->importUpload->getSize() > 10 * 1024 * 1024) {
             Notification::make()
                 ->title('Invalid file type')
                 ->danger()
@@ -403,6 +426,8 @@ class Settings extends Page implements HasActions, HasSchemas
 
     public function resetDatabase(): void
     {
+        abort_unless(auth()->user()?->can('ManageSettings'), 403);
+
         if ($this->resetConfirmation !== 'RESET') {
             Notification::make()
                 ->title('Confirmation required')
@@ -601,7 +626,7 @@ class Settings extends Page implements HasActions, HasSchemas
             [
                 'name' => 'Super Admin',
                 'username' => 'admin',
-                'password' => 'password',
+                'password' => \is_string($configuredPassword = config('app.default_admin_password')) && $configuredPassword !== '' ? $configuredPassword : Str::password(24),
                 'email_verified_at' => now(),
                 'status' => 'active',
             ],

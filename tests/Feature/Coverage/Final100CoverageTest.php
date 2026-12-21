@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Spatie\Permission\Models\Role;
 
 it('executes TelescopeServiceProvider filter closure across local and production environments', function () {
     $originalEnv = app()->environment();
@@ -74,6 +75,10 @@ it('covers EditOrganization add_member invalid user_id branch', function () {
 });
 
 it('covers Settings getSchemas, SQLite full export, empty export dir, and helper branches', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     Storage::fake('local');
     Storage::disk('local')->makeDirectory('database-exports');
 
@@ -108,6 +113,10 @@ it('covers Settings getSchemas, SQLite full export, empty export dir, and helper
 });
 
 it('covers Settings exportDatabase exception branch', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     $page = new Settings;
     Storage::shouldReceive('disk')->with('local')->once()->andThrow(new RuntimeException('disk error'));
     $page->exportDatabase();
@@ -115,12 +124,17 @@ it('covers Settings exportDatabase exception branch', function () {
 });
 
 it('covers Settings importDatabase store failure and importWithReset', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     Storage::fake('local');
     $page = new Settings;
 
     // importDatabase storeAs returning empty string
     $badUpload = Mockery::mock(TemporaryUploadedFile::class);
     $badUpload->shouldReceive('getClientOriginalExtension')->andReturn('sql');
+    $badUpload->shouldReceive('getSize')->andReturn(1024);
     $badUpload->shouldReceive('storeAs')->andReturn('');
     $page->importUpload = $badUpload;
     $page->importDatabase();
@@ -128,6 +142,7 @@ it('covers Settings importDatabase store failure and importWithReset', function 
     // importDatabase with reset=true and confirmation=IMPORT
     $goodUpload = Mockery::mock(TemporaryUploadedFile::class);
     $goodUpload->shouldReceive('getClientOriginalExtension')->andReturn('sql');
+    $goodUpload->shouldReceive('getSize')->andReturn(1024);
     $goodUpload->shouldReceive('storeAs')->andReturnUsing(function ($dir, $name, $disk) {
         Storage::disk($disk)->put($dir.'/'.$name, 'SELECT 1;');
 
@@ -142,6 +157,10 @@ it('covers Settings importDatabase store failure and importWithReset', function 
 });
 
 it('covers Settings resetDatabase success, shield warning, failure fallback, and ensureDefaultAdminAccess', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     Storage::fake('local');
     $page = new Settings;
 
@@ -174,6 +193,10 @@ it('covers Settings resetDatabase success, shield warning, failure fallback, and
 });
 
 it('covers Settings MySQL helper branches and setForeignKeyChecks error handling', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     $page = new Settings;
 
     $getCreate = new ReflectionMethod($page, 'getCreateTableStatement');
@@ -210,6 +233,10 @@ it('covers Settings MySQL helper branches and setForeignKeyChecks error handling
 });
 
 it('skips tables with null create statement during exportDatabase', function () {
+    $adminRole = Role::firstOrCreate(['name' => 'super_admin']);
+    $admin = User::factory()->create();
+    $admin->assignRole($adminRole);
+    $this->actingAs($admin);
     Storage::fake('local');
     $page = new Settings;
 

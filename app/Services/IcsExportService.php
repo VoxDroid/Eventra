@@ -47,7 +47,7 @@ class IcsExportService
             'SUMMARY:'.$this->escapeText($event->title),
             'DESCRIPTION:'.$this->escapeText($description),
             'LOCATION:'.$this->escapeText($location),
-            'URL:'.$url,
+            'URL:'.\str_replace(["\r", "\n"], '', $url),
             'STATUS:CONFIRMED',
             'END:VEVENT',
         ];

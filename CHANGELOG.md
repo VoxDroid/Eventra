@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] - Wave 2 Lively UI, Blender 3D Icons & Security Hardening
+
+- Added 10 headless Blender 3.4.1 Cycles 3D in-app icons (`128x128` RGBA PNG, 146.9 KiB total (150,465 bytes)) and `<x-blender-icon>` Blade component.
+- Hardened RBAC across Filament `Reports`/`Settings`, `EventAttendeeList`, and Livewire mutations; fixed `EventsSummaryChart` `color_code` column bug; added CSP header and `/calendar/events` 422 JSON validation.
+- Upgraded WCAG 2.2 AA contrast tokens (`--ev-accent-btn`), mobile 44px touch targets, guest mobile menu toggle, keyboard modal ARIA, and literal 100.00% L/B/R/F/C coverage including closure regions.
+
 All notable changes to **Eventra** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).

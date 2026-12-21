@@ -159,7 +159,7 @@ it('covers TelescopeServiceProvider register, hideSensitiveRequestDetails, and g
     $provider->callHide();
     $provider->callGate();
 
-    expect(true)->toBeTrue();
+    expect($provider)->toBeInstanceOf(TelescopeServiceProvider::class);
 });
 
 it('covers EventObserver slug regeneration and venue conflict on update', function () {

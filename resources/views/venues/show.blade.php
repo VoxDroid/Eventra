@@ -1,23 +1,23 @@
 <x-app-layout>
     <div class="relative min-h-[40vh] bg-[var(--ev-surface)] overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent z-10"></div>
-        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80" alt="{{ $venue->name }}" class="h-full w-full object-cover">
+        <div class="h-full w-full flex items-center justify-end pr-12 ev-hero-canvas bg-[var(--ev-surface-subtle)]"><x-blender-icon name="venues" class="w-24 h-24 opacity-80" :eager="true" /></div>
         <div class="absolute bottom-12 left-0 right-0 z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav class="flex mb-4 text-xs font-bold uppercase tracking-widest text-[var(--ev-ink-muted)] gap-2 items-center">
                 <a href="/venues" class="hover:text-[var(--ev-ink)] transition-colors">Venues</a>
-                <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
                 <span class="text-[var(--ev-accent)]">{{ $venue->name }}</span>
             </nav>
-            <h1 class="text-4xl sm:text-6xl font-black text-[var(--ev-ink)] tracking-tighter mb-4 font-display leading-[0.9] drop-shadow-2xl">
+            <h1 class="text-4xl sm:text-6xl font-black text-[var(--ev-ink)] tracking-tighter mb-4 font-display leading-[0.9] shadow-none">
                 {{ $venue->name }}
             </h1>
             <div class="flex flex-wrap items-center gap-6 mt-6">
                 <div class="flex items-center gap-2 px-4 py-2 bg-[var(--ev-surface-subtle)]  rounded-sm border border-[var(--ev-border)] ">
-                    <svg class="w-5 h-5 text-[var(--ev-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    <svg class="w-5 h-5 text-[var(--ev-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                     <span class="text-sm font-bold text-[var(--ev-ink)] uppercase tracking-wider">Capacity: {{ $venue->capacity }}</span>
                 </div>
                 <div class="flex items-center gap-2 px-4 py-2 bg-[var(--ev-surface-subtle)]  rounded-sm border border-[var(--ev-border)] ">
-                    <svg class="w-5 h-5 text-[var(--ev-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <svg class="w-5 h-5 text-[var(--ev-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                     <span class="text-sm font-bold text-[var(--ev-ink)] uppercase tracking-wider">{{ $venue->address }}</span>
                 </div>
             </div>
@@ -70,15 +70,15 @@
 
             <div class="lg:col-span-1">
                 <div class="sticky top-24 space-y-8">
-                    <div class="bg-[var(--ev-surface)] shadow-2xl rounded-[2.5rem] p-10 border border-[var(--ev-border)]">
+                    <div class="bg-[var(--ev-surface)] shadow-none rounded-sm p-10 border border-[var(--ev-border)]">
                         <h3 class="text-xl font-bold text-[var(--ev-ink)] mb-6 font-display">Quick Info</h3>
                         <div class="space-y-6">
                             <div class="flex justify-between items-center py-4 border-b border-[var(--ev-border)]">
-                                <span class="text-[var(--ev-ink-faint)] font-medium uppercase text-[10px] tracking-widest">Type</span>
+                                <span class="text-[var(--ev-ink-faint)] font-medium uppercase text-[11px] tracking-widest">Type</span>
                                 <span class="text-[var(--ev-ink)] font-bold text-sm tracking-tight capitalize">{{ $venue->status }} Venue</span>
                             </div>
                             <div class="flex justify-between items-center py-4 border-b border-[var(--ev-border)]">
-                                <span class="text-[var(--ev-ink-faint)] font-medium uppercase text-[10px] tracking-widest">Capacity</span>
+                                <span class="text-[var(--ev-ink-faint)] font-medium uppercase text-[11px] tracking-widest">Capacity</span>
                                 <span class="text-[var(--ev-ink)] font-bold text-sm tracking-tight">{{ number_format($venue->capacity) }} Guests</span>
                             </div>
                         </div>

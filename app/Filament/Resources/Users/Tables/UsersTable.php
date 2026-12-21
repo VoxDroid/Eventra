@@ -52,8 +52,7 @@ class UsersTable
                     ->color(fn (string $state): string => match ($state) {
                         'active' => 'success',
                         'restricted' => 'warning',
-                        'banned' => 'danger',
-                        default => 'gray',
+                        default => 'danger',
                     })
                     ->sortable(),
                 TextColumn::make('created_at')

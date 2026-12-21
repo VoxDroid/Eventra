@@ -52,19 +52,19 @@
     --ev-surface: #ffffff;
     --ev-surface-subtle: #efece4;
     --ev-ink: #141518;
-    --ev-ink-muted: #4f5460;
-    --ev-ink-faint: #555a66;
+    --ev-ink-muted: #4b505c;
+    --ev-ink-faint: #525763;
     --ev-border: #ddd9ce;
     --ev-border-control: #8b8577;
+    --ev-border-strong: #141518;
+    --ev-accent: #b33b0a;
+    --ev-accent-hover: #9a3412;
     --ev-accent-btn: #c2410c;
     --ev-accent-btn-hover: #9a3412;
-    --ev-border-strong: #141518;
-    --ev-accent: #c2410c;
-    --ev-accent-hover: #9a3412;
     --ev-accent-soft: #fff1eb;
     --ev-cobalt: #1d4ed8;
-    --ev-success: #15803d;
-    --ev-warning: #b45309;
+    --ev-success: #147536;
+    --ev-warning: #a34a08;
     --ev-danger: #b91c1c;
     color-scheme: light;
 }
@@ -77,13 +77,13 @@ html.dark {
     --ev-ink-muted: #a4a9b4;
     --ev-ink-faint: #949ba8;
     --ev-border: #262b32;
-    --ev-border-control: #5c6370;
+    --ev-border-control: #636b78;
+    --ev-border-strong: #3c434f;
+    --ev-accent: #fb923c;
+    --ev-accent-hover: #fdba74;
     --ev-accent-btn: #c2410c;
     --ev-accent-btn-hover: #9a3412;
-    --ev-border-strong: #3c434f;
-    --ev-accent: #ea580c;
-    --ev-accent-hover: #f97316;
-    --ev-accent-soft: rgba(234, 88, 12, 0.14);
+    --ev-accent-soft: rgba(234, 88, 12, 0.16);
     --ev-cobalt: #60a5fa;
     --ev-success: #4ade80;
     --ev-warning: #fbbf24;
@@ -108,7 +108,7 @@ html.dark {
     }
 
     ::selection {
-        background-color: var(--ev-accent);
+        background-color: var(--ev-accent-btn);
         color: #ffffff;
     }
 
@@ -127,11 +127,13 @@ html.dark {
         background-color: var(--ev-surface);
         border: 1px solid var(--ev-border);
         border-radius: 2px;
-        transition: border-color 150ms ease, background-color 150ms ease;
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease, background-color 150ms ease;
     }
 
     .ev-card:hover {
+        transform: translateY(-2px);
         border-color: var(--ev-border-strong);
+        box-shadow: 4px 4px 0 0 var(--ev-border-strong);
     }
 
     .ev-btn-primary {
@@ -139,20 +141,22 @@ html.dark {
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        background-color: var(--ev-accent);
+        background-color: var(--ev-accent-btn);
         color: #ffffff;
-        border: 1px solid var(--ev-accent);
+        border: 1px solid var(--ev-accent-btn);
         border-radius: 2px;
         font-weight: 600;
         font-size: 0.8125rem;
         letter-spacing: 0.02em;
         padding: 0.625rem 1.25rem;
-        transition: background-color 150ms ease, border-color 150ms ease;
+        transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease;
     }
 
     .ev-btn-primary:hover {
-        background-color: var(--ev-accent-hover);
-        border-color: var(--ev-accent-hover);
+        background-color: var(--ev-accent-btn-hover);
+        border-color: var(--ev-accent-btn-hover);
+        transform: translateY(-1px);
+        box-shadow: 3px 3px 0 0 var(--ev-ink);
     }
 
     .ev-btn-secondary {
@@ -168,11 +172,13 @@ html.dark {
         font-size: 0.8125rem;
         letter-spacing: 0.02em;
         padding: 0.625rem 1.25rem;
-        transition: background-color 150ms ease, color 150ms ease;
+        transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
     .ev-btn-secondary:hover {
         background-color: var(--ev-surface-subtle);
+        transform: translateY(-1px);
+        box-shadow: 3px 3px 0 0 var(--ev-border-strong);
     }
 
     .ev-badge {
@@ -182,7 +188,7 @@ html.dark {
         font-size: 0.6875rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         padding: 0.25rem 0.625rem;
         border: 1px solid var(--ev-border);
         background-color: var(--ev-surface-subtle);
@@ -194,7 +200,7 @@ html.dark {
         width: 100%;
         background-color: var(--ev-surface);
         color: var(--ev-ink);
-        border: 1px solid var(--ev-border);
+        border: 1px solid var(--ev-border-control);
         border-radius: 2px;
         padding: 0.625rem 0.875rem;
         font-size: 0.875rem;
@@ -203,7 +209,12 @@ html.dark {
 
     .ev-input:focus {
         border-color: var(--ev-accent);
-        outline: none;
+    }
+
+    .ev-input:focus-visible {
+        border-color: var(--ev-accent);
+        outline: 2px solid var(--ev-accent);
+        outline-offset: 2px;
     }
 
     .skeleton {
@@ -211,6 +222,49 @@ html.dark {
         overflow: hidden;
         background-color: var(--ev-surface-subtle);
         border: 1px solid var(--ev-border);
+    }
+
+    .ev-icon-3d {
+        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+        filter: drop-shadow(0 2px 3px rgba(14, 16, 18, 0.14));
+    }
+
+    .dark .ev-icon-3d {
+        filter: drop-shadow(0 0 1px rgba(242, 240, 234, 0.32)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .group:hover .ev-icon-3d,
+    a:hover > .ev-icon-3d,
+    button:hover > .ev-icon-3d {
+        transform: translateY(-2px) scale(1.08);
+    }
+
+    .ev-hero-canvas {
+        background-image:
+            linear-gradient(to right, rgba(20, 21, 24, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(20, 21, 24, 0.045) 1px, transparent 1px);
+        background-size: 28px 28px;
+    }
+
+    .dark .ev-hero-canvas {
+        background-image:
+            linear-gradient(to right, rgba(242, 240, 234, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(242, 240, 234, 0.045) 1px, transparent 1px);
+        background-size: 28px 28px;
+    }
+
+    .ev-live-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background-color: var(--ev-success);
+        box-shadow: 0 0 0 2px rgba(20, 117, 54, 0.28);
+    }
+
+    .dark .ev-live-dot {
+        background-color: #4ade80;
+        box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.35);
     }
 }
 
@@ -222,12 +276,12 @@ html.dark {
     --fc-list-event-hover-bg-color: var(--ev-surface-subtle);
     --fc-today-bg-color: var(--ev-accent-soft);
     --fc-button-bg-color: var(--ev-surface);
-    --fc-button-border-color: var(--ev-border);
+    --fc-button-border-color: var(--ev-border-control);
     --fc-button-text-color: var(--ev-ink);
     --fc-button-hover-bg-color: var(--ev-surface-subtle);
     --fc-button-hover-border-color: var(--ev-border-strong);
-    --fc-button-active-bg-color: var(--ev-accent);
-    --fc-button-active-border-color: var(--ev-accent);
+    --fc-button-active-bg-color: var(--ev-accent-btn);
+    --fc-button-active-border-color: var(--ev-accent-btn);
     font-family: var(--font-sans);
 }
 
@@ -259,6 +313,47 @@ html.dark {
     letter-spacing: 0.02em;
 }
 
+.fc .fc-daygrid-event {
+    border-radius: 2px;
+    border-width: 1px;
+    border-left-width: 3px;
+    padding: 2px 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: transform 140ms ease, filter 140ms ease;
+}
+
+.fc .fc-daygrid-event:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+}
+
+.fc .fc-popover {
+    background-color: var(--ev-surface);
+    border: 1px solid var(--ev-border-strong);
+    color: var(--ev-ink);
+}
+
+.fc .fc-popover-header {
+    background-color: var(--ev-surface-subtle);
+    color: var(--ev-ink);
+}
+
+.fc .fc-list-day-cushion {
+    background-color: var(--ev-surface-subtle);
+    color: var(--ev-ink);
+}
+
+.fc .fc-more-link,
+.fc .fc-timegrid-axis-cushion {
+    color: var(--ev-ink-muted);
+}
+
+.ev-event-pending {
+    border-style: dashed !important;
+    border-color: var(--ev-border-strong) !important;
+}
+
 /* Subtle drafting grid background utility */
 .ev-grid-bg {
     background-image:
@@ -267,28 +362,6 @@ html.dark {
     background-size: 48px 48px;
 }
 
-/* FullCalendar dark/light parity & mobile toolbar stacking */
-.fc .fc-popover {
-    background-color: var(--ev-surface);
-    border: 1px solid var(--ev-border-strong);
-    color: var(--ev-ink);
-}
-.fc .fc-popover-header {
-    background-color: var(--ev-surface-subtle);
-    color: var(--ev-ink);
-}
-.fc .fc-list-day-cushion {
-    background-color: var(--ev-surface-subtle);
-    color: var(--ev-ink);
-}
-.fc .fc-more-link,
-.fc .fc-timegrid-axis-cushion {
-    color: var(--ev-ink-muted);
-}
-.ev-event-pending {
-    border-style: dashed !important;
-    border-color: var(--ev-border-strong) !important;
-}
 @media (max-width: 640px) {
     .fc .fc-header-toolbar {
         flex-direction: column;
@@ -300,5 +373,16 @@ html.dark {
         justify-content: center;
         flex-wrap: wrap;
         gap: 0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ev-icon-3d,
+    .ev-card,
+    .ev-btn-primary,
+    .ev-btn-secondary,
+    .fc .fc-daygrid-event {
+        transition: none !important;
+        transform: none !important;
     }
 }

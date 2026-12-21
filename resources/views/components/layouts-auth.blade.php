@@ -23,15 +23,14 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col justify-center bg-[var(--ev-bg)] text-[var(--ev-ink)] font-sans antialiased ev-grid-bg">
-    <main class="mx-auto w-full max-w-md px-6 py-12">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--ev-accent-btn)] focus:text-white focus:text-xs focus:font-bold">Skip to content</a>
+    <main id="main-content" class="mx-auto w-full max-w-md px-6 py-12">
         <div class="mb-6 flex items-center justify-between">
             <a href="/" class="inline-flex items-center gap-3 group">
                 <img class="h-9 w-9 object-contain" src="{{ asset('logo.png') }}" alt="{{ config('app.name', 'Eventra') }}">
                 <span class="text-lg font-bold tracking-tight text-[var(--ev-ink)] uppercase">EVENTRA</span>
             </a>
-            <button type="button" data-theme-toggle aria-label="Toggle color theme" class="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[var(--ev-border)] bg-[var(--ev-surface)] text-[var(--ev-ink-muted)] hover:border-[var(--ev-border-strong)] hover:text-[var(--ev-ink)] transition-colors">
-                Theme
-            </button>
+            <button type="button" data-theme-toggle aria-label="Toggle color theme" class="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[var(--ev-border)] bg-[var(--ev-surface)] text-[var(--ev-ink-muted)] hover:border-[var(--ev-border-strong)] hover:text-[var(--ev-ink)] transition-colors"><span class="dark:hidden">DARK</span><span class="hidden dark:inline">LIGHT</span></button>
         </div>
 
         <div class="bg-[var(--ev-surface)] border border-[var(--ev-border-strong)] p-8">

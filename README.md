@@ -114,7 +114,7 @@ npm run build
 
 Eventra is open-source software licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
 
-## Headless Blender 3D In-App Icon Suite & Exports
+## Headless Blender 2D Outlined In-App Icon Suite & Exports
 
-- **10 Tactile 3D Icons**: Headless Blender 3.4.1 Cycles renders (`approval`, `attendees`, `bell`, `calendar`, `events`, `export`, `organizations`, `pending`, `submit`, `venues`) at `128x128` RGBA PNG, embedded across navigation, KPI cards, event cards, and empty states.
+- **10 2D Outlined Icons**: Headless Blender 3.4.1 Cycles renders (`approval`, `attendees`, `bell`, `calendar`, `events`, `export`, `organizations`, `pending`, `submit`, `venues`) at `128x128` RGBA PNG, embedded across navigation, KPI cards, event cards, and empty states.
 - **RFC 5545 iCalendar & CSV Exports**: Public `/calendar/feed.ics`, single-event `/events/{event:slug}/calendar.ics`, and formula-neutralized organizer/admin CSV exports.

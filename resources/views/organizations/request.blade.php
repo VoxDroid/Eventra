@@ -76,7 +76,7 @@
                     <a href="{{ route('organizations.index') }}" class="rounded-sm border border-[var(--ev-border)] px-5 py-2.5 text-sm font-semibold text-[var(--ev-ink-muted)] hover:bg-[var(--ev-surface-subtle)] transition-colors">
                         Cancel
                     </a>
-                    <button type="submit" class="rounded-sm bg-[var(--ev-accent-btn)] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[var(--ev-accent-hover)] transition-colors">
+                    <button type="submit" class="rounded-sm bg-[var(--ev-accent-btn)] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[var(--ev-accent-btn-hover)] transition-colors">
                         Submit Request
                     </button>
                 </div>

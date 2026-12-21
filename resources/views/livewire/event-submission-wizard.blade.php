@@ -230,7 +230,7 @@
                                 <input type="file" wire:model="banner" class="sr-only" @error('banner') aria-invalid="true" aria-describedby="error-banner" @enderror>
 
                                 @if($banner && $banner->isPreviewable())
-                                    <img src="{{ $banner->temporaryUrl() }}" class="absolute inset-0 w-full h-full object-cover">
+                                    <img src="{{ $banner->temporaryUrl() }}" alt="Uploaded event banner preview" class="absolute inset-0 w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-[var(--ev-bg)] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                         <span class="text-[var(--ev-ink)] font-bold uppercase tracking-widest text-xs">Change Image</span>
                                     </div>
@@ -275,7 +275,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
                         <div class="relative rounded-sm overflow-hidden aspect-video shadow-none bg-[var(--ev-bg)]">
                             @if($banner && $banner->isPreviewable())
-                                <img src="{{ $banner->temporaryUrl() }}" class="w-full h-full object-cover text-[var(--ev-ink)]">
+                                <img src="{{ $banner->temporaryUrl() }}" alt="Uploaded event banner preview" class="w-full h-full object-cover text-[var(--ev-ink)]">
                             @else
                                 <div class="w-full h-full flex items-center justify-center bg-[var(--ev-surface-subtle)] text-[var(--ev-ink-faint)] uppercase font-black tracking-widest text-xs italic">No Banner Provided</div>
                             @endif

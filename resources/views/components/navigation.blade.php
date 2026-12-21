@@ -23,7 +23,7 @@
 
                 @auth
                     <a href="{{ route('events.create') }}" class="ev-btn-primary !py-1.5 !px-3.5 !text-xs uppercase tracking-wider">
-                        <span class="inline-flex items-center justify-center w-6 h-6 bg-[var(--ev-surface)] border border-white/30">
+                        <span class="inline-flex items-center justify-center w-6 h-6 bg-[#FAF8F3] border border-[#1A1D21]/15">
                             <x-blender-icon name="submit" class="w-4 h-4" :eager="true" />
                         </span>
                         Submit Event
